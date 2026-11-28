@@ -15,15 +15,16 @@ import net.minecraft.world.level.material.PushReaction;
  */
 public class BlocksSD {
     public static final Block CHARCOAL_BLOCK = Blocks.register(BlockItemIdsSD.CHARCOAL_BLOCK, BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_BLOCK));
-    public static final Block IRON_GRATE = Blocks.register(BlockItemIdsSD.IRON_GRATE, IronGrateBlock::new, BlockBehaviour.Properties.of()
-            .mapColor(MapColor.METAL)
-            .requiresCorrectToolForDrops()
-            .strength(5.0F, 6.0F)
-            .sound(BlockSoundSets.IRON)
-            .noOcclusion()
-            .isValidSpawn(Blocks::never)
-            .isRedstoneConductor(Blocks::never)
-            .isSuffocating(Blocks::never)
+    public static final Block IRON_GRATE = Blocks.register(BlockItemIdsSD.IRON_GRATE, IronGrateBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL)
+                    .requiresCorrectToolForDrops()
+                    .strength(5.0F, 6.0F)
+                    .sound(BlockSoundSets.IRON)
+                    .noOcclusion()
+                    .isValidSpawn(Blocks::never)
+                    .isRedstoneConductor(Blocks::never)
+                    .isSuffocating(Blocks::never)
     );
     public static final Block STONE_PILLAR = Blocks.register(BlockItemIdsSD.STONE_PILLAR, RotatedPillarBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE));
     public static final Block STONE_TILES = Blocks.register(BlockItemIdsSD.STONE_TILES, BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLESTONE));
@@ -35,28 +36,31 @@ public class BlocksSD {
     public static final Block POLISHED_DRIPSTONE_SLAB = registerSlab(BlockItemIdsSD.POLISHED_DRIPSTONE_SLAB, POLISHED_DRIPSTONE);
     public static final Block POLISHED_DRIPSTONE_WALL = registerWall(BlockItemIdsSD.POLISHED_DRIPSTONE_WALL, POLISHED_DRIPSTONE);
     public static final Block CHISELED_POLISHED_DRIPSTONE = Blocks.register(BlockItemIdsSD.CHISELED_POLISHED_DRIPSTONE, BlockBehaviour.Properties.ofFullCopy(POLISHED_DRIPSTONE));
-    public static final Block REEDS = Blocks.register(BlockItemIdsSD.REEDS, ReedsBlock::new, BlockBehaviour.Properties.of()
-            .mapColor(MapColor.WATER)
-            .replaceable()
-            .noCollision()
-            .instabreak()
-            .sound(BlockSoundSets.WET_GRASS)
-            .offsetType(BlockBehaviour.OffsetType.XZ)
-            .pushReaction(PushReaction.POPPED)
+    public static final Block REEDS = Blocks.register(BlockItemIdsSD.REEDS, ReedsBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WATER)
+                    .replaceable()
+                    .noCollision()
+                    .instabreak()
+                    .sound(BlockSoundSets.WET_GRASS)
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .pushReaction(PushReaction.POPPED)
     );
-    public static final Block WARPED_OVERHANG = Blocks.register(BlockItemIdsSD.WARPED_OVERHANG, WarpedOverhangBlock::new , BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_WART_BLOCK)
-            .noCollision()
-            .noOcclusion()
-            .instabreak()
-            .pushReaction(PushReaction.POPPED)
-            .replaceable()
-            .isValidSpawn(Blocks::never)
-            .isRedstoneConductor(Blocks::never)
-            .isSuffocating(Blocks::never)
+    public static final Block WARPED_OVERHANG = Blocks.register(BlockItemIdsSD.WARPED_OVERHANG, WarpedOverhangBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.WARPED_WART_BLOCK)
+                    .noCollision()
+                    .noOcclusion()
+                    .instabreak()
+                    .pushReaction(PushReaction.POPPED)
+                    .replaceable()
+                    .isValidSpawn(Blocks::never)
+                    .isRedstoneConductor(Blocks::never)
+                    .isSuffocating(Blocks::never)
     );
     public static final Block BASALT_SLAB = registerSlab(BlockItemIdsSD.BASALT_SLAB, Blocks.BASALT);
     public static final Block SOUL_JACK_O_LANTERN = Blocks.register(BlockItemIdsSD.SOUL_JACK_O_LANTERN, CarvedPumpkinBlock::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE)
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_ORANGE)
                     .strength(1.0F)
                     .sound(BlockSoundSets.WOOD)
                     .lightLevel(_ -> 10)
@@ -64,11 +68,12 @@ public class BlocksSD {
                     .pushReaction(PushReaction.POPPED)
     );
     public static final Block POTION_CAULDRON = Blocks.register(BlockItemIdsSD.POTION_CAULDRON, p -> new PotionCauldronBlock(p, CauldronInteractionsSD.POTION), BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
-    public static final Block PERSE_WILDFLOWERS = Blocks.register(BlockItemIdsSD.PERSE_WILDFLOWERS, p -> new FlowerBedBlock(p, 3), BlockBehaviour.Properties.of()
-            .mapColor(MapColor.PLANT)
-            .noCollision()
-            .sound(BlockSoundSets.PINK_PETALS)
-            .pushReaction(PushReaction.POPPED)
+    public static final Block PERSE_WILDFLOWERS = Blocks.register(BlockItemIdsSD.PERSE_WILDFLOWERS, p -> new FlowerBedBlock(p, 3),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.PLANT)
+                    .noCollision()
+                    .sound(BlockSoundSets.PINK_PETALS)
+                    .pushReaction(PushReaction.POPPED)
     );
     public static final Block STEW_CAULDRON = Blocks.register(BlockItemIdsSD.STEW_CAULDRON, StewCauldronBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
     public static final Block OAK_WOOD_STAIRS = registerStair(BlockItemIdsSD.OAK_WOOD_STAIRS, Blocks.OAK_WOOD);
