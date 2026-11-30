@@ -9,69 +9,48 @@ accessible method net/minecraft/client/gui/screens/WinScreen addCreditsFile (Lja
 accessible method net/minecraft/client/gui/screens/Screen addRenderableWidget (Lnet/minecraft/client/gui/components/events/GuiEventListener;)Lnet/minecraft/client/gui/components/events/GuiEventListener;
 accessible method net/minecraft/client/gui/screens/worldselection/CreateWorldScreen applyNewPackConfig (Lnet/minecraft/server/packs/repository/PackRepository;Lnet/minecraft/world/level/WorldDataConfiguration;Ljava/util/function/Consumer;)V
 accessible method net/minecraft/client/gui/screens/worldselection/CreateWorldScreen getDataPackSelectionSettings (Lnet/minecraft/world/level/WorldDataConfiguration;)Lcom/mojang/datafixers/util/Pair;
+accessible field net/minecraft/client/gui/screens/options/OptionsSubScreen list Lnet/minecraft/client/gui/components/OptionsList;
+accessible class net/minecraft/client/gui/screens/debug/GameModeSwitcherScreen$GameModeIcon
 
 ## World Selection
 accessible method net/minecraft/client/gui/screens/Screen setInitialFocus (Lnet/minecraft/client/gui/components/events/GuiEventListener;)V
 accessible method net/minecraft/client/gui/screens/worldselection/CreateWorldScreen onCreate ()V
 accessible method net/minecraft/client/gui/screens/worldselection/CreateWorldScreen getOrCreateTempDataPackDir ()Ljava/nio/file/Path;
-accessible field net/minecraft/client/renderer/GameRenderer hasWorldScreenshot Z
 
-## Options
+# Options
 accessible class net/minecraft/client/Options$FieldAccess
 accessible class net/minecraft/client/Options$OptionAccess
-accessible method net/minecraft/world/level/gamerules/GameRules registerBoolean (Ljava/lang/String;Lnet/minecraft/world/level/gamerules/GameRuleCategory;Z)Lnet/minecraft/world/level/gamerules/GameRule;
-accessible method net/minecraft/world/level/gamerules/GameRules registerInteger (Ljava/lang/String;Lnet/minecraft/world/level/gamerules/GameRuleCategory;IIILnet/minecraft/world/flag/FeatureFlagSet;)Lnet/minecraft/world/level/gamerules/GameRule;
-accessible field net/minecraft/client/gui/screens/options/OptionsSubScreen list Lnet/minecraft/client/gui/components/OptionsList;
 accessible method net/minecraft/client/Options setGraphicsPresetToCustom ()V
 accessible method net/minecraft/client/GraphicsPreset set (Lnet/minecraft/client/gui/screens/options/OptionsSubScreen;Lnet/minecraft/client/OptionInstance;Ljava/lang/Object;)V
-accessible class net/minecraft/client/gui/screens/debug/GameModeSwitcherScreen$GameModeIcon
 accessible field net/minecraft/client/Options TOOLTIP_NEEDS_RESTART Lnet/minecraft/network/chat/Component;
+accessible method net/minecraft/client/Options operateOnLevelExtractor (Ljava/util/function/Consumer;)V
 
 # World
-## Items
-accessible method net/minecraft/world/item/Items registerItem (Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
-accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/item/Item;
-accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/UnaryOperator;)Lnet/minecraft/world/item/Item;
-accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
-
-### Potions
-accessible method net/minecraft/world/item/alchemy/Potions register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/alchemy/Potion;)Lnet/minecraft/core/Holder;
-
-## Blocks
+## Level
+### Blocks
 accessible method net/minecraft/world/level/block/Blocks register (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;
 accessible method net/minecraft/world/level/block/Blocks register (Lnet/minecraft/references/BlockItemId;Ljava/util/function/Function;Lnet/minecraft/world/level/block/state/BlockBehaviour$Properties;)Lnet/minecraft/world/level/block/Block;
 accessible method net/minecraft/world/level/block/entity/BlockEntityTypes register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;[Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/level/block/entity/BlockEntityType;
 accessible field net/minecraft/world/level/block/entity/ConduitBlockEntity effectBlocks Ljava/util/List;
 accessible field net/minecraft/world/level/block/grower/TreeGrower trees Lnet/minecraft/util/random/WeightedList;
 
-## Data Components
-accessible method net/minecraft/world/food/Foods stew (I)Lnet/minecraft/world/food/FoodProperties$Builder;
-
-## Loot
+### Loot
 accessible field net/minecraft/world/level/storage/loot/LootTable pools Ljava/util/List;
 mutable field net/minecraft/world/level/storage/loot/LootTable pools Ljava/util/List;
 mutable field net/minecraft/world/level/storage/loot/LootTable modifier Ljava/util/Optional;
 accessible field net/minecraft/world/level/storage/loot/LootTable modifier Ljava/util/Optional;
 accessible method net/minecraft/world/level/storage/loot/BuiltInLootTables register (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/ResourceKey;
-accessible field net/minecraft/data/loot/EntityLootSubProvider enchantments Lnet/minecraft/core/HolderGetter;
 
-## Entities
-accessible field net/minecraft/world/entity/Mob targetSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
-accessible field net/minecraft/world/entity/ai/goal/PanicGoal speedModifier D
-accessible field net/minecraft/world/entity/ai/goal/target/TargetGoal mob Lnet/minecraft/world/entity/Mob;
-accessible method net/minecraft/world/entity/Entity playStepSound (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
-accessible method net/minecraft/world/entity/EntityTypes register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType$Builder;)Lnet/minecraft/world/entity/EntityType;
-accessible field net/minecraft/world/entity/player/Player sleepCounter I
+### GameRules
+accessible method net/minecraft/world/level/gamerules/GameRules registerBoolean (Ljava/lang/String;Lnet/minecraft/world/level/gamerules/GameRuleCategory;Z)Lnet/minecraft/world/level/gamerules/GameRule;
+accessible method net/minecraft/world/level/gamerules/GameRules registerInteger (Ljava/lang/String;Lnet/minecraft/world/level/gamerules/GameRuleCategory;IIILnet/minecraft/world/flag/FeatureFlagSet;)Lnet/minecraft/world/level/gamerules/GameRule;
 
-## Level Generation
+### Level Generation
 accessible method net/minecraft/world/level/levelgen/structure/StructurePiece getWorldX (II)I
 accessible method net/minecraft/world/level/levelgen/structure/StructurePiece getWorldY (I)I
 accessible method net/minecraft/world/level/levelgen/structure/StructurePiece getWorldZ (II)I
-accessible method net/minecraft/data/worldgen/features/VegetationFeatures flowerBedPatchBuilder (Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/util/random/WeightedList$Builder;
 accessible method net/minecraft/world/level/levelgen/feature/treedecorators/ShelfMushroomDecorator isWithinDecoratableHeight (Lnet/minecraft/core/BlockPos;I)Z
 accessible method net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType register (Ljava/lang/String;Lcom/mojang/serialization/MapCodec;)Lnet/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacerType;
-accessible field net/minecraft/data/worldgen/TerrainProvider BEACH_CONTINENTALNESS F
-accessible field net/minecraft/data/worldgen/TerrainProvider DEEP_OCEAN_CONTINENTALNESS F
 accessible class net/minecraft/world/level/levelgen/structure/structures/OceanMonumentPieces$OceanMonumentPiece
 accessible field net/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder pieces Ljava/util/List;
 accessible field net/minecraft/world/level/levelgen/structure/StructurePiece boundingBox Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
@@ -81,19 +60,59 @@ accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder FULL_RANG
 accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder inlandContinentalness Lnet/minecraft/world/level/biome/Climate$Parameter;
 accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder farInlandContinentalness Lnet/minecraft/world/level/biome/Climate$Parameter;
 
+
+## Items
+accessible method net/minecraft/world/item/Items registerItem (Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/item/Item;
+accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/UnaryOperator;)Lnet/minecraft/world/item/Item;
+accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+
+### Potions
+accessible method net/minecraft/world/item/alchemy/Potions register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/alchemy/Potion;)Lnet/minecraft/core/Holder;
+
+
+## Data Components
+accessible method net/minecraft/world/food/Foods stew (I)Lnet/minecraft/world/food/FoodProperties$Builder;
+
+## Entities
+accessible field net/minecraft/world/entity/Mob targetSelector Lnet/minecraft/world/entity/ai/goal/GoalSelector;
+accessible field net/minecraft/world/entity/ai/goal/PanicGoal speedModifier D
+accessible field net/minecraft/world/entity/ai/goal/target/TargetGoal mob Lnet/minecraft/world/entity/Mob;
+accessible method net/minecraft/world/entity/Entity playStepSound (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
+accessible method net/minecraft/world/entity/EntityTypes register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType$Builder;)Lnet/minecraft/world/entity/EntityType;
+accessible field net/minecraft/world/entity/player/Player sleepCounter I
+
+
+# Data
+## World Generation
+accessible method net/minecraft/data/worldgen/features/VegetationFeatures flowerBedPatchBuilder (Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/util/random/WeightedList$Builder;
+accessible field net/minecraft/data/worldgen/TerrainProvider BEACH_CONTINENTALNESS F
+accessible field net/minecraft/data/worldgen/TerrainProvider DEEP_OCEAN_CONTINENTALNESS F
+
+## Loot
+accessible field net/minecraft/data/loot/EntityLootSubProvider enchantments Lnet/minecraft/core/HolderGetter;
+
+
 # Sounds
 accessible method net/minecraft/sounds/SoundEvents register (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/sounds/SoundEvent;
 accessible method net/minecraft/sounds/SoundEvents registerForHolder (Lnet/minecraft/resources/Identifier;)Lnet/minecraft/core/Holder;
-accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance attenuation Lnet/minecraft/client/resources/sounds/SoundInstance$Attenuation;
-accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance volume F
 accessible method net/minecraft/sounds/SoundEvents registerForBlockSoundSet (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/world/level/block/sounds/BlockSoundCollection;
 
-# Rendering
-accessible method net/minecraft/client/particle/CritParticle <init> (Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+## Resources
+accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance attenuation Lnet/minecraft/client/resources/sounds/SoundInstance$Attenuation;
+accessible field net/minecraft/client/resources/sounds/AbstractSoundInstance volume F
+
+# Renderer
 accessible field net/minecraft/client/renderer/entity/EntityRenderDispatcher playerRenderers Ljava/util/Map;
 accessible method net/minecraft/client/renderer/entity/LivingEntityRenderer isUpsideDownName (Ljava/lang/String;)Z
 accessible method net/minecraft/client/renderer/entity/LivingEntityRenderer addLayer (Lnet/minecraft/client/renderer/entity/layers/RenderLayer;)Z
-accessible method net/minecraft/client/Options operateOnLevelExtractor (Ljava/util/function/Consumer;)V
+accessible field net/minecraft/client/renderer/GameRenderer hasWorldScreenshot Z
+
+# Particles
+accessible method net/minecraft/client/particle/CritParticle <init> (Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDDLnet/minecraft/client/renderer/texture/TextureAtlasSprite;)V
+
+# Lighting
+accessible method net/minecraft/world/level/lighting/LightEngine isEmptyShape (Lnet/minecraft/world/level/block/state/BlockState;)Z
 
 # Core
 accessible method net/minecraft/core/component/DataComponents register (Ljava/lang/String;Ljava/util/function/UnaryOperator;)Lnet/minecraft/core/component/DataComponentType;

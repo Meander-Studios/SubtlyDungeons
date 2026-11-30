@@ -1,43 +1,40 @@
 package net.meander.subtlyd.client.renderer.entity;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
+import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.function.Predicate;
 
 public class OcclusionManager {
     public static final double STEP_SIZE = 0.75;
+    public static final int MAX_CHECKS_PER_FRAME = 24;
+    private static final double MOVEMENT_THRESHOLD_SQR = 0.01;
+    private static final double VOXEL_STEP_SIZE = 0.5;
     private static final OcclusionManager INSTANCE = new OcclusionManager();
-    private final ExecutorService executor;
-    private final Map<Integer, OcclusionState> visibilityCache = new ConcurrentHashMap<>();
-    private final Map<Integer, Boolean> isCalculating = new ConcurrentHashMap<>();
+    private final Map<Integer, OcclusionState> visibilityCache = new HashMap<>();
     private float currentFogEndSqr = Float.MAX_VALUE;
+    private int currentFrameChecks = 0;
 
-    public OcclusionManager() {
-        int availableProcessors = Runtime.getRuntime().availableProcessors();
-        int threads = Math.max(1, availableProcessors - 2);
-
-        executor = Executors.newFixedThreadPool(threads, runnable -> {
-            Thread thread = new Thread(runnable);
-            thread.setDaemon(true);
-            thread.setName("Occlusion-Culling-SD");
-            return thread;
-        });
+    private OcclusionManager() {
     }
 
     public static OcclusionManager getInstance() {
         return INSTANCE;
+    }
+
+    public void clearCheckCounter() {
+        currentFrameChecks = 0;
     }
 
     public boolean isEntityOccluded(Entity entity, Vec3 cameraPos, BlockGetter level) {
@@ -46,17 +43,18 @@ public class OcclusionManager {
         OcclusionState state = visibilityCache.get(entityId);
 
         if (state != null) {
-            boolean cameraMoved = cameraPos.distanceToSqr(state.prevCameraPos()) > 0.01;
-            boolean entityMoved = entityPos.distanceToSqr(state.prevEntityPos()) > 0.01;
+            boolean cameraMoved = cameraPos.distanceToSqr(state.prevCameraPos()) > MOVEMENT_THRESHOLD_SQR;
+            boolean entityMoved = entityPos.distanceToSqr(state.prevEntityPos()) > MOVEMENT_THRESHOLD_SQR;
 
-            if (cameraMoved || entityMoved || state.isDirty()) {
-                queueVisibilityCheck(entity, cameraPos, level);
+            if ((cameraMoved || entityMoved || state.isDirty()) && currentFrameChecks < MAX_CHECKS_PER_FRAME) {
+                return evaluateAndCache(entityId, entity.getBoundingBox(), cameraPos, entityPos, level);
             }
 
-            return !state.isOccluded();
+            return state.isOccluded();
+        } else if (currentFrameChecks < MAX_CHECKS_PER_FRAME) {
+            return evaluateAndCache(entityId, entity.getBoundingBox(), cameraPos, entityPos, level);
         }
 
-        queueVisibilityCheck(entity, cameraPos, level);
         return false;
     }
 
@@ -79,33 +77,23 @@ public class OcclusionManager {
         });
     }
 
-    public void clearCache() {
-        visibilityCache.clear();
-        isCalculating.clear();
+    public void removeEntity(int entityId) {
+        visibilityCache.remove(entityId);
     }
 
-    private void queueVisibilityCheck(Entity entity, Vec3 cameraPos, BlockGetter level) {
-        int entityId = entity.getId();
+    public void clearCache() {
+        visibilityCache.clear();
+        clearCheckCounter();
+    }
 
-        if (!isCalculating.getOrDefault(entityId, false)) {
-            AABB boundingBox = entity.getBoundingBox();
-            Vec3 entityPos = entity.position();
+    private boolean evaluateAndCache(int entityId, AABB box, Vec3 cameraPos, Vec3 entityPos, BlockGetter level) {
+        boolean occluded;
 
-            isCalculating.put(entityId, true);
+        currentFrameChecks++;
+        occluded = !isLineOfSightClear(cameraPos, box, level);
+        visibilityCache.put(entityId, new OcclusionState(occluded, cameraPos, entityPos, false));
 
-            executor.execute(() -> {
-                try {
-                    boolean isNotOccluded = checkLineOfSight(cameraPos, boundingBox, level);
-                    visibilityCache.put(entityId, new OcclusionState(isNotOccluded, cameraPos, entityPos, false));
-                } catch (Exception exception) {
-                    OcclusionState prevState = visibilityCache.get(entityId);
-                    boolean fallback = prevState == null || prevState.isOccluded();
-                    visibilityCache.put(entityId, new OcclusionState(fallback, cameraPos, entityPos, false));
-                } finally {
-                    isCalculating.put(entityId, false);
-                }
-            });
-        }
+        return occluded;
     }
 
     public static void traverseBoxFaces(AABB expandedBox, Vec3 cameraPos, double stepSize, Predicate<Vec3> pointAction) {
@@ -117,9 +105,11 @@ public class OcclusionManager {
         double yStep = (expandedBox.maxY - expandedBox.minY) / yTotalSteps;
         double zStep = (expandedBox.maxZ - expandedBox.minZ) / zTotalSteps;
 
-        boolean testMinX = cameraPos.x() < expandedBox.getCenter().x();
-        boolean testMinY = cameraPos.y() < expandedBox.getCenter().y();
-        boolean testMinZ = cameraPos.z() < expandedBox.getCenter().z();
+        Vec3 center = expandedBox.getCenter();
+
+        boolean testMinX = cameraPos.x() < center.x();
+        boolean testMinY = cameraPos.y() < center.y();
+        boolean testMinZ = cameraPos.z() < center.z();
 
         for (int xIndex = 0; xIndex <= xTotalSteps; xIndex++) {
             double pointX = expandedBox.minX + (xIndex * xStep);
@@ -149,20 +139,13 @@ public class OcclusionManager {
         return entityBox.inflate(Math.max(1, 0.3 * Mth.square(entityBox.getSize())));
     }
 
-    private boolean checkLineOfSight(Vec3 cameraPos, AABB box, BlockGetter level) {
+    private boolean isLineOfSightClear(Vec3 cameraPos, AABB box, BlockGetter level) {
         final boolean[] isVisible = {false};
+
         AABB expandedBox = getOcclusionBox(box);
 
         traverseBoxFaces(expandedBox, cameraPos, STEP_SIZE, target -> {
-            ClipContext context = new ClipContext(
-                    cameraPos,
-                    target,
-                    ClipContext.Block.VISUAL,
-                    ClipContext.Fluid.NONE,
-                    CollisionContext.empty()
-            );
-
-            if (level.clip(context).getType() == HitResult.Type.MISS) {
+            if (!isSegmentBlocked(cameraPos, target, level)) {
                 isVisible[0] = true;
 
                 return true;
@@ -172,6 +155,50 @@ public class OcclusionManager {
         });
 
         return isVisible[0];
+    }
+
+    private boolean isSegmentBlocked(Vec3 start, Vec3 end, BlockGetter level) {
+        Vec3 currentStart = start;
+
+        while (true) {
+            ClipContext context = new ClipContext(
+                    currentStart,
+                    end,
+                    ClipContext.Block.VISUAL,
+                    ClipContext.Fluid.NONE,
+                    CollisionContext.empty()
+            );
+            BlockHitResult hit = level.clip(context);
+            BlockPos hitPos = hit.getBlockPos();
+
+            if (hit.getType() == HitResult.Type.MISS) {
+                return false;
+            } else if (level.getBlockState(hitPos).isSolidRender()) {
+                return true;
+            } else {
+                Vec3 location = hit.getLocation();
+                Vec3 rayDelta = end.subtract(start);
+                double rayLength = rayDelta.length();
+
+                if (rayLength < 1.0e-5) {
+                    return false;
+                } else {
+                    Vec3 rayDir = rayDelta.scale(1.0 / rayLength);
+                    double hitDist = location.subtract(start).dot(rayDir);
+                    double nextDist = Math.min(hitDist + VOXEL_STEP_SIZE, rayLength);
+
+                    if (nextDist >= rayLength - 1.0e-7) {
+                        if (currentStart.distanceToSqr(end) < 1.0e-10) {
+                            return false;
+                        }
+
+                        currentStart = end;
+                    } else {
+                        currentStart = start.add(rayDir.scale(nextDist));
+                    }
+                }
+            }
+        }
     }
 
     private record OcclusionState(boolean isOccluded, Vec3 prevCameraPos, Vec3 prevEntityPos, boolean isDirty) {

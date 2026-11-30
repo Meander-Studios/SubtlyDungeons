@@ -59,6 +59,9 @@
 - Golden Apples and Enchanted Golden Apples will no longer unlock the Apple Pie recipe
 - Red Mushrooms and Shelf Mushrooms will now unlock the Pottage recipe
 
+### Sounds
+- Changed Chorus Flower growth sounds to be audible from further distances
+
 ### Splash Text
 - Added "Save the world — go outside!"
 - Added "Also try Minecraft Dungeons 2!"
@@ -74,6 +77,7 @@
 - Created `chills_snow_golem` block tag
 - Created `spawns_cold_variant_monsters` biome tag
 - Created `spawns_dry_variant_monsters` biome tag
+- Created `supports_deep_water_vision` mob effect tag
 
 ### Bug Fixes
 - Fixed bug causing all skins to appear slim on the Title Screen
@@ -81,3 +85,5 @@
 - Fixed bug causing flaming arrows to destroy non-flammable blocks
 - Fixed [[Bug #81]](https://github.com/Meander-Studios/SubtlyDungeons/issues/81) - Multiplayer Server fails with custom icon
 - Fixed bug causing Terracotta Blocks to not have a specified tool
+- Fixed bug causing the underwater situations to look dark even with effects that should prevent visual darkness
+- Fixed memory leaks relating to occlusion

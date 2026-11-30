@@ -52,6 +52,7 @@ public class DataGeneratorSD implements DataGeneratorEntrypoint {
 
     private void tags(FabricDataGenerator.Pack pack) {
         pack.addProvider(ItemTagsProviderSD::new);
+        pack.addProvider(MobEffectTagsProviderSD::new);
         pack.addProvider(PotionTagsProviderSD::new);
         pack.addProvider(EnchantmentTagsProviderSD::new);
         pack.addProvider(BlockTagsProviderSD::new);

@@ -22,6 +22,11 @@ public class LevelExtractorMixin {
     @Shadow private ClientLevel level;
     private final Minecraft minecraft = Minecraft.getInstance();
 
+    @Inject(method = "extract", at = @At("HEAD"))
+    private void onExtractStart(final CallbackInfo ci) {
+        OcclusionManager.getInstance().clearCheckCounter();
+    }
+
     @Inject(method = "isEntityVisible", at = @At("RETURN"), cancellable = true)
     private void cullOccludedEntity(final Entity entity, final Frustum frustum, final double camX, final double camY, final double camZ, final float partialTicks, final long chunkFadeDuration, CallbackInfoReturnable<Boolean> cir) {
         Options options = minecraft.options;
