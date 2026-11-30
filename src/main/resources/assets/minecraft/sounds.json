@@ -21,6 +21,29 @@
       "subtlyd:entity/fireball/large_fireball3"
     ]
   },
+  "entity.endermite.ambient": {
+    "replace": true,
+    "sounds": [
+      "subtlyd:entity/endermite/endermite_ambient1",
+      "subtlyd:entity/endermite/endermite_ambient2",
+      "subtlyd:entity/endermite/endermite_ambient3"
+    ]
+  },
+  "entity.endermite.death": {
+    "replace": true,
+    "sounds": [
+      "subtlyd:entity/endermite/endermite_death1",
+      "subtlyd:entity/endermite/endermite_death2"
+    ]
+  },
+  "entity.endermite.hurt": {
+    "replace": true,
+    "sounds": [
+      "subtlyd:entity/endermite/endermite_hurt1",
+      "subtlyd:entity/endermite/endermite_hurt2",
+      "subtlyd:entity/endermite/endermite_hurt3"
+    ]
+  },
   "entity.guardian.attack": {
     "replace": true,
     "sounds": [

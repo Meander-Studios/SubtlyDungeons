@@ -61,6 +61,7 @@
 
 ### Sounds
 - Changed Chorus Flower growth sounds to be audible from further distances
+- Changed Endermite ambient, death, and hurt sounds
 
 ### Splash Text
 - Added "Save the world — go outside!"
