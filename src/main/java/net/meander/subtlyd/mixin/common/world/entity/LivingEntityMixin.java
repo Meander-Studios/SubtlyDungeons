@@ -40,7 +40,6 @@ import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.ElderGuardian;
 import net.minecraft.world.entity.monster.Guardian;
-import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.food.FoodProperties;
@@ -166,13 +165,15 @@ public abstract class LivingEntityMixin extends Entity {
         }
     }
 
-    @Inject(method = "onClimbable", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "onClimbable", at = @At("RETURN"), cancellable = true)
     private void setScansoriality(CallbackInfoReturnable<Boolean> cir) {
         LivingEntity entity = (LivingEntity) (Object) this;
 
-        if (entity.is(EntityTypeTagsSD.SCANSORIAL) && !(entity instanceof Spider)) {
-            if (entity.horizontalCollision) {
-                cir.setReturnValue(true);
+        if (!cir.getReturnValue()) {
+            if (entity.is(EntityTypeTagsSD.SCANSORIAL)) {
+                if (entity.horizontalCollision) {
+                    cir.setReturnValue(true);
+                }
             }
         }
     }
