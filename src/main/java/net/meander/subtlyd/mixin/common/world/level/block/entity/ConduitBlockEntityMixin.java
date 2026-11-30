@@ -33,7 +33,8 @@ public class ConduitBlockEntityMixin {
             method = "serverTick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/level/block/entity/ConduitBlockEntity;updateHunting(Lnet/minecraft/world/level/block/entity/ConduitBlockEntity;Ljava/util/List;)V"
+                    target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;)V",
+                    ordinal = 0
             )
     )
     private static void grantAdvancement(final Level level, final BlockPos pos, final BlockState state, final ConduitBlockEntity entity, CallbackInfo ci) {
@@ -41,9 +42,9 @@ public class ConduitBlockEntityMixin {
 
         if (conduit != null) {
             if (conduit.effectLevel == 6) {
-                grantAdvancement(level, pos, entity);
-
                 conduit.effectLevel = -1;
+
+                grantAdvancement(level, pos, entity);
             } else if (conduit.effectLevel >= 0) {
                 conduit.effectLevel = Mth.floor(entity.effectBlocks.size() / 7.0);
             }

@@ -88,3 +88,4 @@
 - Fixed bug causing Terracotta Blocks to not have a specified tool
 - Fixed bug causing the underwater situations to look dark even with effects that should prevent visual darkness
 - Fixed memory leaks relating to occlusion
+- Fixed bug causing Conduit advancements to be granted incorrectly
