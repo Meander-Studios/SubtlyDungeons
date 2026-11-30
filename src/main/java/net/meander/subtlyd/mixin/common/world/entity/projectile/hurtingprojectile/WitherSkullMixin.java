@@ -17,7 +17,7 @@ public class WitherSkullMixin {
     }
 
     @ModifyArg(method = "explode", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;explode(Lnet/minecraft/world/entity/Entity;DDDFZLnet/minecraft/world/level/Level$ExplosionInteraction;)V"), index = 5)
-    private boolean setFire(boolean shouldSetFire) {
+    private boolean setFire(final boolean shouldSetFire) {
         WitherSkull skull = (WitherSkull) (Object) this;
         MinecraftServer server = skull.level().getServer();
 
