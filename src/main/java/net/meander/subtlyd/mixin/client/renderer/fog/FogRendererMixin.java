@@ -1,13 +1,13 @@
 package net.meander.subtlyd.mixin.client.renderer.fog;
 
 import net.meander.subtlyd.client.renderer.entity.OcclusionManager;
+import net.meander.subtlyd.tags.MobEffectTagsSD;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.fog.FogData;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.util.Mth;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LightLayer;
@@ -62,7 +62,7 @@ public class FogRendererMixin {
 
         if (entity instanceof LivingEntity livingEntity) {
             if (livingEntity.level().getBrightness(LightLayer.BLOCK, livingEntity.blockPosition()) <= 0) {
-                return !livingEntity.hasEffect(MobEffects.NIGHT_VISION) || !livingEntity.hasEffect(MobEffects.CONDUIT_POWER);
+                return livingEntity.getActiveEffects().stream().noneMatch(effectInstance -> effectInstance.getEffect().is(MobEffectTagsSD.SUPPORTS_DEEP_WATER_VISION));
             }
         }
 
