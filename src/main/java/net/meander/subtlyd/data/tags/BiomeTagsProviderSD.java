@@ -61,6 +61,13 @@ public class BiomeTagsProviderSD extends FabricTagsProvider<Biome> {
                 .add(Biomes.DESERT)
                 .add(Biomes.BADLANDS)
                 .add(Biomes.ERODED_BADLANDS);
+        tag(BiomeTagsSD.SPAWNS_SWAMPY_VARIANT_MONSTERS)
+                .add(Biomes.SWAMP)
+                .add(Biomes.MANGROVE_SWAMP);
+        tag(BiomeTagsSD.SPAWNS_AQUATIC_VARIANT_MONSTERS)
+                .forceAddTag(BiomeTags.IS_OCEAN)
+                .forceAddTag(BiomeTags.IS_BEACH)
+                .add(Biomes.ERODED_BADLANDS);
         tag(BiomeTagsSD.SPAWNS_COLOSSAL_SQUIDS)
                 .add(Biomes.DEEP_COLD_OCEAN)
                 .add(Biomes.DEEP_FROZEN_OCEAN);

@@ -5,9 +5,11 @@
 - Will reset the drinker's Freezing ticks to 0
 
 ### Monster Variant Spawning
-- Biome specific monster variants (Husk, Parched, Frostbite, Strays) will now start to spawn in place of their Zombie variants
+- Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned) will now start to spawn in place of their Zombie variants
   - The variant to temperate monster ratio will grow with Local Difficulty
     - Variants will take up 100% of spawns when Local Difficulty is greater than 3.0
+  - Variant biome priority is Cold -> Dry -> Swampy -> Aquatic
+    - For example, a snowy beach will prioritize a Frostbite spawn over a Drowned spawn
 
 ### Zombie Leaders
 - Added unique Frostbite Leader texture
@@ -52,6 +54,9 @@
 #### Husk
 - Changed Frostbites to spawn in Badlands and Eroded Badlands
 
+#### Drowned
+- Changed Drowned to replace Zombie spawns in Beach biomes.
+
 ### Blocks
 - Changed Ice to no longer cause cold wind noises
 
@@ -78,6 +83,8 @@
 - Created `chills_snow_golem` block tag
 - Created `spawns_cold_variant_monsters` biome tag
 - Created `spawns_dry_variant_monsters` biome tag
+- Created `spawns_swampy_variant_monsters` biome tag
+- Created `spawns_aquatic_variant_monsters` biome tag
 - Created `supports_deep_water_vision` mob effect tag
 
 ### Bug Fixes

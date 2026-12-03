@@ -13,13 +13,9 @@ import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
-import org.apache.commons.lang3.tuple.Triple;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 public class MonsterSD {
-    private static final Triple<EntityType<? extends Monster>, EntityType<? extends Monster>, EntityType<? extends Monster>> ZOMBIES = Triple.of(EntityTypes.ZOMBIE, EntityTypes.FROSTBITE, EntityTypes.HUSK);
-    private static final Triple<EntityType<? extends Monster>, EntityType<? extends Monster>, EntityType<? extends Monster>> SKELETONS = Triple.of(EntityTypes.SKELETON, EntityTypes.STRAY, EntityTypes.PARCHED);
-
     public static void spawnTemperatureVariant(
             Monster monster,
             ServerLevelAccessor level,
@@ -32,37 +28,60 @@ public class MonsterSD {
             RandomSource random = level.getRandom();
             BlockPos pos = monster.blockPosition();
 
-            Triple<EntityType<? extends Monster>, EntityType<? extends Monster>, EntityType<? extends Monster>> selected;
-
-            if (monster.is(ZOMBIES.getLeft())) {
-                selected = ZOMBIES;
-            } else if (monster.is(SKELETONS.getLeft())) {
-                selected = SKELETONS;
-            } else {
-                return;
-            }
-
             if (difficulty.isHarderThan(random.nextFloat() * 3.0F)) {
                 Holder<Biome> biome = level.getBiome(pos);
-                Monster variant = null;
+                UndeadVariant variantType = UndeadVariant.TEMPERATE;
+                Monster undead = null;
                 ServerLevel serverLevel = level.getLevel();
 
                 if (level.canSeeSky(pos)) {
+                    EntityType<? extends Monster> monsterVariant;
+
                     if (biome.is(BiomeTagsSD.SPAWNS_COLD_VARIANT_MONSTERS)) {
-                        variant = selected.getMiddle().create(serverLevel, spawnReason);
+                        variantType = UndeadVariant.COLD;
                     } else if (biome.is(BiomeTagsSD.SPAWNS_DRY_VARIANT_MONSTERS)) {
-                        variant = selected.getRight().create(serverLevel, spawnReason);
+                        variantType = UndeadVariant.DRY;
+                    } else if (biome.is(BiomeTagsSD.SPAWNS_SWAMPY_VARIANT_MONSTERS)) {
+                        variantType = UndeadVariant.SWAMPY;
+                    } else if (biome.is(BiomeTagsSD.SPAWNS_AQUATIC_VARIANT_MONSTERS)) {
+                        variantType = UndeadVariant.AQUATIC;
+                    }
+
+                    monsterVariant = getUndeadVariant(monster, variantType);
+
+                    if (monsterVariant != null) {
+                        undead = monsterVariant.create(serverLevel, spawnReason);
                     }
                 }
 
-                if (variant != null) {
-                    variant.moveOrInterpolateTo(monster.position(), monster.getYRot(), monster.getXRot());
-                    variant.finalizeSpawn(level, difficulty, spawnReason, groupData);
-                    level.addFreshEntity(variant);
+                if (undead != null) {
+                    undead.moveOrInterpolateTo(monster.position(), monster.getYRot(), monster.getXRot());
+                    undead.finalizeSpawn(level, difficulty, spawnReason, groupData);
+                    level.addFreshEntity(undead);
                     monster.discard();
                     cir.setReturnValue(groupData);
                 }
             }
         }
+    }
+
+    public static EntityType<? extends Monster> getUndeadVariant(Monster monster, UndeadVariant variant) {
+        if (monster.is(EntityTypes.ZOMBIE)) {
+            return switch (variant) {
+                case COLD -> EntityTypes.FROSTBITE;
+                case DRY -> EntityTypes.HUSK;
+                case AQUATIC -> EntityTypes.DROWNED;
+                default -> EntityTypes.ZOMBIE;
+            };
+        } else if (monster.is(EntityTypes.SKELETON)) {
+            return switch (variant) {
+                case COLD -> EntityTypes.STRAY;
+                case DRY -> EntityTypes.PARCHED;
+                case SWAMPY -> EntityTypes.BOGGED;
+                default -> EntityTypes.SKELETON;
+            };
+        }
+
+        return null;
     }
 }
