@@ -12,6 +12,6 @@ public class ItemHelperSD {
     public static final int CHANNELING_CHARGE_TIME = 80;
 
     public static boolean canChargeChanneling(Level level, LivingEntity livingEntity, ItemStack itemStack) {
-        return EnchantmentHelperSD.checkEnchantment(itemStack, Enchantments.CHANNELING) && level.canHaveWeather() && (livingEntity instanceof Player || level.isThundering());
+        return EnchantmentHelperSD.hasThisEnchantment(itemStack, Enchantments.CHANNELING) && level.canHaveWeather() && (livingEntity instanceof Player || level.isThundering());
     }
 }

@@ -2,7 +2,6 @@ package net.meander.subtlyd.mixin.common.world.inventory;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.meander.subtlyd.core.component.DataComponentsSD;
-import net.meander.subtlyd.world.inventory.AnvilMenuSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentHelperSD;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.player.Inventory;
@@ -34,10 +33,10 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
     private void modifyCosts(CallbackInfo ci, @Local(name = "input") ItemStack input) {
         ItemStack addition = inputSlots.getItem(1);
         ItemStack result = resultSlots.getItem(0);
-        boolean hasMending = EnchantmentHelperSD.checkEnchantment(input, addition, Enchantments.MENDING);
+        boolean hasMending = EnchantmentHelperSD.hasThisEnchantment(input, addition, Enchantments.MENDING);
         boolean usingBook = addition.has(DataComponents.STORED_ENCHANTMENTS);
 
-        if (AnvilMenuSD.isEnchanting(input, addition)) {
+        if (EnchantmentHelperSD.isEnchanting(input, addition)) {
             if (hasMending && !usingBook) {
                 if (!addition.isEnchanted()) {
                     result.set(DataComponents.REPAIR_COST, getCost() + 1);
@@ -53,8 +52,8 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
             }
 
             final int magicLevel = result.getOrDefault(DataComponentsSD.MAGIC_LEVEL, 0);
-            final int magicLevelIncrease = AnvilMenuSD.getMagicLevelIncrease(input, addition);
-            final int magicLimit = AnvilMenuSD.getMagicLimit(input, addition);
+            final int magicLevelIncrease = EnchantmentHelperSD.getMagicLevelIncrease(input, addition);
+            final int magicLimit = EnchantmentHelperSD.getMagicLimit(input, addition);
 
             if (magicLevel > magicLimit) {
                 resultSlots.setItem(0, ItemStack.EMPTY);

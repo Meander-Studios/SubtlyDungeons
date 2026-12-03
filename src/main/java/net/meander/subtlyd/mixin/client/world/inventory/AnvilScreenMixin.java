@@ -1,7 +1,6 @@
 package net.meander.subtlyd.mixin.client.world.inventory;
 
 import net.meander.subtlyd.core.component.DataComponentsSD;
-import net.meander.subtlyd.world.inventory.AnvilMenuSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentHelperSD;
 import net.minecraft.client.gui.screens.inventory.AnvilScreen;
 import net.minecraft.client.gui.screens.inventory.ItemCombinerScreen;
@@ -39,12 +38,12 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> {
         ItemStack result = menu.getSlot(2).getItem();
 
         if (player != null && !addition.isEmpty() && !player.hasInfiniteMaterials()) {
-            boolean isEnchanting = AnvilMenuSD.isEnchanting(input, addition);
+            boolean isEnchanting = EnchantmentHelperSD.isEnchanting(input, addition);
             int magicLevel = result.getOrDefault(DataComponentsSD.MAGIC_LEVEL, 0);
-            int magicLimit = AnvilMenuSD.getMagicLimit(input, addition);
+            int magicLimit = EnchantmentHelperSD.getMagicLimit(input, addition);
 
             int repairCost = input.getOrDefault(DataComponents.REPAIR_COST, 0);
-            int repairLimit = EnchantmentHelperSD.checkEnchantment(input, addition, Enchantments.MENDING) ? 250 : 40;
+            int repairLimit = EnchantmentHelperSD.hasThisEnchantment(input, addition, Enchantments.MENDING) ? 250 : 40;
 
             if (magicLevel > magicLimit) {
                 if (isEnchanting) {

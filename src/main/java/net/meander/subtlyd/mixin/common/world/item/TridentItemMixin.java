@@ -25,7 +25,7 @@ public class TridentItemMixin {
      */
     @ModifyVariable(method = "releaseUsing", at = @At("STORE"), name = "trident")
     private ThrownTrident maintainCharge(ThrownTrident trident, ItemStack itemStack, Level level, LivingEntity entity, int remainingTime) {
-        if (EnchantmentHelperSD.checkEnchantment(trident.getWeaponItem(), Enchantments.CHANNELING) && trident.level().canHaveWeather()) {
+        if (EnchantmentHelperSD.hasThisEnchantment(trident.getWeaponItem(), Enchantments.CHANNELING) && trident.level().canHaveWeather()) {
             final int tickBuffer = 50;
             int ticksUsed = trident.getWeaponItem().getUseDuration(entity) - remainingTime;
 

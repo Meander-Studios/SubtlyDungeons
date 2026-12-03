@@ -120,7 +120,7 @@ public class PlayerMixin {
 
     @Redirect(method = "isSweepAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;is(Lnet/minecraft/tags/TagKey;)Z"))
     private boolean isSweepAttack(ItemStack instance, TagKey<Item> tagKey) {
-        return instance.is(ItemTagsSD.SWEEPING_WEAPON) && EnchantmentHelperSD.checkEnchantment(instance, Enchantments.SWEEPING_EDGE);
+        return instance.is(ItemTagsSD.SWEEPING_WEAPON) && EnchantmentHelperSD.hasThisEnchantment(instance, Enchantments.SWEEPING_EDGE);
     }
 
     @Inject(method = "getProjectile", at = @At("HEAD"), cancellable = true)
