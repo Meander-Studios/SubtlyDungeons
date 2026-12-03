@@ -17,6 +17,11 @@
 ### Colossal Squids
 - Added a small chance for giant Squids to spawn in Deep Cold Oceans and Deep Frozen Oceans
 
+### Enchantments
+- Added Nautical enchantment
+  - Applies to crossbows
+  - Removes the extra fluid resistance from arrows fired underwater
+
 ### Blocks
 - Added Log Slabs
 - Added Stripped Log Slabs

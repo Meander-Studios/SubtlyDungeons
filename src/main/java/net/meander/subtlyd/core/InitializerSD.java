@@ -13,6 +13,7 @@ import net.meander.subtlyd.stats.StatsSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.effect.MobEffectsSD;
 import net.meander.subtlyd.world.item.ItemsSD;
+import net.meander.subtlyd.world.item.enchantment.EnchantmentEffectComponentsSD;
 import net.meander.subtlyd.world.level.GameRulesSD;
 import net.meander.subtlyd.world.level.LevelSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
@@ -27,6 +28,7 @@ public class InitializerSD implements ModInitializer {
     }
 
     private void gameplay() {
+        EnchantmentEffectComponentsSD.init();
         CriteriaTriggersSD.registration();
         StatsSD.registration();
         CommandsSD.registration();

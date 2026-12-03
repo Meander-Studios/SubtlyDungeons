@@ -275,6 +275,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.addEnchantment(EnchantmentsSD.GLYPH_AFFINITY, "Glyph Affinity");
         translationBuilder.addEnchantment(EnchantmentsSD.ILLAGERS_BANE, "Illager's Bane");
         translationBuilder.addEnchantment(EnchantmentsSD.OCCULT_PROTECTION, "Occult Protection");
+        translationBuilder.addEnchantment(EnchantmentsSD.NAUTICAL, "Nautical");
     }
 
     private void entities(TranslationBuilder translationBuilder) {

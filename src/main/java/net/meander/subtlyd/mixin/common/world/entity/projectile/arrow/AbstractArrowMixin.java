@@ -2,37 +2,79 @@ package net.meander.subtlyd.mixin.common.world.entity.projectile.arrow;
 
 import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.tags.BlockTagsSD;
+import net.meander.subtlyd.world.item.enchantment.EnchantmentEffectComponentsSD;
 import net.meander.subtlyd.world.level.GameRulesSD;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.ConditionalEffect;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.effects.EnchantmentValueEffect;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
+import org.apache.commons.lang3.mutable.MutableFloat;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.List;
 
 @Mixin(AbstractArrow.class)
 public abstract class AbstractArrowMixin {
     @Shadow protected abstract boolean isInGround();
+    @Shadow public abstract @Nullable ItemStack getWeaponItem();
 
-    @Inject(method = "tick", at = @At("TAIL"))
-    private void tick(CallbackInfo ci) {
+    private static final EntityDataAccessor<Float> WATER_INERTIA = SynchedEntityData.defineId(AbstractArrow.class, EntityDataSerializers.FLOAT);
+    private boolean hasResolvedWaterInertiaOnServer = false;
+
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    private void subtlyd$defineWaterInertiaData(final SynchedEntityData.Builder entityData, final CallbackInfo ci) {
+        entityData.define(WATER_INERTIA, 0.6F);
+    }
+
+    @Inject(method = "tick", at = @At("HEAD"))
+    private void startOfTick(CallbackInfo ci) {
         final AbstractArrow arrow = (AbstractArrow) (Object) (this);
 
-        if (arrow.level() instanceof ServerLevel && arrow.isOnFire() && arrow.tickCount == 1) {
-            playFlameShootSound(arrow);
+        if (arrow.level() instanceof ServerLevel) {
+            if (!hasResolvedWaterInertiaOnServer) {
+                final ItemStack weapon = getWeaponItem();
+
+                if (weapon != null && !weapon.isEmpty()) {
+                    final float resolvedInertia = resolveWaterInertia(arrow, weapon);
+                    hasResolvedWaterInertiaOnServer = true;
+
+                    arrow.getEntityData().set(WATER_INERTIA, resolvedInertia);
+                }
+            }
+        }
+    }
+
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void endOfTick(CallbackInfo ci) {
+        final AbstractArrow arrow = (AbstractArrow) (Object) (this);
+
+        if (arrow.level() instanceof ServerLevel) {
+            if (arrow.isOnFire() && arrow.tickCount == 1) {
+                playFlameShootSound(arrow);
+            }
         }
     }
 
@@ -54,6 +96,35 @@ public abstract class AbstractArrowMixin {
         if (arrow.level() instanceof ServerLevel && arrow.isOnFire()) {
             playFlameHitSound(arrow);
         }
+    }
+
+    @Inject(method = "getWaterInertia", at = @At("RETURN"), cancellable = true)
+    private void getWaterInertia(final CallbackInfoReturnable<Float> cir) {
+        final AbstractArrow arrow = (AbstractArrow) (Object) this;
+
+        if (arrow.isInWater()) {
+            final float inertia = arrow.getEntityData().get(WATER_INERTIA);
+
+            if (inertia != 0.6 && inertia != cir.getReturnValueF()) {
+                cir.setReturnValue(inertia);
+            }
+        }
+    }
+
+    private float resolveWaterInertia(final AbstractArrow arrow, final ItemStack weapon) {
+        final MutableFloat inertia = new MutableFloat(AbstractArrow.WATER_INERTIA);
+
+        EnchantmentHelper.runIterationOnItem(weapon, (enchantment, level) -> {
+            final List<ConditionalEffect<EnchantmentValueEffect>> effects = enchantment.value().effects().get(EnchantmentEffectComponentsSD.WATER_INERTIA);
+
+            if (effects != null && !effects.isEmpty()) {
+                for (ConditionalEffect<EnchantmentValueEffect> conditionalEffect : effects) {
+                    inertia.setValue(conditionalEffect.effect().process(level, arrow.getRandom(), inertia.floatValue()));
+                }
+            }
+        });
+
+        return Math.clamp(inertia.floatValue(), 0.0F, AbstractArrow.INERTIA);
     }
 
     private void playFlameShootSound(AbstractArrow arrow) {

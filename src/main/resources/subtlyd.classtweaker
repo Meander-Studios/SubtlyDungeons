@@ -81,6 +81,8 @@ accessible field net/minecraft/world/entity/ai/goal/target/TargetGoal mob Lnet/m
 accessible method net/minecraft/world/entity/Entity playStepSound (Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V
 accessible method net/minecraft/world/entity/EntityTypes register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType$Builder;)Lnet/minecraft/world/entity/EntityType;
 accessible field net/minecraft/world/entity/player/Player sleepCounter I
+accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow INERTIA F
+accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow WATER_INERTIA F
 
 
 # Data

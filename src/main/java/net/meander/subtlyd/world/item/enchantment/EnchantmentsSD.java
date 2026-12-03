@@ -22,6 +22,7 @@ import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
@@ -29,12 +30,12 @@ import net.minecraft.world.item.enchantment.EnchantmentTarget;
 import net.minecraft.world.item.enchantment.LevelBasedValue;
 import net.minecraft.world.item.enchantment.effects.AddValue;
 import net.minecraft.world.item.enchantment.effects.ApplyMobEffect;
+import net.minecraft.world.item.enchantment.effects.SetValue;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import org.jspecify.annotations.NonNull;
 
 /**
  * @see net.minecraft.world.item.enchantment.Enchantments
@@ -46,9 +47,9 @@ public class EnchantmentsSD {
     public static final ResourceKey<Enchantment> ILLAGERS_BANE = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("illagers_bane"));
     public static final ResourceKey<Enchantment> ENERVATION = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("enervation"));
     public static final ResourceKey<Enchantment> CLEAVING = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("cleaving"));
-    public static final ResourceKey<Enchantment> CLEAVING = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("cleaving"));
+    public static final ResourceKey<Enchantment> NAUTICAL = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("nautical"));
 
-    public static void bootstrap(@NonNull BootstrapContext<Enchantment> context) {
+    public static void bootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);
         HolderGetter<Enchantment> enchantments = context.lookup(Registries.ENCHANTMENT);
         HolderGetter<EntityType<?>> entityTypes = context.lookup(Registries.ENTITY_TYPE);
@@ -170,6 +171,26 @@ public class EnchantmentsSD {
                     .withEffect(
                             EnchantmentEffectComponents.DAMAGE,
                             new AddValue(LevelBasedValue.perLevel(1.0F))
+                    )
+                    .build(currentEnchantment.identifier())
+            );
+
+            currentEnchantment = NAUTICAL;
+
+            context.register(currentEnchantment, Enchantment.enchantment(
+                            Enchantment.definition(
+                                    items.getOrThrow(ItemTags.CROSSBOW_ENCHANTABLE),
+                                    items.getOrThrow(ItemTags.CROSSBOW_ENCHANTABLE),
+                                    1,
+                                    1,
+                                    Enchantment.constantCost(1),
+                                    Enchantment.constantCost(41),
+                                    4,
+                                    EquipmentSlotGroup.MAINHAND
+                            ))
+                    .withEffect(
+                            EnchantmentEffectComponentsSD.WATER_INERTIA,
+                            new SetValue(LevelBasedValue.constant(AbstractArrow.INERTIA))
                     )
                     .build(currentEnchantment.identifier())
             );
