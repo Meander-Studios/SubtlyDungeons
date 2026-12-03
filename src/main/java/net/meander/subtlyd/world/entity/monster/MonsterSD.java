@@ -49,7 +49,7 @@ public class MonsterSD {
 
                     monsterVariant = getUndeadVariant(monster, variantType);
 
-                    if (monsterVariant != null) {
+                    if (monsterVariant != null && monsterVariant != monster.getType()) {
                         undead = monsterVariant.create(serverLevel, spawnReason);
                     }
                 }
