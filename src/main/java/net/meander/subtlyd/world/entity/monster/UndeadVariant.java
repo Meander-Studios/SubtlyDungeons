@@ -1,7 +1,7 @@
 package net.meander.subtlyd.world.entity.monster;
 
 public enum UndeadVariant {
-    TEMPERATE,
+    NORMAL,
     COLD,
     DRY,
     AQUATIC,

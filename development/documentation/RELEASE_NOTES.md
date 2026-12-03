@@ -5,7 +5,7 @@
 - Will reset the drinker's Freezing ticks to 0
 
 ### Monster Variant Spawning
-- Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned) will now start to spawn in place of their Zombie variants
+- Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned) will now start to spawn in place of their normal variants
   - The variant to temperate monster ratio will grow with Local Difficulty
     - Variants will take up 100% of spawns when Local Difficulty is greater than 3.0
   - Variant biome priority is Cold -> Dry -> Swampy -> Aquatic

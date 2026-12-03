@@ -30,7 +30,7 @@ public class MonsterSD {
 
             if (difficulty.isHarderThan(random.nextFloat() * 3.0F)) {
                 Holder<Biome> biome = level.getBiome(pos);
-                UndeadVariant variantType = UndeadVariant.TEMPERATE;
+                UndeadVariant variantType = UndeadVariant.NORMAL;
                 Monster undead = null;
                 ServerLevel serverLevel = level.getLevel();
 
