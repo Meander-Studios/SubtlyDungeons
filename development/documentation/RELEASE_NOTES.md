@@ -93,7 +93,7 @@
 - Created `spawns_aquatic_variant_monsters` biome tag
 - Created `supports_deep_water_vision` mob effect tag
 
-### Bug Fixes
+### Bug Fixes & Optimizations
 - Fixed bug causing all skins to appear slim on the Title Screen
 - Fixed bug causing the Experimental GUI settings option to display twice
 - Fixed bug causing flaming arrows to destroy non-flammable blocks
@@ -103,3 +103,4 @@
 - Fixed memory leaks relating to occlusion
 - Fixed bug causing Conduit advancements to be granted incorrectly
 - Fixed bug preventing Command Macros from being listed properly in the Controls Screen
+- Fixed bugs related to data-driven scansorial entities
