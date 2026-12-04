@@ -42,8 +42,9 @@ public class LeavesBlockMixin {
         Optional<Holder<SoundEvent>> soundEvent = Optional.of(instance.ambientSound());
         Optional<ResourceKey<SoundEvent>> leavesSound = SoundEventsSD.LEAVES_AMBIENT.unwrapKey();
 
-        if (!block.defaultBlockState().is(BlockTagsSD.REQUIRED_FOR_LEAF_AMBIENCE)) {
+        if (block.defaultBlockState().is(BlockTagsSD.REQUIRED_FOR_LEAF_AMBIENCE)) {
             Holder<Biome> biome = level.getBiome(pos);
+
             if (leavesSound.isPresent() && soundEvent.get().is(leavesSound.get()) && !biome.value().coldEnoughToSnow(pos, level.getSeaLevel())) {
                 instance.playAmbientLeavesSounds(level, pos, block, random);
             }
