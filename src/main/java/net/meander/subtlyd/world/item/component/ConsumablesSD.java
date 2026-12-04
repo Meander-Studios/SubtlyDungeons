@@ -19,7 +19,6 @@ public class ConsumablesSD {
             .onConsume(RemoveNegativeStatusEffectsConsumeEffect.INSTANCE)
             .build();
     public static final Consumable CHOCOLATE_BOTTLE = Consumables.defaultDrink()
-            .consumeSeconds(2.0F)
             .onConsume(RemoveFreezingConsumeEffect.INSTANCE)
             .build();
 }
