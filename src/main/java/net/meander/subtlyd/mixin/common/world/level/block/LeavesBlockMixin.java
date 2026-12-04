@@ -1,6 +1,7 @@
 package net.meander.subtlyd.mixin.common.world.level.block;
 
 import net.meander.subtlyd.sounds.SoundEventsSD;
+import net.meander.subtlyd.tags.BlockTagsSD;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
@@ -10,7 +11,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.animal.TemperatureVariants;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -38,11 +38,11 @@ public class LeavesBlockMixin {
                     target = "Lnet/minecraft/world/level/block/sounds/AmbientLeavesBlockSoundPlayer;playAmbientLeavesSounds(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/util/RandomSource;)V"
             )
     )
-    private void cancelSounds(AmbientLeavesBlockSoundPlayer instance, Level level, BlockPos pos, Block block, RandomSource random) {
+    private void playAmbientLeavesBlockSounds(AmbientLeavesBlockSoundPlayer instance, Level level, BlockPos pos, Block block, RandomSource random) {
         Optional<Holder<SoundEvent>> soundEvent = Optional.of(instance.ambientSound());
         Optional<ResourceKey<SoundEvent>> leavesSound = SoundEventsSD.LEAVES_AMBIENT.unwrapKey();
 
-        if (!block.defaultBlockState().is(Blocks.PALE_OAK_LEAVES)) {
+        if (!block.defaultBlockState().is(BlockTagsSD.REQUIRED_FOR_LEAF_AMBIENCE)) {
             if (leavesSound.isPresent() && soundEvent.get().is(leavesSound.get()) && level.getClimateAsTemperatureVariant(pos) != TemperatureVariants.COLD) {
                 instance.playAmbientLeavesSounds(level, pos, block, random);
             }

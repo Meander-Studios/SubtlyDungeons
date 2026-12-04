@@ -12,8 +12,8 @@ public class BlockTagsSD {
     public static final TagKey<Block> TRIGGERS_AMBIENT_WIND_BLOCK_SOUNDS = create("triggers_ambient_wind_block_sounds");
     public static final TagKey<Block> TRIGGERS_AMBIENT_BUSH_BLOCK_SOUNDS = create("triggers_ambient_bush_block_sounds");
     public static final TagKey<Block> TRIGGERS_AMBIENT_GRASS_BLOCK_SOUNDS = create("triggers_ambient_grass_block_sounds");
+    public static final TagKey<Block> REQUIRED_FOR_LEAF_AMBIENCE = create("required_for_leaf_ambience");
     public static final TagKey<Block> TALL_PLANTS = create("tall_plants");
-    public static final TagKey<Block> SILENT_FOLIAGE = create("silent_foliage");
     public static final TagKey<Block> ARROW_FLAMMABLE = create("arrow_flammable");
     public static final TagKey<Block> CHILLS_SNOW_GOLEM = create("chills_snow_golem");
 

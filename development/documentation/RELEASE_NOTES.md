@@ -84,14 +84,16 @@
 
 ## Technical Changes
 ### Data Tags
-- Created `dyed_terracotta_stairs` block item tag
-- Created `dyed_terracotta_slabs` block item tag
-- Created `chills_snow_golem` block tag
-- Created `spawns_cold_variant_monsters` biome tag
-- Created `spawns_dry_variant_monsters` biome tag
-- Created `spawns_swampy_variant_monsters` biome tag
-- Created `spawns_aquatic_variant_monsters` biome tag
-- Created `supports_deep_water_vision` mob effect tag
+- Added `dyed_terracotta_stairs` block item tag
+- Added `dyed_terracotta_slabs` block item tag
+- Added `chills_snow_golem` block tag
+- Added `required_for_leaf_ambience` block tag
+- Added `spawns_cold_variant_monsters` biome tag
+- Added `spawns_dry_variant_monsters` biome tag
+- Added `spawns_swampy_variant_monsters` biome tag
+- Added `spawns_aquatic_variant_monsters` biome tag
+- Added `supports_deep_water_vision` mob effect tag
+- Removed `silent_foliage` block tag
 
 ### Bug Fixes & Optimizations
 - Fixed bug causing all skins to appear slim on the Title Screen

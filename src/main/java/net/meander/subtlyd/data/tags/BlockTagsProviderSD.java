@@ -133,6 +133,10 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
         tag(BlockTagsSD.TRIGGERS_AMBIENT_GRASS_BLOCK_SOUNDS)
                 .add(BlockItemIds.TALL_GRASS.block())
                 .add(BlockItemIds.LARGE_FERN.block());
+        tag(BlockTagsSD.REQUIRED_FOR_LEAF_AMBIENCE)
+                .forceAddTag(BlockTags.LEAVES)
+                .remove(BlockItemIds.PALE_OAK_LEAVES.block())
+                .remove(BlockItemIds.DARK_OAK_LEAVES.block());
         tag(BlockTagsSD.TALL_PLANTS)
                 .addAll(registries.lookupOrThrow(Registries.BLOCK).listElements().filter(b -> b.value() instanceof DoublePlantBlock).map(Holder.Reference::key));
         tag(BlockTags.REPLACEABLE_BY_MUSHROOMS)
@@ -179,8 +183,6 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIdsSD.IRON_GRATE.block());
         tag(BlockTags.DRAGON_IMMUNE)
                 .add(BlockItemIdsSD.IRON_GRATE.block());
-        tag(BlockTagsSD.SILENT_FOLIAGE)
-                .add(BlockItemIds.PALE_OAK_LEAVES.block());
         tag(BlockTagsSD.ARROW_FLAMMABLE)
                 .addAll(registries.lookupOrThrow(Registries.BLOCK).listElements().filter(b -> b.value().defaultBlockState().ignitedByLava()).map(Holder.Reference::key))
                 .forceAddTag(BlockTags.FLOWERS);
