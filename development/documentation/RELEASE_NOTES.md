@@ -78,7 +78,7 @@
 ### Crafting
 - Golden Apples and Enchanted Golden Apples will no longer unlock the Apple Pie recipe
 - Red Mushrooms and Shelf Mushrooms will now unlock the Pottage recipe
-- The recipe for a Lit Campfire is no longer granted by having sticks
+- Sticks Apples will no longer unlock the Lit Campfire recipe
 
 ### Sounds
 - Changed Chorus Flower growth sounds to be audible from further distances
