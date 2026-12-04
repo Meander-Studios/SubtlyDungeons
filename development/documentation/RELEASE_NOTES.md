@@ -104,7 +104,7 @@
 - Added `spawns_aquatic_variant_monsters` biome tag
 - Added `has_frigid_water` biome tag
 - Added `supports_deep_water_vision` mob effect tag
-- Removed `silent_foliage` block tag
+- Renamed `silent_foliage` block tag to `has_silent_bugs`
 
 ### Bug Fixes & Optimizations
 - Fixed bug causing all skins to appear slim on the Title Screen

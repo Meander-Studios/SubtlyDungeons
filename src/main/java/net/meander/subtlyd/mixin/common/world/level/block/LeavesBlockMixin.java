@@ -8,8 +8,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.animal.TemperatureVariants;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
@@ -43,7 +43,8 @@ public class LeavesBlockMixin {
         Optional<ResourceKey<SoundEvent>> leavesSound = SoundEventsSD.LEAVES_AMBIENT.unwrapKey();
 
         if (!block.defaultBlockState().is(BlockTagsSD.REQUIRED_FOR_LEAF_AMBIENCE)) {
-            if (leavesSound.isPresent() && soundEvent.get().is(leavesSound.get()) && level.getClimateAsTemperatureVariant(pos) != TemperatureVariants.COLD) {
+            Holder<Biome> biome = level.getBiome(pos);
+            if (leavesSound.isPresent() && soundEvent.get().is(leavesSound.get()) && !biome.value().coldEnoughToSnow(pos, level.getSeaLevel())) {
                 instance.playAmbientLeavesSounds(level, pos, block, random);
             }
         }

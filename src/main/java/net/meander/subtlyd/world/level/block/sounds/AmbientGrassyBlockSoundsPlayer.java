@@ -1,12 +1,13 @@
 package net.meander.subtlyd.world.level.block.sounds;
 
 import net.meander.subtlyd.sounds.SoundEventsSD;
+import net.meander.subtlyd.tags.BiomeTagsSD;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.animal.TemperatureVariants;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 /**
@@ -23,7 +24,9 @@ public class AmbientGrassyBlockSoundsPlayer {
     }
 
     public static boolean shouldPlayInsectSounds(final Level level, final BlockPos blockPos, final RandomSource random) {
-        if (!level.isRaining() && level.getClimateAsTemperatureVariant(blockPos) != TemperatureVariants.COLD && !level.getBiome(blockPos).is(Biomes.PALE_GARDEN)) {
+        Holder<Biome> biome = level.getBiome(blockPos);
+
+        if (!level.isRaining() && !biome.is(BiomeTagsSD.HAS_SILENT_BUGS) && !biome.value().coldEnoughToSnow(blockPos, level.getSeaLevel())) {
             if (level.isDarkOutside() && random.nextInt(IDLE_SOUND_CHANCE_NIGHT) == 0) {
                 return true;
             } else {

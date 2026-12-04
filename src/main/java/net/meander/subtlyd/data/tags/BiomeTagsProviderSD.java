@@ -93,5 +93,21 @@ public class BiomeTagsProviderSD extends FabricTagsProvider<Biome> {
                 .add(Biomes.FROZEN_OCEAN)
                 .add(Biomes.FROZEN_PEAKS)
                 .add(Biomes.ICE_CAVES);
+        tag(BiomeTagsSD.HAS_SILENT_BUGS)
+                .add(Biomes.PALE_GARDEN)
+                .add(Biomes.DARK_FOREST)
+                .add(Biomes.SNOWY_PLAINS)
+                .add(Biomes.SNOWY_PLAINS)
+                .add(Biomes.SNOWY_BEACH)
+                .add(Biomes.SNOWY_TAIGA)
+                .add(Biomes.ICE_SPIKES)
+                .add(Biomes.SNOWY_SLOPES)
+                .add(Biomes.GROVE)
+                .add(Biomes.JAGGED_PEAKS)
+                .add(Biomes.FROZEN_RIVER)
+                .add(Biomes.DEEP_FROZEN_OCEAN)
+                .add(Biomes.FROZEN_OCEAN)
+                .add(Biomes.FROZEN_PEAKS)
+                .add(Biomes.ICE_CAVES);
     }
 }
