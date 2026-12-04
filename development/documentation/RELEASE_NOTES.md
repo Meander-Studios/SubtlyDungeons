@@ -1,4 +1,4 @@
-# [6.0] - UNRELEASED
+# [6.0] - Temperate Tides Part 1
 ## New Features
 ### Chocolate Bottle
 - Added Chocolate Bottles, which can be crafted with Sugar, Cocao Beans, and a Water Bottle
