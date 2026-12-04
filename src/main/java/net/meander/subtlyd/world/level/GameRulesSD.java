@@ -14,6 +14,7 @@ public class GameRulesSD {
     public static final GameRule<Boolean> ARROW_ARSON = registerBoolean("arrow_arson", GameRuleCategory.UPDATES, true);
     public static final GameRule<Boolean> ADVANCED_MOBS = registerBoolean("advanced_mobs", GameRuleCategory.MOBS, true);
     public static final GameRule<Integer> BLADE_CLASH_WINDOW = registerInteger("blade_clash_window", GameRuleCategory.PLAYER, 10, 0);
+    public static final GameRule<Boolean> ADVANCED_HOMEOSTASIS = registerBoolean("advanced_homeostasis", GameRuleCategory.PLAYER, false);
 
     public static void registration() {
         UtilSD.LOGGER.debug("Registering game rules...");}

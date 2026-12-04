@@ -257,6 +257,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         addGameRuleDesc(translationBuilder, GameRulesSD.ADVANCED_MOBS, "Allows advanced mob behaviors (including nocturnal hunting, flock panicking, etc.)");
         addGameRule(translationBuilder, GameRulesSD.BLADE_CLASH_WINDOW, "Blade clash window");
         addGameRuleDesc(translationBuilder, GameRulesSD.BLADE_CLASH_WINDOW, "The window of time (in ticks) that two entities must attack each other within, to trigger a blade clash. A value of 0 disables this feature.");
+        addGameRule(translationBuilder, GameRulesSD.ADVANCED_HOMEOSTASIS, "Advanced homeostasis");
+        addGameRuleDesc(translationBuilder, GameRulesSD.ADVANCED_HOMEOSTASIS, "Certain environments become hazardous to players without proper equipment.");
 
         translationBuilder.add("multiplayer.stopSleeping", "Stop Sleeping");
     }

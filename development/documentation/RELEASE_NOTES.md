@@ -4,6 +4,10 @@
 - Added Chocolate Bottles, which can be crafted with Sugar, Cocao Beans, and a Water Bottle
 - Will reset the drinker's Freezing ticks to 0
 
+### Frigid Water
+- When enabled via GameRule, water in cold environments can cause players to freeze
+- Can be negated by having light sources nearby
+
 ### Monster Variant Spawning
 - Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned) will now start to spawn in place of their normal variants
   - The variant to temperate monster ratio will grow with Local Difficulty
@@ -27,6 +31,12 @@
 - Added Stripped Log Slabs
 - Added Stem Slabs
 - Added Stripped Stem Slabs
+
+### GameRules
+- Added Advanced Homeostasis
+  - When enabled, certain environments become hazardous to players without proper equipment
+  - False by default
+  - Currently, this only toggles frigid water
 
 ### UI
 - Added new experimental Multiplayer UI
@@ -92,6 +102,7 @@
 - Added `spawns_dry_variant_monsters` biome tag
 - Added `spawns_swampy_variant_monsters` biome tag
 - Added `spawns_aquatic_variant_monsters` biome tag
+- Added `has_frigid_water` biome tag
 - Added `supports_deep_water_vision` mob effect tag
 - Removed `silent_foliage` block tag
 
@@ -106,3 +117,4 @@
 - Fixed bug causing Conduit advancements to be granted incorrectly
 - Fixed bug preventing Command Macros from being listed properly in the Controls Screen
 - Fixed bugs related to data-driven scansorial entities
+- Fixed Deep Frozen Ocean Snow Blocks not playing wind sounds

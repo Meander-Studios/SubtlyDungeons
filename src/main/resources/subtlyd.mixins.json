@@ -77,6 +77,7 @@
     "common.world.level.levelgen.feature.treedecorators.ShelfMushroomDecoratorMixin",
     "common.world.level.levelgen.structure.structures.OceanMonumentStructureMixin",
     "common.world.level.levelgen.structure.structures.SwampHutPieceMixin",
+    "common.world.level.material.WaterFluidMixin",
     "common.world.level.storage.PlayerDataStorageMixin",
     "common.world.level.storage.loot.functions.LootItemFunctionsMixin",
     "common.world.level.storage.loot.predicates.LootItemConditionTypesMixin"

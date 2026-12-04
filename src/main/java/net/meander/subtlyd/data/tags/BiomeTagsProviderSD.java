@@ -24,15 +24,16 @@ public class BiomeTagsProviderSD extends FabricTagsProvider<Biome> {
     protected void addTags(HolderLookup.Provider registries) {
         tag(BiomeTagsSD.IS_WINDY)
                 .add(Biomes.SNOWY_PLAINS)
-                .add(Biomes.ICE_SPIKES)
-                .add(Biomes.FROZEN_OCEAN)
-                .add(Biomes.SNOWY_TAIGA)
-                .add(Biomes.FROZEN_RIVER)
                 .add(Biomes.SNOWY_BEACH)
-                .add(Biomes.FROZEN_PEAKS)
-                .add(Biomes.JAGGED_PEAKS)
+                .add(Biomes.SNOWY_TAIGA)
+                .add(Biomes.ICE_SPIKES)
                 .add(Biomes.SNOWY_SLOPES)
-                .add(Biomes.GROVE);
+                .add(Biomes.GROVE)
+                .add(Biomes.JAGGED_PEAKS)
+                .add(Biomes.FROZEN_RIVER)
+                .add(Biomes.DEEP_FROZEN_OCEAN)
+                .add(Biomes.FROZEN_OCEAN)
+                .add(Biomes.FROZEN_PEAKS);
         tag(BiomeTagsSD.IS_VERY_FOGGY)
                 .add(Biomes.PALE_GARDEN);
         tag(BiomeTagsSD.IS_FOGGY)
@@ -79,5 +80,18 @@ public class BiomeTagsProviderSD extends FabricTagsProvider<Biome> {
                 .add(BiomesSD.WARM_RIVER);
         tag(BiomeTags.SPAWNS_WARM_VARIANT_FROGS)
                 .add(BiomesSD.WARM_RIVER);
+        tag(BiomeTagsSD.HAS_FRIGID_WATER)
+                .add(Biomes.SNOWY_PLAINS)
+                .add(Biomes.SNOWY_BEACH)
+                .add(Biomes.SNOWY_TAIGA)
+                .add(Biomes.ICE_SPIKES)
+                .add(Biomes.SNOWY_SLOPES)
+                .add(Biomes.GROVE)
+                .add(Biomes.JAGGED_PEAKS)
+                .add(Biomes.FROZEN_RIVER)
+                .add(Biomes.DEEP_FROZEN_OCEAN)
+                .add(Biomes.FROZEN_OCEAN)
+                .add(Biomes.FROZEN_PEAKS)
+                .add(Biomes.ICE_CAVES);
     }
 }

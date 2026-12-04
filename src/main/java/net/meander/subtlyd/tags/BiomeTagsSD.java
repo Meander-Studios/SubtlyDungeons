@@ -19,6 +19,7 @@ public class BiomeTagsSD {
     public static final TagKey<Biome> SPAWNS_SWAMPY_VARIANT_MONSTERS = create("spawns_swampy_variant_monsters");
     public static final TagKey<Biome> SPAWNS_AQUATIC_VARIANT_MONSTERS = create("spawns_aquatic_variant_monsters");
     public static final TagKey<Biome> SPAWNS_COLOSSAL_SQUIDS = create("spawns_colossal_squids");
+    public static final TagKey<Biome> HAS_FRIGID_WATER = create("has_frigid_water");
 
     private static TagKey<Biome> create(String string) {
         return TagKey.create(Registries.BIOME, UtilSD.identifier(string));
