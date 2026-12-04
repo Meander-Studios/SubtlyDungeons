@@ -19,7 +19,7 @@
 
 ### Enchantments
 - Added Nautical enchantment
-  - Applies to crossbows
+  - Treasure enchantment exclusive to crossbows
   - Removes the extra fluid resistance from arrows fired underwater
 
 ### Blocks

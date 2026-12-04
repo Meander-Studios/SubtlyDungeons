@@ -14,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 /**
  * @see net.minecraft.data.tags.EnchantmentTagsProvider
+ * @see net.minecraft.data.tags.VanillaEnchantmentTagsProvider
  */
 public class EnchantmentTagsProviderSD extends FabricTagsProvider<Enchantment> {
     public EnchantmentTagsProviderSD(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
@@ -24,7 +25,8 @@ public class EnchantmentTagsProviderSD extends FabricTagsProvider<Enchantment> {
     protected void addTags(HolderLookup.Provider registries) {
         getOrCreateRawBuilder(EnchantmentTags.TREASURE)
                 .addOptionalElement(EnchantmentsSD.ABRADING_CURSE.identifier())
-                .addOptionalElement(EnchantmentsSD.GLYPH_AFFINITY.identifier());
+                .addOptionalElement(EnchantmentsSD.GLYPH_AFFINITY.identifier())
+                .addOptionalElement(EnchantmentsSD.NAUTICAL.identifier());
         getOrCreateRawBuilder(EnchantmentTags.NON_TREASURE)
                 .addOptionalElement(EnchantmentsSD.OCCULT_PROTECTION.identifier())
                 .addOptionalElement(EnchantmentsSD.GLYPH_AFFINITY.identifier())
@@ -49,5 +51,7 @@ public class EnchantmentTagsProviderSD extends FabricTagsProvider<Enchantment> {
         getOrCreateRawBuilder(EnchantmentTagsSD.REPAIRS_EQUIPMENT)
                 .addOptionalElement(Enchantments.MENDING.identifier())
                 .addOptionalElement(Enchantments.UNBREAKING.identifier());
+        getOrCreateRawBuilder(EnchantmentTags.CROSSBOW_EXCLUSIVE)
+                .addOptionalElement(EnchantmentsSD.NAUTICAL.identifier());
     }
 }
