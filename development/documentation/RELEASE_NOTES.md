@@ -33,7 +33,7 @@
 - Added Stripped Stem Slabs
 
 ### GameRules
-- Added Advanced Homeostasis
+- Added Harsh Environments
   - When enabled, certain environments become hazardous to players without proper equipment
   - False by default
   - Currently, this only toggles frigid water

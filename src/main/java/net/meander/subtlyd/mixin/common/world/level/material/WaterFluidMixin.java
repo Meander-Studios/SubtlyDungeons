@@ -28,7 +28,7 @@ public class WaterFluidMixin {
         if (server != null && entity instanceof Player) {
             GameRules gameRules = server.getGameRules();
 
-            if (gameRules.get(GameRulesSD.ADVANCED_HOMEOSTASIS)) {
+            if (gameRules.get(GameRulesSD.HARSH_ENVIRONMENTS)) {
                 Holder<Biome> biome = level.getBiome(pos);
 
                 if (biome.is(BiomeTagsSD.HAS_FRIGID_WATER) && level.getBrightness(LightLayer.BLOCK, pos) < 13) {
