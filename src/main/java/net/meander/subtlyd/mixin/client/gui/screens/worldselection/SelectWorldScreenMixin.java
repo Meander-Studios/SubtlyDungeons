@@ -38,7 +38,6 @@ public abstract class SelectWorldScreenMixin extends Screen {
     @Shadow @Nullable private Button recreateButton;
     @Shadow protected EditBox searchBox;
     @Shadow private WorldSelectionList list;
-    private static final boolean USE_EXPERIMENTAL_GUI = Minecraft.getInstance().options.experimentalGui().get();
     private final int ROW_SPACING = 4;
     private final Minecraft minecraft = Minecraft.getInstance();
 
@@ -55,7 +54,7 @@ public abstract class SelectWorldScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("HEAD"), cancellable = true)
     private void rearrangeGui(CallbackInfo ci) {
-        if (USE_EXPERIMENTAL_GUI) {
+        if (UtilSD.USE_EXPERIMENTAL_GUI) {
             final int LARGE_BUTTON_WIDTH = 64;
             final int BUTTON_WIDTH = 48;
             final SelectWorldScreen selectWorldScreen = (SelectWorldScreen) (Object) this;
@@ -118,7 +117,7 @@ public abstract class SelectWorldScreenMixin extends Screen {
 
     @Inject(method = "createFooterButtons", at = @At("HEAD"), cancellable = true)
     private void createFooterButtons(Consumer<WorldSelectionList.WorldListEntry> joinWorld, WorldSelectionList list, CallbackInfo ci) {
-        if (USE_EXPERIMENTAL_GUI) {
+        if (UtilSD.USE_EXPERIMENTAL_GUI) {
             int BUTTON_MIDDLE_X = 100;
 
             GridLayout footerLayout = layout.addToFooter(new GridLayout().columnSpacing(8).rowSpacing(ROW_SPACING));

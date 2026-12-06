@@ -1,6 +1,7 @@
 package net.meander.subtlyd.mixin.client.gui.screens.worldselection;
 
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -23,11 +24,10 @@ import java.nio.file.Path;
 @Mixin(WorldSelectionList.class)
 public class WorldSelectionListMixin {
     @Shadow @Final private Screen screen;
-    private static final boolean USE_EXPERIMENTAL_GUI = Minecraft.getInstance().options.experimentalGui().get();
 
     @Inject(method = "getRowWidth", at = @At("RETURN"), cancellable = true)
     public void getRowWidth(CallbackInfoReturnable<Integer> cir) {
-        if (USE_EXPERIMENTAL_GUI) {
+        if (UtilSD.USE_EXPERIMENTAL_GUI) {
             cir.setReturnValue(screen.width - 8);
         }
     }
@@ -35,7 +35,6 @@ public class WorldSelectionListMixin {
     @Mixin(targets = "net.minecraft.client.gui.screens.worldselection.WorldSelectionList$WorldListEntry")
     private abstract static class WorldListEntryMixin extends WorldSelectionList.Entry implements SelectableEntry {
         @Shadow @Final private LevelSummary summary;
-        private static final boolean USE_EXPERIMENTAL_GUI = Minecraft.getInstance().options.experimentalGui().get();
         private static final int ICON_WIDTH = 57;
         private static final int ICON_HEIGHT = 32;
 
@@ -48,7 +47,7 @@ public class WorldSelectionListMixin {
 
         @ModifyArgs(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"))
         private void modifyWorldIconWidth(Args args) {
-            if (USE_EXPERIMENTAL_GUI) {
+            if (UtilSD.USE_EXPERIMENTAL_GUI) {
                 args.set(6, ICON_WIDTH);
                 args.set(8, ICON_WIDTH);
             }
@@ -56,7 +55,7 @@ public class WorldSelectionListMixin {
 
         @ModifyArg(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fill(IIIII)V"), index = 2)
         private int modifyWorldIconFillWidth(int x1) {
-            if (USE_EXPERIMENTAL_GUI) {
+            if (UtilSD.USE_EXPERIMENTAL_GUI) {
                 return getContentX() + ICON_WIDTH;
             }
 
@@ -68,7 +67,7 @@ public class WorldSelectionListMixin {
          */
         @Redirect(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry;mouseOverIcon(III)Z"))
         private boolean modifyIsOverIcon(WorldSelectionList.WorldListEntry instance, final int relX, final int relY, final int size, final GuiGraphicsExtractor graphics) {
-            if (USE_EXPERIMENTAL_GUI) {
+            if (UtilSD.USE_EXPERIMENTAL_GUI) {
                 return isMouseWithin(graphics.mouseX(), graphics.mouseY(), getContentX() + ICON_WIDTH, getContentY() + size);
             }
 
@@ -77,7 +76,7 @@ public class WorldSelectionListMixin {
 
         @Redirect(method = "extractContent", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIII)V"))
         private void modifyPlayButtonIconSprite(GuiGraphicsExtractor instance, final GuiPipeline guiPipeline, final Identifier location, final int x, final int y, final int width, final int height) {
-            if (USE_EXPERIMENTAL_GUI) {
+            if (UtilSD.USE_EXPERIMENTAL_GUI) {
                 int MID_ICON = getContentX() + ICON_WIDTH / 4;
 
                 instance.blitSprite(guiPipeline, location, MID_ICON, getContentY(), width, height);
@@ -86,7 +85,7 @@ public class WorldSelectionListMixin {
 
         @Inject(method = "getTextX", at = @At("RETURN"), cancellable = true)
         private void extendTextWidth(CallbackInfoReturnable<Integer> cir) {
-            if (USE_EXPERIMENTAL_GUI) {
+            if (UtilSD.USE_EXPERIMENTAL_GUI) {
                 cir.setReturnValue(getContentX() + ICON_WIDTH + 3);
             }
         }
@@ -96,7 +95,7 @@ public class WorldSelectionListMixin {
          */
         @Redirect(method = "mouseClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/worldselection/WorldSelectionList$WorldListEntry;mouseOverIcon(III)Z"))
         private boolean modifyIsClickedIcon(WorldSelectionList.WorldListEntry instance, int relX, int relY, int size, final MouseButtonEvent event, final boolean doubleClick) {
-            if (USE_EXPERIMENTAL_GUI) {
+            if (UtilSD.USE_EXPERIMENTAL_GUI) {
                 return isMouseWithin((int) event.x(), (int) event.y(), getContentX() + ICON_WIDTH, getContentY() + ICON_HEIGHT);
             }
 
