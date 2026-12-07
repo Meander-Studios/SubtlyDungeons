@@ -16,14 +16,16 @@ import java.nio.file.Path;
 
 public class CustomTerrainSettings {
     private static final double MIN_VALUE_OCEAN = 0.1;
-    private static final double MAX_VALUE_OCEAN = 1.75;
+    private static final double MAX_VALUE_OCEAN = 2.0; //  TODO Test
     private static final String dataFile = "custom_terrain_settings.json";
-    public static boolean isWorldCopy = false;
-    public static double masterScale = CustomTerrainSettingsScreen.initialMaster;
-    public static double continentScale = CustomTerrainSettingsScreen.initialContinent;
-    public static double biomeScale = CustomTerrainSettingsScreen.initialBiome;
-    public static double erosionScale = CustomTerrainSettingsScreen.initialErosion;
-    public static double oceanDepthScale = CustomTerrainSettingsScreen.initialOceanDepth;
+    public static final double DEFAULT_SCALE = 2.0;
+    public static final double DEFAULT_OCEAN_DEPTH = 1.5;
+    private  static boolean isWorldCopy = false;
+    public static double masterScale = DEFAULT_SCALE;
+    public static double continentScale = DEFAULT_SCALE;
+    public static double biomeScale = DEFAULT_SCALE;
+    public static double erosionScale = DEFAULT_SCALE;
+    public static double oceanDepthScale = DEFAULT_OCEAN_DEPTH;
 
     public record TerrainData(double masterScale, double continentScale, double biomeScale, double erosionScale, double oceanDepthScale) {
         public static final Codec<TerrainData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -37,20 +39,32 @@ public class CustomTerrainSettings {
 
     public static void reset() {
         if (!isWorldCopy) {
-            masterScale = 1.0;
-            continentScale = 1.0;
-            biomeScale = 1.0;
-            erosionScale = 1.0;
-            oceanDepthScale = 1.5;
+            masterScale = DEFAULT_SCALE;
+            continentScale = DEFAULT_SCALE;
+            biomeScale = DEFAULT_SCALE;
+            erosionScale = DEFAULT_SCALE;
+            oceanDepthScale = DEFAULT_OCEAN_DEPTH;
         } else {
             isWorldCopy = false;
 
-            masterScale = CustomTerrainSettingsScreen.initialMaster;
-            continentScale = CustomTerrainSettingsScreen.initialContinent;
-            biomeScale = CustomTerrainSettingsScreen.initialBiome;
-            erosionScale = CustomTerrainSettingsScreen.initialErosion;
-            oceanDepthScale = CustomTerrainSettingsScreen.initialOceanDepth;
+            applyTerrainData(
+                    new TerrainData(
+                            CustomTerrainSettingsScreen.initialMaster,
+                            CustomTerrainSettingsScreen.initialContinent,
+                            CustomTerrainSettingsScreen.initialBiome,
+                            CustomTerrainSettingsScreen.initialErosion,
+                            CustomTerrainSettingsScreen.initialOceanDepth
+                    )
+            );
         }
+    }
+
+    public static void applyTerrainData(TerrainData data) {
+        masterScale = data.masterScale();
+        continentScale = data.continentScale();
+        biomeScale = data.biomeScale();
+        erosionScale = data.erosionScale();
+        oceanDepthScale = data.oceanDepthScale();
     }
 
     private static CustomTerrainSettingsScreen getSettingsScreen() {
@@ -69,7 +83,7 @@ public class CustomTerrainSettings {
             masterScale = snapped;
             continentScale = snapped;
             biomeScale = snapped;
-            erosionScale = Math.clamp(getSoftScale(CustomTerrainSettingsScreen.initialErosion, snapped), MthSD.POWER_OF_2_STEPS[0], MthSD.POWER_OF_2_STEPS[8]);
+            erosionScale = snapped;
             oceanDepthScale = Math.clamp(getSoftScale(CustomTerrainSettingsScreen.initialOceanDepth, newMasterScale), MIN_VALUE_OCEAN, MAX_VALUE_OCEAN);
         }
     }
@@ -96,14 +110,9 @@ public class CustomTerrainSettings {
             if (Files.exists(file)) {
                 JsonElement jsonElement = JsonParser.parseString(Files.readString(file));
                 TerrainData data = TerrainData.CODEC.parse(JsonOps.INSTANCE, jsonElement).getOrThrow(e -> new RuntimeException("Failed to decode settings: " + e));
-
                 isWorldCopy = true;
 
-                masterScale = data.masterScale();
-                continentScale = data.continentScale();
-                biomeScale = data.biomeScale();
-                erosionScale = data.erosionScale();
-                oceanDepthScale = data.oceanDepthScale();
+                applyTerrainData(data);
             }
         } catch (Exception e) {
             UtilSD.LOGGER.error("Error loading custom terrain settings from file: {}", e.getMessage());

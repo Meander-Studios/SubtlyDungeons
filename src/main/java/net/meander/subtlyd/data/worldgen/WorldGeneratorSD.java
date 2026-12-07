@@ -9,13 +9,11 @@ import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
-import net.meander.subtlyd.client.gui.screens.CustomTerrainSettingsScreen;
 import net.meander.subtlyd.data.worldgen.features.FeatureUtilsSD;
 import net.meander.subtlyd.data.worldgen.placement.AquaticPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.MiscOverworldPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.VegetationPlacementsSD;
 import net.meander.subtlyd.tags.BiomeTagsSD;
-import net.meander.subtlyd.util.MthSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
@@ -65,8 +63,6 @@ import java.util.concurrent.CompletableFuture;
 
 public class WorldGeneratorSD implements DataProvider {
     public static final double SOFT_SCALAR = 0.15;
-    private static final double BIOME_SCALAR = 2.0;
-    private static final double EROSION_SCALAR = CustomTerrainSettingsScreen.initialErosion + ((CustomTerrainSettings.biomeScale - 1.0) * SOFT_SCALAR);
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final ResourceKey<DensityFunction> offsetKey = ResourceKey.create(Registries.DENSITY_FUNCTION, Identifier.withDefaultNamespace("overworld/offset"));
     private final PackOutput packOutput;
@@ -210,13 +206,22 @@ public class WorldGeneratorSD implements DataProvider {
      */
     @SuppressWarnings("deprecation")
     private static DensityFunction scaleDensityNode(final DensityFunction densityNode, final double scale) {
-        if (densityNode instanceof NoiseFunction noiseFunction) {
-            double roundedScale = MthSD.roundToTenThousandths(noiseFunction.xzScale() / scale);
+        if (scale > 0.0 && scale != 1.0) {
+            if (densityNode instanceof NoiseFunction noiseFunction) {
+                return new NoiseFunction(
+                        noiseFunction.noise(),
+                        noiseFunction.xzScale() / scale,
+                        noiseFunction.yScale(),
+                        scaleDensityNode(noiseFunction.shiftX(), scale),
+                        scaleDensityNode(noiseFunction.shiftY(), scale),
+                        scaleDensityNode(noiseFunction.shiftZ(), scale)
+                );
+            }
 
-            return DensityFunctions.shiftedNoise2d(noiseFunction.shiftX(), noiseFunction.shiftZ(), roundedScale, noiseFunction.noise());
+            return densityNode.rewriteChildren(child -> scaleDensityNode(child, scale));
         }
 
-        return densityNode.rewriteChildren(child -> scaleDensityNode(child, scale));
+        return densityNode;
     }
 
     private static JsonObject getModifiedSimpleDensityFunction(final HolderLookup.Provider provider, final RegistryOps<JsonElement> regOps, final ResourceKey<DensityFunction> key, final double scale) {
@@ -351,10 +356,10 @@ public class WorldGeneratorSD implements DataProvider {
             Files.createDirectories(materialRulePath.getParent());
 
             Files.writeString(packRoot.resolve(PackResources.PACK_META), GSON.toJson(packMeta));
-            Files.writeString(continentsPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.continents(),  CustomTerrainSettings.continentScale * BIOME_SCALAR)));
-            Files.writeString(erosionPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale * EROSION_SCALAR)));
-            Files.writeString(temperaturePath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale * BIOME_SCALAR)));
-            Files.writeString(vegetationPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale * BIOME_SCALAR)));
+            Files.writeString(continentsPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.continents(),  CustomTerrainSettings.continentScale)));
+            Files.writeString(erosionPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale)));
+            Files.writeString(temperaturePath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale)));
+            Files.writeString(vegetationPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale ))); // TODO Ridges and the rest??
             Files.writeString(offsetPath, GSON.toJson(getModifiedOffsetDensityFunction(provider, ops)));
             Files.writeString(noiseSettingsPath, GSON.toJson(overworldSettings));
             Files.writeString(materialRulePath, GSON.toJson(materialRule));
@@ -379,10 +384,10 @@ public class WorldGeneratorSD implements DataProvider {
             MaterialRule overworldMaterialRule = materialRuleReg.getOrThrow(OverworldMaterialRules.OVERWORLD).value();
             NoiseGeneratorSettings overworldNoiseSettings = noiseRegistry.getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
 
-            JsonObject continents = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.continents(), CustomTerrainSettings.continentScale * BIOME_SCALAR);
-            JsonObject erosion = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale * EROSION_SCALAR);
-            JsonObject temperature = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale * BIOME_SCALAR);
-            JsonObject vegetation = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale * BIOME_SCALAR);
+            JsonObject continents = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.continents(), CustomTerrainSettings.continentScale);
+            JsonObject erosion = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale);
+            JsonObject temperature = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale);
+            JsonObject vegetation = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale);
             JsonObject offset = getModifiedOffsetDensityFunction(provider, ops);
             JsonElement noiseSettings = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, overworldNoiseSettings).getOrThrow(IllegalStateException::new);
             JsonElement materialRule = MaterialRule.CODEC.encodeStart(ops, overworldMaterialRule).getOrThrow(IllegalStateException::new);

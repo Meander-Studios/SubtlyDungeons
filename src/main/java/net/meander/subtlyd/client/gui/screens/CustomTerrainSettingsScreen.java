@@ -41,10 +41,10 @@ public class CustomTerrainSettingsScreen extends Screen {
     private AbstractSliderButton biomeSlider;
     private AbstractSliderButton erosionSlider;
     private AbstractSliderButton oceanSlider;
-    public static double initialMaster = 1.0;
-    public static double initialContinent = 1.0;
-    public static double initialBiome = 1.0;
-    public static double initialErosion = 1.0;
+    public static double initialMaster = 2.0;
+    public static double initialContinent = 2.0;
+    public static double initialBiome = 2.0;
+    public static double initialErosion = 2.0;
     public static double initialOceanDepth = 1.5;
 
     public CustomTerrainSettingsScreen(Screen lastScreen) {
@@ -89,7 +89,7 @@ public class CustomTerrainSettingsScreen extends Screen {
         );
 
         oceanSlider = new RatioSliderButton(0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
-                Component.translatable("createWorld.custom.ocean_depth_scale"), new double[] { 1.0, 1.25, 1.5, 1.75 },
+                Component.translatable("createWorld.custom.ocean_depth_scale"), new double[] { 1.0, 1.25, 1.5, 1.75, 2.0 },// TODO Test
                 CustomTerrainSettings.oceanDepthScale, v -> CustomTerrainSettings.oceanDepthScale = v
         );
 
