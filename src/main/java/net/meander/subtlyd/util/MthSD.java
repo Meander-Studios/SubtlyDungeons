@@ -4,25 +4,14 @@ package net.meander.subtlyd.util;
  * @see net.minecraft.util.Mth
  */
 public class MthSD {
-    public static final double[] POWER_OF_2_STEPS = { 0.0625, 0.125, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0 };
+    public static double snapToPowerOf2(double value) {
+        if (value > 0.0 && Double.isFinite(value)) {
+            double log2 = Math.log(value) / Math.log(2.0);
+            long nearestExponent = Math.round(log2);
 
-    public static double roundToTenThousandths(double value) {
-        return Math.round(value * 10000.0) / 10000.0;
-    }
-
-    public static double snapToPowerOf2(double value, double minValue, double maxValue) {
-        double nearestPow = POWER_OF_2_STEPS[0];
-        double minDiff = Math.abs(value - nearestPow);
-
-        for (double step : POWER_OF_2_STEPS) {
-            double diff = Math.abs(value - step);
-
-            if (diff < minDiff) {
-                minDiff = diff;
-                nearestPow = step;
-            }
+            return Math.pow(2.0, nearestExponent);
         }
 
-        return Math.clamp(nearestPow, minValue, maxValue);
+        return 1.0;
     }
 }

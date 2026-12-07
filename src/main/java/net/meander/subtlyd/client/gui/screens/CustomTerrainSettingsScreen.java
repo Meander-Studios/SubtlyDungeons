@@ -3,7 +3,6 @@ package net.meander.subtlyd.client.gui.screens;
 import com.mojang.datafixers.util.Pair;
 import net.meander.subtlyd.client.gui.components.RatioSliderButton;
 import net.meander.subtlyd.data.worldgen.WorldGeneratorSD;
-import net.meander.subtlyd.util.MthSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -33,29 +32,29 @@ public class CustomTerrainSettingsScreen extends Screen {
     private static final int LONG_SLIDER_WIDTH = 310;
     private static final int SLIDER_WIDTH = 150;
     private static final int SLIDER_HEIGHT = 20;
+    private static final double[] BIOME_SIZE_STEPS = { 1.0 / 16.0, 1.0 / 8.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0 };
     private final Screen lastScreen;
     private final Minecraft minecraft = Minecraft.getInstance();
     private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 33);
+    public final double currentMaster;
+    public final double currentContinent;
+    public final double currentBiome;
+    public final double currentErosion;
+    public final double currentOceanDepth;
     private SliderList list;
     private AbstractSliderButton continentSlider;
     private AbstractSliderButton biomeSlider;
     private AbstractSliderButton erosionSlider;
     private AbstractSliderButton oceanSlider;
-    public static double initialMaster = 2.0;
-    public static double initialContinent = 2.0;
-    public static double initialBiome = 2.0;
-    public static double initialErosion = 2.0;
-    public static double initialOceanDepth = 1.5;
 
     public CustomTerrainSettingsScreen(Screen lastScreen) {
-        this.lastScreen = lastScreen;
-        initialMaster = CustomTerrainSettings.masterScale;
-        initialContinent = CustomTerrainSettings.continentScale;
-        initialBiome = CustomTerrainSettings.biomeScale;
-        initialErosion = CustomTerrainSettings.erosionScale;
-        initialOceanDepth = CustomTerrainSettings.oceanDepthScale;
-
         super(Component.translatable("createWorld.custom.title"));
+        this.lastScreen = lastScreen;
+        this.currentMaster = CustomTerrainSettings.masterScale;
+        this.currentContinent = CustomTerrainSettings.continentScale;
+        this.currentBiome = CustomTerrainSettings.biomeScale;
+        this.currentErosion = CustomTerrainSettings.erosionScale;
+        this.currentOceanDepth = CustomTerrainSettings.oceanDepthScale;
     }
 
     @Override
@@ -65,32 +64,45 @@ public class CustomTerrainSettingsScreen extends Screen {
         list = layout.addToContents(new SliderList());
 
         list.addSingle(new RatioSliderButton(0, 0, LONG_SLIDER_WIDTH, SLIDER_HEIGHT,
-                Component.translatable("createWorld.custom.master_scale"), MthSD.POWER_OF_2_STEPS,
+                Component.translatable("createWorld.custom.master_scale"),
+                BIOME_SIZE_STEPS,
                 CustomTerrainSettings.masterScale,
-                (newValue) -> {
+                newValue -> {
                     CustomTerrainSettings.applyMasterScale(newValue);
                     updateSliders();
                 }
         ));
 
-        continentSlider = new RatioSliderButton(0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
-                Component.translatable("createWorld.custom.continent_scale"), MthSD.POWER_OF_2_STEPS,
-                CustomTerrainSettings.continentScale, v -> CustomTerrainSettings.continentScale = v
+        continentSlider = new RatioSliderButton(
+                0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
+                Component.translatable("createWorld.custom.continent_scale"),
+                BIOME_SIZE_STEPS,
+                CustomTerrainSettings.continentScale,
+                v -> CustomTerrainSettings.continentScale = CustomTerrainSettings.snapAndClampBiomeScale(v)
         );
-
-        biomeSlider = new RatioSliderButton(0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
-                Component.translatable("createWorld.custom.biome_scale"), MthSD.POWER_OF_2_STEPS,
-                CustomTerrainSettings.biomeScale, v -> CustomTerrainSettings.biomeScale = v
+        biomeSlider = new RatioSliderButton(
+                0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
+                Component.translatable("createWorld.custom.biome_scale"),
+                BIOME_SIZE_STEPS,
+                CustomTerrainSettings.biomeScale,
+                v -> {
+                    CustomTerrainSettings.setBiomeScale(v);
+                    updateSliders();
+                }
         );
-
-        erosionSlider = new RatioSliderButton(0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
-                Component.translatable("createWorld.custom.erosion_scale"), MthSD.POWER_OF_2_STEPS,
-                CustomTerrainSettings.erosionScale, v -> CustomTerrainSettings.erosionScale = v
+        erosionSlider = new RatioSliderButton(
+                0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
+                Component.translatable("createWorld.custom.erosion_scale"),
+                BIOME_SIZE_STEPS,
+                CustomTerrainSettings.erosionScale,
+                v -> CustomTerrainSettings.erosionScale = CustomTerrainSettings.snapAndClampBiomeScale(v)
         );
-
-        oceanSlider = new RatioSliderButton(0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
-                Component.translatable("createWorld.custom.ocean_depth_scale"), new double[] { 1.0, 1.25, 1.5, 1.75, 2.0 },// TODO Test
-                CustomTerrainSettings.oceanDepthScale, v -> CustomTerrainSettings.oceanDepthScale = v
+        oceanSlider = new RatioSliderButton(
+                0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
+                Component.translatable("createWorld.custom.ocean_depth_scale"),
+                new double[] { 1.0, 1.25, 1.5, 1.75, 2.0 },
+                CustomTerrainSettings.oceanDepthScale,
+                v -> CustomTerrainSettings.oceanDepthScale = v
         );
 
         list.addDouble(continentSlider, biomeSlider);
@@ -101,13 +113,13 @@ public class CustomTerrainSettingsScreen extends Screen {
     }
 
     private void createFooterButtons() {
-        final int BUTTON_WIDTH = 150;
+        final int buttonWidth = 150;
         LinearLayout footer = layout.addToFooter(LinearLayout.vertical().spacing(4));
         LinearLayout footerButtons = footer.addChild(LinearLayout.horizontal().spacing(8));
 
         footer.defaultCellSetting().alignHorizontallyCenter();
-        footerButtons.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> onDone()).width(BUTTON_WIDTH).build());
-        footerButtons.addChild(Button.builder(CommonComponents.GUI_CANCEL, _ -> onCancel()).width(BUTTON_WIDTH).build());
+        footerButtons.addChild(Button.builder(CommonComponents.GUI_DONE, _ -> onDone()).width(buttonWidth).build());
+        footerButtons.addChild(Button.builder(CommonComponents.GUI_CANCEL, _ -> onCancel()).width(buttonWidth).build());
     }
 
     @Override
@@ -175,11 +187,11 @@ public class CustomTerrainSettingsScreen extends Screen {
     }
 
     private void onCancel() {
-        CustomTerrainSettings.masterScale = initialMaster;
-        CustomTerrainSettings.continentScale = initialContinent;
-        CustomTerrainSettings.biomeScale = initialBiome;
-        CustomTerrainSettings.erosionScale = initialErosion;
-        CustomTerrainSettings.oceanDepthScale = initialOceanDepth;
+        CustomTerrainSettings.masterScale = currentMaster;
+        CustomTerrainSettings.continentScale = currentContinent;
+        CustomTerrainSettings.biomeScale = currentBiome;
+        CustomTerrainSettings.erosionScale = currentErosion;
+        CustomTerrainSettings.oceanDepthScale = currentOceanDepth;
 
         minecraft.gui.setScreen(lastScreen);
     }
@@ -192,7 +204,8 @@ public class CustomTerrainSettingsScreen extends Screen {
 
     private class SliderList extends ContainerObjectSelectionList<SliderList.Entry> {
         public SliderList() {
-            super(CustomTerrainSettingsScreen.this.minecraft,
+            super(
+                    CustomTerrainSettingsScreen.this.minecraft,
                     CustomTerrainSettingsScreen.this.width,
                     CustomTerrainSettingsScreen.this.height - layout.getHeaderHeight() - layout.getFooterHeight(),
                     layout.getHeaderHeight(),

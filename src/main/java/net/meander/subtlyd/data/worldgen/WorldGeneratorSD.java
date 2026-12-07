@@ -58,13 +58,14 @@ import org.joml.Vector3f;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class WorldGeneratorSD implements DataProvider {
-    public static final double SOFT_SCALAR = 0.15;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final ResourceKey<DensityFunction> offsetKey = ResourceKey.create(Registries.DENSITY_FUNCTION, Identifier.withDefaultNamespace("overworld/offset"));
+    private static final ResourceKey<DensityFunction> offsetKey = NoiseRouterData.OVERWORLD_FUNCTIONS.offset();
     private final PackOutput packOutput;
     private final CompletableFuture<HolderLookup.Provider> completableFuture;
 
@@ -187,7 +188,7 @@ public class WorldGeneratorSD implements DataProvider {
         final ResourceKey<Feature> oakBees0002LeafLitter = TreeFeatures.OAK_BEES_0002_LEAF_LITTER;
         final ResourceKey<Feature> oakBees005 = TreeFeatures.OAK_BEES_005;
 
-        return List.of(oak, oakBees002, oakBeesLeafLitter, oakBees0002LeafLitter,  oakBees005);
+        return List.of(oak, oakBees002, oakBeesLeafLitter, oakBees0002LeafLitter, oakBees005);
     }
 
     private static JsonObject buildPackMeta() {
@@ -212,9 +213,9 @@ public class WorldGeneratorSD implements DataProvider {
                         noiseFunction.noise(),
                         noiseFunction.xzScale() / scale,
                         noiseFunction.yScale(),
-                        scaleDensityNode(noiseFunction.shiftX(), scale),
-                        scaleDensityNode(noiseFunction.shiftY(), scale),
-                        scaleDensityNode(noiseFunction.shiftZ(), scale)
+                        noiseFunction.shiftX(),
+                        noiseFunction.shiftY(),
+                        noiseFunction.shiftZ()
                 );
             }
 
@@ -222,6 +223,21 @@ public class WorldGeneratorSD implements DataProvider {
         }
 
         return densityNode;
+    }
+
+    private static Map<ResourceKey<DensityFunction>, Double> getScaledOverworldFunctions() {
+        Map<ResourceKey<DensityFunction>, Double> scaledFunctions = new LinkedHashMap<>();
+
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.factor(), CustomTerrainSettings.biomeScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.jaggedness(), CustomTerrainSettings.biomeScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.continents(), CustomTerrainSettings.continentScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.depth(), CustomTerrainSettings.continentScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.slopedCheese(), CustomTerrainSettings.continentScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale);
+
+        return scaledFunctions;
     }
 
     private static JsonObject getModifiedSimpleDensityFunction(final HolderLookup.Provider provider, final RegistryOps<JsonElement> regOps, final ResourceKey<DensityFunction> key, final double scale) {
@@ -236,7 +252,6 @@ public class WorldGeneratorSD implements DataProvider {
     }
 
     private static JsonObject getModifiedOffsetDensityFunction(final HolderLookup.Provider provider, final RegistryOps<JsonElement> regOps) {
-        ResourceKey<DensityFunction> offsetKey = NoiseRouterData.OVERWORLD_FUNCTIONS.offset();
         HolderLookup.RegistryLookup<DensityFunction> registry = provider.lookupOrThrow(Registries.DENSITY_FUNCTION);
 
         float scale = (float) CustomTerrainSettings.oceanDepthScale - 1.0F;
@@ -280,6 +295,7 @@ public class WorldGeneratorSD implements DataProvider {
         if (original.ignoreVines()) {
             builder.ignoreVines();
         }
+
         return builder;
     }
 
@@ -336,10 +352,6 @@ public class WorldGeneratorSD implements DataProvider {
             JsonElement materialRule = MaterialRule.CODEC.encodeStart(ops, overworldMaterialRule).getOrThrow(IllegalStateException::new);
 
             final Path packRoot = tempPackDir.resolve("custom_terrain");
-            final Path continentsPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.continents().identifier());
-            final Path erosionPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion().identifier());
-            final Path temperaturePath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature().identifier());
-            final Path vegetationPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation().identifier());
             final Path offsetPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, offsetKey.identifier());
             final Path noiseSettingsPath = resolveResourcePath(packRoot, Registries.NOISE_SETTINGS, NoiseGeneratorSettings.OVERWORLD.identifier());
             final Path materialRulePath = resolveResourcePath(packRoot, Registries.MATERIAL_RULE, OverworldMaterialRules.OVERWORLD.identifier());
@@ -347,19 +359,19 @@ public class WorldGeneratorSD implements DataProvider {
             JsonObject packMeta = buildPackMeta();
 
             Files.createDirectories(packRoot);
-            Files.createDirectories(continentsPath.getParent());
-            Files.createDirectories(erosionPath.getParent());
-            Files.createDirectories(temperaturePath.getParent());
-            Files.createDirectories(vegetationPath.getParent());
             Files.createDirectories(offsetPath.getParent());
             Files.createDirectories(noiseSettingsPath.getParent());
             Files.createDirectories(materialRulePath.getParent());
 
             Files.writeString(packRoot.resolve(PackResources.PACK_META), GSON.toJson(packMeta));
-            Files.writeString(continentsPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.continents(),  CustomTerrainSettings.continentScale)));
-            Files.writeString(erosionPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale)));
-            Files.writeString(temperaturePath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale)));
-            Files.writeString(vegetationPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale ))); // TODO Ridges and the rest??
+
+            for (Map.Entry<ResourceKey<DensityFunction>, Double> entry : getScaledOverworldFunctions().entrySet()) {
+                Path functionPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, entry.getKey().identifier());
+
+                Files.createDirectories(functionPath.getParent());
+                Files.writeString(functionPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, entry.getKey(), entry.getValue())));
+            }
+
             Files.writeString(offsetPath, GSON.toJson(getModifiedOffsetDensityFunction(provider, ops)));
             Files.writeString(noiseSettingsPath, GSON.toJson(overworldSettings));
             Files.writeString(materialRulePath, GSON.toJson(materialRule));
@@ -384,26 +396,21 @@ public class WorldGeneratorSD implements DataProvider {
             MaterialRule overworldMaterialRule = materialRuleReg.getOrThrow(OverworldMaterialRules.OVERWORLD).value();
             NoiseGeneratorSettings overworldNoiseSettings = noiseRegistry.getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
 
-            JsonObject continents = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.continents(), CustomTerrainSettings.continentScale);
-            JsonObject erosion = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale);
-            JsonObject temperature = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale);
-            JsonObject vegetation = getModifiedSimpleDensityFunction(provider, ops, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale);
+            for (Map.Entry<ResourceKey<DensityFunction>, Double> entry : getScaledOverworldFunctions().entrySet()) {
+                JsonObject modified = getModifiedSimpleDensityFunction(provider, ops, entry.getKey(), entry.getValue());
+                Path functionPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, entry.getKey().identifier());
+
+                futures.add(DataProvider.saveStable(cache, modified, functionPath));
+            }
+
             JsonObject offset = getModifiedOffsetDensityFunction(provider, ops);
             JsonElement noiseSettings = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, overworldNoiseSettings).getOrThrow(IllegalStateException::new);
             JsonElement materialRule = MaterialRule.CODEC.encodeStart(ops, overworldMaterialRule).getOrThrow(IllegalStateException::new);
 
-            final Path continentsPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.continents().identifier());
-            final Path erosionPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.erosion().identifier());
-            final Path temperaturePath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.temperature().identifier());
-            final Path vegetationPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation().identifier());
             final Path offsetPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, offsetKey.identifier());
             final Path noiseSettingsPath = resolveResourcePath(outputFolder, Registries.NOISE_SETTINGS, NoiseGeneratorSettings.OVERWORLD.identifier());
             final Path materialRulePath = resolveResourcePath(outputFolder, Registries.MATERIAL_RULE, OverworldMaterialRules.OVERWORLD.identifier());
 
-            futures.add(DataProvider.saveStable(cache, continents, continentsPath));
-            futures.add(DataProvider.saveStable(cache, erosion, erosionPath));
-            futures.add(DataProvider.saveStable(cache, temperature, temperaturePath));
-            futures.add(DataProvider.saveStable(cache, vegetation, vegetationPath));
             futures.add(DataProvider.saveStable(cache, offset, offsetPath));
             futures.add(DataProvider.saveStable(cache, noiseSettings, noiseSettingsPath));
             futures.add(DataProvider.saveStable(cache, materialRule, materialRulePath));
@@ -482,7 +489,7 @@ public class WorldGeneratorSD implements DataProvider {
         }
 
         private static void modifyPlainsLike() {
-            final Identifier wildflowersMeadow =  UtilSD.identifier("wildflowers_meadow");
+            final Identifier wildflowersMeadow = UtilSD.identifier("wildflowers_meadow");
 
             BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.PLAINS), MobCategory.CREATURE, EntityTypes.RABBIT, 10, 4, 6);
             BiomeModifications.create(wildflowersMeadow).add(ModificationPhase.REPLACEMENTS, BiomeSelectors.includeByKey(Biomes.MEADOW),
@@ -505,7 +512,6 @@ public class WorldGeneratorSD implements DataProvider {
             BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.BADLANDS, Biomes.ERODED_BADLANDS), MobCategory.MONSTER, EntityTypes.PARCHED, 100, 4, 4);
             BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.BADLANDS, Biomes.ERODED_BADLANDS), MobCategory.MONSTER, EntityTypes.HUSK, 95, 4, 4);
         }
-
 
         private static void modifyFog() {
             final Identifier fogDistance = UtilSD.identifier("fog_distance");
