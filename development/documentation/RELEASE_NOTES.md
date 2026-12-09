@@ -1,4 +1,8 @@
 # [6.0 Temperate Tides Part 1] - 12/8/26
+Temperate Tides Part 1 has released! We're setting up for even more Aquatic changes in the near future, so keep an eye out! Today's update introduces The Sunken, an aquatic skeleton with arrows that fly straight through the water, alongside some tweaks to the Snow Golem and some additions to make your game more challenging.
+
+There are also tons of bug fixes and new credits. Big shout out to the newest members of the Subtly Dungeons crew!
+
 ## New Features
 ### Chocolate Bottle
 - Added Chocolate Bottles, which can be crafted with Sugar, Cocao Beans, and a Water Bottle
@@ -16,7 +20,7 @@
 ### Monster Variant Spawning
 - Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned, Sunken) will now start to spawn in place of their normal variants
   - The variant to temperate monster ratio will grow with Local Difficulty
-    - Variants will take up 100% of spawns when Local Difficulty is greater than 3.0
+    - Variants will take up 100% of spawns when Local Difficulty is greater than 3.0 (Hard mode )
   - Variant biome priority is Cold -> Dry -> Swampy -> Aquatic
     - For example, a snowy beach will prioritize a Frostbite spawn over a Drowned spawn
 
