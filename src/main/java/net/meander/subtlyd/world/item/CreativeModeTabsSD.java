@@ -46,6 +46,7 @@ public class CreativeModeTabsSD {
         functionalBlocks();
         foodAndDrinks();
         combat();
+        spawnEggs();
     }
 
     private static void buildingBlocks() {
@@ -211,4 +212,9 @@ public class CreativeModeTabsSD {
         });
     }
 
+    private static void spawnEggs() {
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.SPAWN_EGGS).register(entries -> {
+            entries.insertAfter(STRAY_SPAWN_EGG, SUNKEN_SPAWN_EGG);
+        });
+    }
 }

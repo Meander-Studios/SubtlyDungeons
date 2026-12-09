@@ -8,8 +8,13 @@
 - When enabled via GameRule, water in cold environments can cause players to freeze
 - Can be negated by having light sources nearby
 
+### The Sunken
+- A new aquatic Skeleton variant
+- Drops coral, bones, and arrows
+- Not too hard to evade!
+
 ### Monster Variant Spawning
-- Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned) will now start to spawn in place of their normal variants
+- Biome specific monster variants (Husk, Parched, Frostbite, Strays, Bogged, Drowned, Sunken) will now start to spawn in place of their normal variants
   - The variant to temperate monster ratio will grow with Local Difficulty
     - Variants will take up 100% of spawns when Local Difficulty is greater than 3.0
   - Variant biome priority is Cold -> Dry -> Swampy -> Aquatic
@@ -23,7 +28,7 @@
 
 ### Enchantments
 - Added Nautical enchantment
-  - Treasure enchantment exclusive to crossbows
+  - Treasure enchantment for crossbows (and bows, secondarily)
   - Removes the extra fluid resistance from arrows fired underwater
 
 ### Blocks
@@ -72,6 +77,9 @@
 #### Drowned
 - Changed Drowned to replace Zombie spawns in Beach biomes.
 
+#### Skeleton Horse
+- Now burn in daylight. Mojang started to add this feature but didn't keep it. Likely to prevent players from losing their horses when they update!
+
 ### Blocks
 - Changed Ice to no longer cause cold wind noises
 
@@ -83,6 +91,7 @@
 ### Sounds
 - Changed Chorus Flower growth sounds to be audible from further distances
 - Changed Endermite ambient, death, and hurt sounds
+- Changed ambient Grass subtitles to "Grass stirs"
 
 ### Splash Text
 - Added "Save the world — go outside!"

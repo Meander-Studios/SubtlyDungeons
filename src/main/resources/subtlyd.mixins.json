@@ -29,6 +29,7 @@
     "common.world.entity.monster.piglin.PiglinMixin",
     "common.world.entity.monster.raid.RaiderMixin",
     "common.world.entity.monster.skeleton.AbstractSkeletonMixin",
+    "common.world.entity.monster.skeleton.SkeletonMixin",
     "common.world.entity.monster.skeleton.StrayMixin",
     "common.world.entity.monster.zombie.DrownedMixin",
     "common.world.entity.monster.zombie.ZombieMixin",

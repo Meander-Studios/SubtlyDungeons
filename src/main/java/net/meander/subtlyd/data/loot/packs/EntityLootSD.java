@@ -1,6 +1,9 @@
 package net.meander.subtlyd.data.loot.packs;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
 import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
@@ -30,6 +33,7 @@ import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFu
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.functions.SetPotionFunction;
 import net.minecraft.world.level.storage.loot.functions.SmeltItemFunction;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemKilledByPlayerCondition;
@@ -39,130 +43,179 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /**
  * @see net.minecraft.data.loot.packs.VanillaEntityLoot
  */
-public class EntityLootSD {
-    private static final EntityPredicate onFirePredicate = EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setOnFire(true)).build();
+public class EntityLootSD extends SimpleFabricLootTableSubProvider {
+    private final CompletableFuture<HolderLookup.Provider> registryLookupFuture;
 
-    private static ResourceKey<LootTable> getLootTable(EntityType<?> entityType) {
-        return entityType.getDefaultLootTable().orElseThrow();
+    public EntityLootSD(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+        super(output, registryLookupFuture, LootContextParamSets.ENTITY);
+
+        this.registryLookupFuture = registryLookupFuture;
     }
 
-    public static void register(WritableRegistry<LootTable> registry, HolderLookup.Provider provider) {
-        try {
-            modify(registry, getLootTable(EntityTypes.SQUID), EntityLootSD::calamari);
-            modify(registry, getLootTable(EntityTypes.GLOW_SQUID), EntityLootSD::calamari);
-            modify(registry, getLootTable(EntityTypes.WITCH), table -> covenElixir(table, provider));
-            modify(registry, getLootTable(EntityTypes.COW), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.MOOSHROOM), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.HORSE), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.LLAMA), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.MULE), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.DONKEY), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.TRADER_LLAMA), EntityLootSD::bonusLeather);
-            modify(registry, getLootTable(EntityTypes.STRAY), table -> freezingArrow(table, provider));
-        } catch (Exception e) {
-            UtilSD.LOGGER.error("Failed to register entity loot table {}", e.getMessage());
-        }
+    @Override
+    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> biConsumer) {
+        HolderLookup.Provider provider = registryLookupFuture.join();
+
+        biConsumer.accept(EntityTypesSD.SUNKEN.getDefaultLootTable().orElseThrow(), sunken(provider));
     }
 
-    private static void modify(WritableRegistry<LootTable> registry, ResourceKey<LootTable> key, Consumer<LootTable> modifier) {
-        registry.get(key).ifPresent(lootTableReference -> modifier.accept(lootTableReference.value()));
-    }
-
-    private static void calamari(LootTable table) {
-        List<LootPool> newPools = new ArrayList<>(table.pools);
-
-        newPools.add(LootPool.lootPool()
-                .add(LootItem.lootTableItem(ItemsSD.CALAMARI)
-                        .apply(SmeltItemFunction.smelted()
-                                .when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, onFirePredicate))))
-                .setRolls(ContextIntProviders.exactly(1))
-                .build());
-
-        table.pools = newPools;
-    }
-
-    private static void bonusLeather(LootTable table) {
-        List<LootPool> newPools = new ArrayList<>(table.pools);
-
-        newPools.add(LootPool.lootPool()
-                .add(LootItem.lootTableItem(Items.LEATHER)
-                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
-                .build());
-
-        table.pools = newPools;
-    }
-
-    private static void covenElixir(LootTable table, HolderLookup.Provider provider) {
-        HolderLookup.RegistryLookup<Biome> biomeLookup = provider.lookupOrThrow(Registries.BIOME);
-        HolderLookup.RegistryLookup<Structure> structureLookup = provider.lookupOrThrow(Registries.STRUCTURE);
-        List<LootPool> newPools = new ArrayList<>(table.pools);
-
-        newPools.add(LootPool.lootPool()
-                .add(LootItem.lootTableItem(ItemsSD.COVEN_ELIXIR)
-                        .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setStructures(HolderSet.direct(
-                                structureLookup.getOrThrow(BuiltinStructures.SWAMP_HUT)))))
-                        .setWeight(18))
-                .add(LootItem.lootTableItem(ItemsSD.COVEN_ELIXIR)
-                        .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(
-                                biomeLookup.getOrThrow(BiomeTags.HAS_SWAMP_HUT))))
-                        .setWeight(1))
-                .add(EmptyLootItem.emptyItem()
-                        .setWeight(19))
-                .setRolls(ContextIntProviders.exactly(1))
-                .build());
-
-        table.pools = newPools;
-    }
-
-    private static void freezingArrow(LootTable table, HolderLookup.Provider provider) {
+    private static LootTable.Builder sunken(HolderLookup.Provider provider) {
         HolderLookup.RegistryLookup<Enchantment> enchantments = provider.lookupOrThrow(Registries.ENCHANTMENT);
-        List<LootPool> newPools = new ArrayList<>(table.pools);
 
-        newPools.removeIf(pool -> isItemPresent(pool, Items.TIPPED_ARROW));
-
-        newPools.add(LootPool.lootPool()
+        LootPool.Builder bonesPool = LootPool.lootPool()
                 .setRolls(ContextIntProviders.exactly(1))
-                .add(LootItem.lootTableItem(Items.TIPPED_ARROW)
-                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
-                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)).setLimit(1))
-                )
-                .apply(SetPotionFunction.setPotion(Potions.FREEZING))
-                .when(LootItemKilledByPlayerCondition.killedByPlayer())
-                .build());
+                .add(LootItem.lootTableItem(Items.BONE)
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))));
 
-        table.pools = newPools;
+        LootPool.Builder arrowsPool = LootPool.lootPool()
+                .setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(Items.ARROW)
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 2)))
+                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))));
+
+        LootPool.Builder fireCoralPool = LootPool.lootPool()
+                .setRolls(ContextIntProviders.exactly(1))
+                .add(LootItem.lootTableItem(Items.FIRE_CORAL)
+                        .setWeight(1)
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)))
+                        .apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F))))
+                .add(EmptyLootItem.emptyItem()
+                        .setWeight(9));
+
+        return LootTable.lootTable()
+                .withPool(bonesPool)
+                .withPool(arrowsPool)
+                .withPool(fireCoralPool);
     }
 
-    private static boolean isItemPresent(LootPool pool, Item item) {
-        try {
-            Field entriesField = LootPool.class.getDeclaredField("entries");
+    public static class Modified {
+        private static final EntityPredicate onFirePredicate = EntityPredicate.Builder.entity().flags(EntityFlagsPredicate.Builder.flags().setOnFire(true)).build();
 
-            entriesField.setAccessible(true);
+        private static ResourceKey<LootTable> getLootTable(EntityType<?> entityType) {
+            return entityType.getDefaultLootTable().orElseThrow();
+        }
 
-            List<?> entries = (List<?>) entriesField.get(pool);
+        public static void register(WritableRegistry<LootTable> registry, HolderLookup.Provider provider) {
+            try {
+                modify(registry, getLootTable(EntityTypes.SQUID), EntityLootSD.Modified::calamari);
+                modify(registry, getLootTable(EntityTypes.GLOW_SQUID), EntityLootSD.Modified::calamari);
+                modify(registry, getLootTable(EntityTypes.WITCH), table -> covenElixir(table, provider));
+                modify(registry, getLootTable(EntityTypes.COW), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.MOOSHROOM), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.HORSE), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.LLAMA), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.MULE), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.DONKEY), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.TRADER_LLAMA), EntityLootSD.Modified::bonusLeather);
+                modify(registry, getLootTable(EntityTypes.STRAY), table -> freezingArrow(table, provider));
+            } catch (Exception e) {
+                UtilSD.LOGGER.error("Failed to register entity loot table {}", e.getMessage());
+            }
+        }
 
-            for (Object entry : entries) {
-                if (entry instanceof LootItem) {
-                    Field itemField = LootItem.class.getDeclaredField("item");
+        private static boolean isItemPresent(LootPool pool, Item item) {
+            try {
+                Field entriesField = LootPool.class.getDeclaredField("entries");
 
-                    itemField.setAccessible(true);
+                entriesField.setAccessible(true);
 
-                    Holder<?> itemHolder = (Holder<?>) itemField.get(entry);
+                List<?> entries = (List<?>) entriesField.get(pool);
 
-                    if (itemHolder != null && itemHolder.value() == item) {
-                        return true;
+                for (Object entry : entries) {
+                    if (entry instanceof LootItem) {
+                        Field itemField = LootItem.class.getDeclaredField("item");
+
+                        itemField.setAccessible(true);
+
+                        Holder<?> itemHolder = (Holder<?>) itemField.get(entry);
+
+                        if (itemHolder != null && itemHolder.value() == item) {
+                            return true;
+                        }
                     }
                 }
+            } catch (Exception e) {
+                UtilSD.LOGGER.error("Failed to inspect loot pool entries: {}", e.getMessage());
             }
-        } catch (Exception e) {
-            UtilSD.LOGGER.error("Failed to inspect loot pool entries: {}", e.getMessage());
+
+            return false;
         }
 
-        return false;
+        private static void modify(WritableRegistry<LootTable> registry, ResourceKey<LootTable> key, Consumer<LootTable> modifier) {
+            registry.get(key).ifPresent(lootTableReference -> modifier.accept(lootTableReference.value()));
+        }
+
+        private static void calamari(LootTable table) {
+            List<LootPool> newPools = new ArrayList<>(table.pools);
+
+            newPools.add(LootPool.lootPool()
+                    .add(LootItem.lootTableItem(ItemsSD.CALAMARI)
+                            .apply(SmeltItemFunction.smelted()
+                                    .when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, onFirePredicate))))
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .build());
+
+            table.pools = newPools;
+        }
+
+        private static void bonusLeather(LootTable table) {
+            List<LootPool> newPools = new ArrayList<>(table.pools);
+
+            newPools.add(LootPool.lootPool()
+                    .add(LootItem.lootTableItem(Items.LEATHER)
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
+                    .build());
+
+            table.pools = newPools;
+        }
+
+        private static void covenElixir(LootTable table, HolderLookup.Provider provider) {
+            HolderLookup.RegistryLookup<Biome> biomeLookup = provider.lookupOrThrow(Registries.BIOME);
+            HolderLookup.RegistryLookup<Structure> structureLookup = provider.lookupOrThrow(Registries.STRUCTURE);
+            List<LootPool> newPools = new ArrayList<>(table.pools);
+
+            newPools.add(LootPool.lootPool()
+                    .add(LootItem.lootTableItem(ItemsSD.COVEN_ELIXIR)
+                            .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setStructures(HolderSet.direct(
+                                    structureLookup.getOrThrow(BuiltinStructures.SWAMP_HUT)))))
+                            .setWeight(18))
+                    .add(LootItem.lootTableItem(ItemsSD.COVEN_ELIXIR)
+                            .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(
+                                    biomeLookup.getOrThrow(BiomeTags.HAS_SWAMP_HUT))))
+                            .setWeight(1))
+                    .add(EmptyLootItem.emptyItem()
+                            .setWeight(19))
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .build());
+
+            table.pools = newPools;
+        }
+
+        private static void freezingArrow(LootTable table, HolderLookup.Provider provider) {
+            HolderLookup.RegistryLookup<Enchantment> enchantments = provider.lookupOrThrow(Registries.ENCHANTMENT);
+            List<LootPool> newPools = new ArrayList<>(table.pools);
+
+            newPools.removeIf(pool -> isItemPresent(pool, Items.TIPPED_ARROW));
+
+            newPools.add(LootPool.lootPool()
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .add(LootItem.lootTableItem(Items.TIPPED_ARROW)
+                            .apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
+                            .apply(EnchantedCountIncreaseFunction.lootingMultiplier(enchantments, ContextFloatProviders.between(0.0F, 1.0F)).setLimit(1))
+                    )
+                    .apply(SetPotionFunction.setPotion(Potions.FREEZING))
+                    .when(LootItemKilledByPlayerCondition.killedByPlayer())
+                    .build());
+
+            table.pools = newPools;
+        }
     }
 }

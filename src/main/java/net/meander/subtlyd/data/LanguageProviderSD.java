@@ -285,6 +285,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(EntityTypesSD.TENT.getDescriptionId() + ".occupied", "This tent is occupied");
         translationBuilder.add(EntityTypesSD.TENT.getDescriptionId() + ".too_far_away", "You may not rest now; the tent is too far away");
         translationBuilder.add(EntityTypesSD.BLAST_FUNGUS, "Blast Fungus");
+        translationBuilder.add(EntityTypesSD.SUNKEN, "Sunken");
     }
 
     private void items(TranslationBuilder translationBuilder) {
@@ -361,6 +362,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemsSD.DYED_QUIVER.white(), "White Quiver");
         translationBuilder.add(ItemsSD.DYED_QUIVER.yellow(), "Yellow Quiver");
         translationBuilder.add(ItemsSD.CHOCOLATE_BOTTLE, "Chocolate Bottle");
+        translationBuilder.add(ItemsSD.SUNKEN_SPAWN_EGG, "Sunken Spawn Egg");
     }
 
     private void sounds(TranslationBuilder translationBuilder) {
@@ -383,7 +385,13 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(SoundEventsSD.BLADE_CLASH, "Blades clang");
         translationBuilder.add(SoundEventsSD.BLADE_WOOD_CLASH, "Blades clack");
         translationBuilder.add(SoundEventsSD.LEAVES_AMBIENT.value(), "Leaves stir");
-        translationBuilder.add(SoundEventsSD.GRASS_AMBIENT, "Crickets chirp");
+        translationBuilder.add(SoundEventsSD.GRASS_AMBIENT, "Grass stirs");
+        translationBuilder.add(SoundEventsSD.SKELETON_CONVERTED_TO_SUNKEN, "Skeleton converts to Sunken");
+        translationBuilder.add(SoundEventsSD.SUNKEN_AMBIENT, "Sunken rattles");
+        translationBuilder.add(SoundEventsSD.SUNKEN_DEATH, "Sunken dies");
+        translationBuilder.add(SoundEventsSD.SUNKEN_HURT, "Sunken is hurt");
+        translationBuilder.add(SoundEventsSD.SUNKEN_STEP, "Footsteps");
+        translationBuilder.add(SoundEventsSD.SUNKEN_SWIM, "Sunken swims");
     }
 
     private void music(TranslationBuilder translationBuilder) {

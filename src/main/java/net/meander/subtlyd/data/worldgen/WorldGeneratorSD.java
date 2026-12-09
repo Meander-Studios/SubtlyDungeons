@@ -15,6 +15,8 @@ import net.meander.subtlyd.data.worldgen.placement.MiscOverworldPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.VegetationPlacementsSD;
 import net.meander.subtlyd.tags.BiomeTagsSD;
 import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.world.entity.EntityTypesSD;
+import net.meander.subtlyd.world.entity.SpawnPlacementsSD;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
@@ -33,6 +35,7 @@ import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.metadata.pack.PackFormat;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -435,6 +438,7 @@ public class WorldGeneratorSD implements DataProvider {
         public static void run() {
             UtilSD.LOGGER.debug("Modifying world generation...");
             FeatureUtilsSD.registration();
+            SpawnPlacementsSD.registration();
             modifyFog();
             modifySwampLike();
             modifyForestLike();
@@ -442,6 +446,7 @@ public class WorldGeneratorSD implements DataProvider {
             modifySavannaLike();
             modifyCold();
             modifyWarm();
+            modifyOcean();
         }
 
         private static void modifySwampLike() {
@@ -534,6 +539,10 @@ public class WorldGeneratorSD implements DataProvider {
                         biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_END_DISTANCE, 256.0F);
                     })
             );
+        }
+
+        private static void modifyOcean() {
+            BiomeModifications.addSpawn(BiomeSelectors.tag(BiomeTags.IS_OCEAN), MobCategory.MONSTER, EntityTypesSD.SUNKEN, 4, 1, 1);
         }
     }
 }

@@ -1,13 +1,16 @@
 package net.meander.subtlyd.mixin.common.server;
 
 import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.level.biome.BiomesSD;
 import net.minecraft.advancements.*;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.LocationPredicate;
+import net.minecraft.advancements.predicates.entity.EntityPredicate;
 import net.minecraft.advancements.triggers.ConsumeItemTrigger;
 import net.minecraft.advancements.triggers.Criterion;
+import net.minecraft.advancements.triggers.KilledTrigger;
 import net.minecraft.advancements.triggers.PlayerTrigger;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -18,6 +21,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.ServerAdvancementManager;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -32,6 +36,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.*;
 
+/**
+ * @see net.minecraft.data.advancements.packs.VanillaStoryAdvancements
+ * @see net.minecraft.data.advancements.packs.VanillaHusbandryAdvancements
+ * @see net.minecraft.data.advancements.packs.VanillaAdventureAdvancements
+ * @see net.minecraft.data.advancements.packs.VanillaNetherAdvancements
+ * @see net.minecraft.data.advancements.packs.VanillaTheEndAdvancements
+ */
 @Mixin(ServerAdvancementManager.class)
 public class ServerAdvancementManagerMixin {
     @Shadow @Final @Mutable private Map<Identifier, AdvancementHolder> advancements;
@@ -42,6 +53,8 @@ public class ServerAdvancementManagerMixin {
     private static final Identifier SUBSPACE_BUBBLE = Identifier.withDefaultNamespace("nether/fast_travel");
     private static final Identifier VOLUNTARY_EXILE = Identifier.withDefaultNamespace("adventure/voluntary_exile");
     private static final Identifier ADVENTURING_TIME = Identifier.withDefaultNamespace("adventure/adventuring_time");
+    private static final Identifier MONSTER_HUNTER = Identifier.withDefaultNamespace("adventure/kill_a_mob");
+    private static final Identifier MONSTERS_HUNTED = Identifier.withDefaultNamespace("adventure/kill_all_mobs");
 
     private static final List<Item> FOODS = List.of(
             ItemsSD.APPLE_PIE,
@@ -58,12 +71,17 @@ public class ServerAdvancementManagerMixin {
             BiomesSD.GRAVEL_BEACH,
             BiomesSD.WARM_RIVER
     );
+    private static final List<EntityType<?>> MONSTERS = List.of(
+            EntityTypesSD.SUNKEN
+    );
     private static final List<Identifier> ADVANCEMENTS = List.of(
             BALANCED_DIET,
             COUNTRY_LODE,
             SUBSPACE_BUBBLE,
             VOLUNTARY_EXILE,
-            ADVENTURING_TIME
+            ADVENTURING_TIME,
+            MONSTER_HUNTER,
+            MONSTERS_HUNTED
     );
 
     @Inject(method = "<init>", at = @At("RETURN"))
@@ -137,6 +155,14 @@ public class ServerAdvancementManagerMixin {
                 } else {
                     continue;
                 }
+            } else if (criteriaList == MONSTERS) {
+                if (entry instanceof EntityType<?> entityType) {
+                    HolderGetter<EntityType<?>> entityTypes = registries.lookupOrThrow(Registries.ENTITY_TYPE);
+                    id = BuiltInRegistries.ENTITY_TYPE.getKey(entityType);
+                    criterion = KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(entityTypes, entityType));
+                } else {
+                    continue;
+                }
             } else {
                 return;
             }
@@ -191,6 +217,28 @@ public class ServerAdvancementManagerMixin {
             parent = Optional.of(UtilSD.identifier("adventure/banner_marker"));
         } else if (advancementId == ADVENTURING_TIME) {
             modifyCriteria(criteria, mutableRequirements, registries, BIOMES);
+        } else if (advancementId.equals(MONSTER_HUNTER)) {
+            int reqSizeBefore = mutableRequirements.size();
+            modifyCriteria(criteria, mutableRequirements, registries, MONSTERS);
+
+            List<String> newMonsterList = new ArrayList<>();
+
+            while (mutableRequirements.size() > reqSizeBefore) {
+                newMonsterList.addAll(mutableRequirements.removeLast());
+            }
+
+            if (!newMonsterList.isEmpty()) {
+                if (mutableRequirements.isEmpty()) {
+                    mutableRequirements.add(new ArrayList<>(newMonsterList));
+                } else {
+                    List<String> first = new ArrayList<>(mutableRequirements.getFirst());
+
+                    first.addAll(newMonsterList);
+                    mutableRequirements.set(0, first);
+                }
+            }
+        } else if (advancementId.equals(MONSTERS_HUNTED)) {
+            modifyCriteria(criteria, mutableRequirements, registries, MONSTERS);
         }
 
         return new ModifiedAdvancement(parent, displayInfo, rewards, criteria, mutableRequirements, sendsTelemetryEvent);

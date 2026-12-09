@@ -2,6 +2,7 @@ package net.meander.subtlyd.references;
 
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.ColorCollection;
@@ -27,6 +28,7 @@ public class ItemIdsSD {
     public static final ResourceKey<Item> QUIVER = create("quiver");
     public static final ResourceKey<Item> HEAVY_SHIELD = create("heavy_shield");
     public static final ResourceKey<Item> CHOCOLATE_BOTTLE = create("chocolate_bottle");
+    public static final ResourceKey<Item> SUNKEN_SPAWN_EGG = ItemIds.createSpawnEgg(EntityTypeIdsSD.SUNKEN);
     public static final ColorCollection<ResourceKey<Item>> TENT = createSimpleColored("tent");
     public static final ColorCollection<ResourceKey<Item>> DYED_QUIVER = createSimpleColored("dyed_quiver");
 

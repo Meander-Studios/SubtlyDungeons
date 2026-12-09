@@ -29,6 +29,10 @@ accessible method net/minecraft/client/GraphicsPreset set (Lnet/minecraft/client
 accessible field net/minecraft/client/Options TOOLTIP_NEEDS_RESTART Lnet/minecraft/network/chat/Component;
 accessible method net/minecraft/client/Options operateOnLevelExtractor (Ljava/util/function/Consumer;)V
 
+# Model
+accessible field net/minecraft/client/model/geom/LayerDefinitions INNER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
+accessible field net/minecraft/client/model/geom/LayerDefinitions OUTER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
+
 # World
 ## Level
 ### Blocks
@@ -64,12 +68,12 @@ accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder FULL_RANG
 accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder inlandContinentalness Lnet/minecraft/world/level/biome/Climate$Parameter;
 accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder farInlandContinentalness Lnet/minecraft/world/level/biome/Climate$Parameter;
 
-
 ## Items
 accessible method net/minecraft/world/item/Items registerItem (Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
 accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/item/Item;
 accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/UnaryOperator;)Lnet/minecraft/world/item/Item;
 accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+accessible method net/minecraft/world/item/Items registerSpawnEgg (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/world/item/Item;
 
 ### Potions
 accessible method net/minecraft/world/item/alchemy/Potions register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/alchemy/Potion;)Lnet/minecraft/core/Holder;
@@ -87,6 +91,10 @@ accessible method net/minecraft/world/entity/EntityTypes register (Lnet/minecraf
 accessible field net/minecraft/world/entity/player/Player sleepCounter I
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow INERTIA F
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow WATER_INERTIA F
+accessible method net/minecraft/world/entity/Mob populateDefaultEquipmentSlots (Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/DifficultyInstance;)V
+
+# References
+accessible method net/minecraft/references/ItemIds createSpawnEgg (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/ResourceKey;
 
 
 # Data

@@ -32,6 +32,12 @@ public class SoundEventsSD {
     public static final SoundEvent TRIDENT_CHARGING = register("item.trident.charging");
     public static final SoundEvent TRIDENT_CHARGED = register("item.trident.charged");
     public static final SoundEvent GRASS_AMBIENT = register("block.short_grass.ambient");
+    public static final SoundEvent SUNKEN_AMBIENT = register("entity.sunken.ambient");
+    public static final SoundEvent SUNKEN_DEATH = register("entity.sunken.death");
+    public static final SoundEvent SUNKEN_HURT = register("entity.sunken.hurt");
+    public static final SoundEvent SUNKEN_STEP = register("entity.sunken.step");
+    public static final SoundEvent SUNKEN_SWIM = register("entity.sunken.swim");
+    public static final SoundEvent SKELETON_CONVERTED_TO_SUNKEN = register("entity.skeleton.converted_to_sunken");
     public static final Holder<SoundEvent> HEAVY_SHIELD_BLOCK = registerForHolder("item.heavy_shield.block");
     public static final Holder<SoundEvent> BLAST_FUNGUS_EXPLODE = registerForHolder("entity.blast_fungus.explode");
     public static final Holder<SoundEvent> LEAVES_AMBIENT = registerForHolder("block.oak_leaves.ambient");
