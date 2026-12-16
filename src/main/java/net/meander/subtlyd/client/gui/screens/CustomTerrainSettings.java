@@ -1,5 +1,7 @@
 package net.meander.subtlyd.client.gui.screens;
 
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
@@ -21,6 +23,7 @@ public class CustomTerrainSettings {
     private static final double MAX_VALUE_OCEAN = 2.0;
     private static final double MIN_VALUE_OCEAN = 0.1;
     private static final String DATA_FILE = "custom_terrain_settings.json";
+    private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
     private static boolean isWorldCopy = false;
     public static double masterScale = DEFAULT_BIOME_SCALE;
     public static double continentScale = DEFAULT_BIOME_SCALE;
@@ -105,7 +108,7 @@ public class CustomTerrainSettings {
             TerrainData terrainData = new TerrainData(masterScale, continentScale, biomeScale, erosionScale, oceanDepthScale);
             JsonElement encodedData = TerrainData.CODEC.encodeStart(JsonOps.INSTANCE, terrainData).getOrThrow(e -> new RuntimeException("Failed to encode settings: " + e));
 
-            Files.writeString(worldRoot.resolve(DATA_FILE), encodedData.toString());
+            Files.writeString(worldRoot.resolve(DATA_FILE), PRETTY_GSON.toJson(encodedData));
         } catch (Exception e) {
             UtilSD.LOGGER.error("Error saving custom terrain settings to file: {}", e.getMessage());
         }
