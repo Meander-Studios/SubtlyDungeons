@@ -151,7 +151,7 @@
 - Added Light Stew
 - Added Daggers
   - Deals 4 attack damage by default
-  - Can deal up to an extra 4 damage depending on how discrete the user is being
+  - Can deal up to an extra 4 damage depending on how discreet the user is being
   - Can be crafted with one stick and one tool material
   - Can be found as loot in any chest that may give a sword and in most chests that can give spears
 - Added Quiver
@@ -292,11 +292,11 @@
 - Changed Axes to no longer take increased durability damage when attacking
 - Changed attacking with weapons to prioritize entities over blocks, such as grass
 
-### Discrete Actions
-- Discrete actions, like sneaking, crawling, being invisible, or hiding in foliage, now conceal a player's location better
-  - Being discrete now allows you to get close behind creatures without them detecting you, so long as you are not within their line of sight
-- Having the glowing effect negates discrete actions
-- Attacking a creature triggers a 5-second cooldown, in which you are no longer considered discrete
+### Discreet Actions
+- Discreet actions, like sneaking, crawling, being invisible, or hiding in foliage, now conceal a player's location better
+  - Being discreet now allows you to get close behind creatures without them detecting you, so long as you are not within their line of sight
+- Having the glowing effect negates discreet actions
+- Attacking a creature triggers a 5-second cooldown, in which you are no longer considered discreet
 - Crawling now also affects the Locator Bar waypoint transmit range, like crouching
 
 ### Command Macros
