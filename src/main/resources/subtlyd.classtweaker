@@ -136,13 +136,6 @@ accessible method net/minecraft/core/cauldron/CauldronInteraction$Dispatcher put
 ## Options
 inject-interface net/minecraft/client/Options net/meander/subtlyd/client/OptionsSD
 
-## Entities
-inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
-inject-interface net/minecraft/world/entity/TamableAnimal  net/meander/subtlyd/world/entity/TamableAnimalSD
-inject-interface net/minecraft/world/entity/player/Player net/meander/subtlyd/world/entity/player/PlayerSD
-inject-interface net/minecraft/server/level/ServerPlayer net/meander/subtlyd/server/level/ServerPlayerSD
-inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
-
 ## World
 ### Level
 inject-interface net/minecraft/world/level/Level net/meander/subtlyd/world/level/LevelSD
@@ -155,3 +148,6 @@ inject-interface net/minecraft/world/item/ItemStack net/meander/subtlyd/world/it
 
 ### Entities
 inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
+inject-interface net/minecraft/world/entity/player/Player net/meander/subtlyd/world/entity/player/PlayerSD
+inject-interface net/minecraft/server/level/ServerPlayer net/meander/subtlyd/server/level/ServerPlayerSD
+inject-interface net/minecraft/world/entity/LivingEntity net/meander/subtlyd/world/entity/LivingEntitySD

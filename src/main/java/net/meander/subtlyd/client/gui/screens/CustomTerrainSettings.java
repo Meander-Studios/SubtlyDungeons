@@ -24,6 +24,7 @@ public class CustomTerrainSettings {
     private static final double MIN_VALUE_OCEAN = 0.1;
     private static final String DATA_FILE = "custom_terrain_settings.json";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
+
     private static boolean isWorldCopy = false;
     public static double masterScale = DEFAULT_BIOME_SCALE;
     public static double continentScale = DEFAULT_BIOME_SCALE;

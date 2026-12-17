@@ -2,8 +2,13 @@
 
 ## New Features
 
-
 ## Changes
+### Sneaky Tamed Animal Teleporting
+- Tamable animals (wolves, cats, etc.) will now be more subtle when they teleport to their owners
+- Tamed animals will no longer teleport if the player can see them
+- Tamed animals will no longer teleport if the player can see the location their tamable wants to teleport to
+- Can be disabled by disabling the Advanced Mobs GameRule
+
 ## Technical Changes
 ### Bug Fixes & Optimizations
 - Fixed a bug causing biome names to show their registry identifier, rather than their name
