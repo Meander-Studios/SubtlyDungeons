@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ZombifiedPiglinRenderer.class)
 public class ZombifiedPiglinRendererMixin {
     private final Identifier ZOMBIFIED_PIGLIN_LEADER_LOCATION = UtilSD.identifier("textures/entity/piglin/zombified_piglin_leader.png");
-    private final Identifier BABY_ZOMBIFIED_PIGLIN_LEADER_LOCATION = UtilSD.identifier("textures/entity/piglin/baby_zombified_piglin_leader.png");
+    private final Identifier BABY_ZOMBIFIED_PIGLIN_LEADER_LOCATION = UtilSD.identifier("textures/entity/piglin/zombified_piglin_leader_baby.png");
 
     @Inject(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/ZombifiedPiglinRenderState;)Lnet/minecraft/resources/Identifier;", at = @At("RETURN"), cancellable = true)
     private void getTextureLocation(ZombifiedPiglinRenderState state, CallbackInfoReturnable<Identifier> cir) {
