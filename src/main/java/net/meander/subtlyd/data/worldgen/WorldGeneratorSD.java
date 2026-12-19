@@ -24,8 +24,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.data.worldgen.TerrainProvider;
 import net.minecraft.data.worldgen.features.TreeFeatures;
-import net.minecraft.data.worldgen.material.OverworldMaterialRules;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -38,6 +39,7 @@ import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.InclusiveRange;
+import net.minecraft.util.Mth;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.attribute.EnvironmentAttributes;
 import net.minecraft.world.entity.EntityTypes;
@@ -55,7 +57,6 @@ import net.minecraft.world.level.levelgen.feature.TreeFeature;
 import net.minecraft.world.level.levelgen.feature.treedecorators.ShelfMushroomDecorator;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
-import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import org.joml.Vector3f;
 
 import java.nio.file.Files;
@@ -67,6 +68,10 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 public class WorldGeneratorSD implements DataProvider {
+    private static final int TARGET_DEEP_OCEAN_FLOOR_Y = 0;
+    private static final float DEEP_OCEAN_OFFSET = -0.2222F;
+    private static final double METERS_PER_OFFSET_UNIT = (double) (NoiseRouterData.DENSITY_Y_ANCHOR_TOP - NoiseRouterData.DENSITY_Y_ANCHOR_BOTTOM)
+            / (NoiseRouterData.DENSITY_Y_BOTTOM - NoiseRouterData.DENSITY_Y_TOP);
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static final ResourceKey<DensityFunction> offsetKey = NoiseRouterData.OVERWORLD_FUNCTIONS.offset();
     private final PackOutput packOutput;
@@ -81,14 +86,13 @@ public class WorldGeneratorSD implements DataProvider {
         return datapackRoot.resolve("data").resolve(identifier.getNamespace()).resolve(registryKey.identifier().getPath()).resolve(identifier.getPath() + ".json");
     }
 
-    private static String resolveRegistryPath(ResourceKey<? extends Registry<?>> registryKey) {
-        return "/data/" + registryKey.identifier().getNamespace() + "/" + registryKey.identifier().getPath();
-    }
-
     private static void modifyTrees(final HolderLookup.Provider provider, final Path root, RegistryOps<JsonElement> ops) throws Exception {
         modifyTrees(provider, root, ops, null, null);
     }
 
+    /**
+     * @see TreeFeatures
+     */
     private static void modifyTrees(final HolderLookup.Provider provider, final Path root, final RegistryOps<JsonElement> ops, final CachedOutput cache, List<CompletableFuture<?>> futures) throws Exception {
         final int birchBaseHeight = 7;
         final int birchRandHeightA = 2;
@@ -97,7 +101,6 @@ public class WorldGeneratorSD implements DataProvider {
         final int oakRandHeightA = 2;
         final int oakRandHeightB = 2;
         final int superBirchRandHeightB = 6;
-        final Path featurePath = Path.of(resolveRegistryPath(Registries.FEATURE));
 
         List<ResourceKey<Feature>> birchTrees = getBirchTrees();
         List<ResourceKey<Feature>> oakTrees = getOakTrees();
@@ -162,7 +165,8 @@ public class WorldGeneratorSD implements DataProvider {
             if (cache != null && futures != null) {
                 futures.add(DataProvider.saveStable(cache, storedModification, outputPath));
             } else {
-                Files.writeString(featurePath.resolve(fallenTreeType.identifier().getPath()), GSON.toJson(storedModification));
+                Files.createDirectories(outputPath.getParent());
+                Files.writeString(outputPath, GSON.toJson(storedModification));
             }
         }
     }
@@ -228,18 +232,18 @@ public class WorldGeneratorSD implements DataProvider {
         return densityNode;
     }
 
-    private static Map<ResourceKey<DensityFunction>, Double> getScaledOverworldFunctions() {
+    private static Map<ResourceKey<DensityFunction>, Double> getScaledOverworldFunctions(
+            final double biomeScale,
+            final double continentScale,
+            final double erosionScale
+    ) {
         Map<ResourceKey<DensityFunction>, Double> scaledFunctions = new LinkedHashMap<>();
 
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), CustomTerrainSettings.biomeScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), CustomTerrainSettings.biomeScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.factor(), CustomTerrainSettings.biomeScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.jaggedness(), CustomTerrainSettings.biomeScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.continents(), CustomTerrainSettings.continentScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.depth(), CustomTerrainSettings.continentScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.slopedCheese(), CustomTerrainSettings.continentScale);
-        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), CustomTerrainSettings.erosionScale);
-
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.temperature(), biomeScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.vegetation(), biomeScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.continents(), continentScale);
+        scaledFunctions.put(NoiseRouterData.OVERWORLD_FUNCTIONS.erosion(), erosionScale);
+        scaledFunctions.put(NoiseRouterData.RIDGES, continentScale);
         return scaledFunctions;
     }
 
@@ -254,20 +258,69 @@ public class WorldGeneratorSD implements DataProvider {
         return densityNodeElement.getAsJsonObject();
     }
 
-    private static JsonObject getModifiedOffsetDensityFunction(final HolderLookup.Provider provider, final RegistryOps<JsonElement> regOps) {
+    /**
+     * Creates a hermite smoothstep curve
+     */
+    private static DensityFunction smoothstep(final DensityFunction densityFunction) {
+        DensityFunction clamped = densityFunction.clamp(0.0F, 1.0F);
+        DensityFunction two = DensityFunctions.constant(2.0F);
+        DensityFunction three = DensityFunctions.constant(3.0F);
+        DensityFunction term = DensityFunctions.sub(three, DensityFunctions.mul(two, clamped));
+
+        return DensityFunctions.mul(DensityFunctions.mul(clamped, clamped), term);
+    }
+
+    private static double offsetToSurfaceY(final double offset) {
+        return NoiseRouterData.DENSITY_Y_ANCHOR_BOTTOM + (NoiseRouterData.DENSITY_Y_BOTTOM + offset) * METERS_PER_OFFSET_UNIT;
+    }
+
+    private static double surfaceYToOffset(final double surfaceY) {
+        return (surfaceY - NoiseRouterData.DENSITY_Y_ANCHOR_BOTTOM) / METERS_PER_OFFSET_UNIT - NoiseRouterData.DENSITY_Y_BOTTOM;
+    }
+
+    private static double getMaxOceanDepthMultiplier(final int seaLevelY) {
+        double deepOceanFloorY = offsetToSurfaceY(NoiseRouterData.GLOBAL_OFFSET + DEEP_OCEAN_OFFSET);
+
+        return (seaLevelY - TARGET_DEEP_OCEAN_FLOOR_Y) / (seaLevelY - deepOceanFloorY);
+    }
+
+    private static JsonObject getModifiedOffsetDensityFunction(
+            final HolderLookup.Provider provider,
+            final RegistryOps<JsonElement> regOps,
+            final int seaLevelY,
+            final double continentScale,
+            final double oceanDepthScale
+    ) {
         HolderLookup.RegistryLookup<DensityFunction> registry = provider.lookupOrThrow(Registries.DENSITY_FUNCTION);
 
-        float scale = (float) CustomTerrainSettings.oceanDepthScale - 1.0F;
+        double snappedDepth = CustomTerrainSettings.snapAndClampOceanDepth(oceanDepthScale);
+        double depthRange = CustomTerrainSettings.MAX_OCEAN_DEPTH - CustomTerrainSettings.MIN_OCEAN_DEPTH;
+        double depthProgress = (snappedDepth - CustomTerrainSettings.MIN_OCEAN_DEPTH) / depthRange;
+
         DensityFunction originalOffset = registry.getOrThrow(offsetKey).value();
+        DensityFunction modifiedOffset = originalOffset;
 
-        DensityFunction invGlobalOffset = DensityFunctions.constant(-NoiseRouterData.GLOBAL_OFFSET);
-        DensityFunction depthBasis = DensityFunctions.add(originalOffset, invGlobalOffset);
-        DensityFunction modifiedDepth = DensityFunctions.mul(
-                DensityFunctions.min(DensityFunctions.constant(0.0F), depthBasis),
-                DensityFunctions.constant(scale)
-        );
+        if (depthProgress > 0.0) {
+            double depthMultiplier = Mth.lerp(depthProgress, 1.0, getMaxOceanDepthMultiplier(seaLevelY));
+            DensityFunction continents = scaleDensityNode(
+                    registry.getOrThrow(NoiseRouterData.OVERWORLD_FUNCTIONS.continents()).value(),
+                    continentScale
+            );
+            DensityFunction oceanMask = smoothstep(DensityFunctions.clampedMap(
+                    continents, TerrainProvider.OCEAN_CONTINENTALNESS, TerrainProvider.BEACH_CONTINENTALNESS, 1.0F, 0.0F
+            ));
 
-        DensityFunction modifiedOffset = DensityFunctions.add(originalOffset, modifiedDepth);
+            DensityFunction submergence = DensityFunctions.max(
+                    DensityFunctions.zero(),
+                    DensityFunctions.sub(DensityFunctions.constant((float) surfaceYToOffset(seaLevelY)), originalOffset)
+            );
+            DensityFunction extraDepth = DensityFunctions.mul(
+                    DensityFunctions.mul(submergence, oceanMask),
+                    DensityFunctions.constant((float) (depthMultiplier - 1.0))
+            );
+
+            modifiedOffset = DensityFunctions.sub(originalOffset, extraDepth);
+        }
 
         JsonElement offsetElement = DensityFunction.CODEC.encodeStart(regOps, modifiedOffset).getOrThrow(IllegalStateException::new);
 
@@ -342,43 +395,43 @@ public class WorldGeneratorSD implements DataProvider {
         }
     }
 
-    public static void customizeWorldGeneration(Path tempPackDir, HolderLookup.Provider provider) {
+    public static void customizeWorldGeneration(Path tempPackDir) {
         try {
+            HolderLookup.Provider provider = VanillaRegistries.createWorldLookup();
             RegistryOps<JsonElement> ops = provider.createSerializationContext(JsonOps.INSTANCE);
+
             HolderLookup.RegistryLookup<NoiseGeneratorSettings> noiseSettingsReg = provider.lookupOrThrow(Registries.NOISE_SETTINGS);
-            HolderLookup.RegistryLookup<MaterialRule> materialRuleReg = provider.lookupOrThrow(Registries.MATERIAL_RULE);
-
-            MaterialRule overworldMaterialRule = materialRuleReg.getOrThrow(OverworldMaterialRules.OVERWORLD).value();
             NoiseGeneratorSettings overworldNoiseSettings = noiseSettingsReg.getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
-
-            JsonElement overworldSettings = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, overworldNoiseSettings).getOrThrow(IllegalStateException::new);
-            JsonElement materialRule = MaterialRule.CODEC.encodeStart(ops, overworldMaterialRule).getOrThrow(IllegalStateException::new);
 
             final Path packRoot = tempPackDir.resolve("custom_terrain");
             final Path offsetPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, offsetKey.identifier());
-            final Path noiseSettingsPath = resolveResourcePath(packRoot, Registries.NOISE_SETTINGS, NoiseGeneratorSettings.OVERWORLD.identifier());
-            final Path materialRulePath = resolveResourcePath(packRoot, Registries.MATERIAL_RULE, OverworldMaterialRules.OVERWORLD.identifier());
 
             JsonObject packMeta = buildPackMeta();
 
             Files.createDirectories(packRoot);
             Files.createDirectories(offsetPath.getParent());
-            Files.createDirectories(noiseSettingsPath.getParent());
-            Files.createDirectories(materialRulePath.getParent());
-
             Files.writeString(packRoot.resolve(PackResources.PACK_META), GSON.toJson(packMeta));
 
-            for (Map.Entry<ResourceKey<DensityFunction>, Double> entry : getScaledOverworldFunctions().entrySet()) {
+            Map<ResourceKey<DensityFunction>, Double> scaledFunctions = getScaledOverworldFunctions(
+                    CustomTerrainSettings.biomeScale,
+                    CustomTerrainSettings.continentScale,
+                    CustomTerrainSettings.erosionScale
+            );
+
+            for (Map.Entry<ResourceKey<DensityFunction>, Double> entry : scaledFunctions.entrySet()) {
                 Path functionPath = resolveResourcePath(packRoot, Registries.DENSITY_FUNCTION, entry.getKey().identifier());
 
                 Files.createDirectories(functionPath.getParent());
                 Files.writeString(functionPath, GSON.toJson(getModifiedSimpleDensityFunction(provider, ops, entry.getKey(), entry.getValue())));
             }
 
-            Files.writeString(offsetPath, GSON.toJson(getModifiedOffsetDensityFunction(provider, ops)));
-            Files.writeString(noiseSettingsPath, GSON.toJson(overworldSettings));
-            Files.writeString(materialRulePath, GSON.toJson(materialRule));
-
+            Files.writeString(offsetPath, GSON.toJson(getModifiedOffsetDensityFunction(
+                    provider,
+                    ops,
+                    overworldNoiseSettings.seaLevel(),
+                    CustomTerrainSettings.continentScale,
+                    CustomTerrainSettings.oceanDepthScale
+            )));
             modifyTrees(provider, packRoot, ops);
         } catch (Exception e) {
             UtilSD.LOGGER.error("Failed to generate dynamic datapack at runtime: {}", e.getMessage());
@@ -393,30 +446,35 @@ public class WorldGeneratorSD implements DataProvider {
         try {
             HolderLookup.Provider provider = completableFuture.join();
             HolderLookup.RegistryLookup<NoiseGeneratorSettings> noiseRegistry = provider.lookupOrThrow(Registries.NOISE_SETTINGS);
-            HolderLookup.RegistryLookup<MaterialRule> materialRuleReg = provider.lookupOrThrow(Registries.MATERIAL_RULE);
 
             RegistryOps<JsonElement> ops = provider.createSerializationContext(JsonOps.INSTANCE);
-            MaterialRule overworldMaterialRule = materialRuleReg.getOrThrow(OverworldMaterialRules.OVERWORLD).value();
             NoiseGeneratorSettings overworldNoiseSettings = noiseRegistry.getOrThrow(NoiseGeneratorSettings.OVERWORLD).value();
 
-            for (Map.Entry<ResourceKey<DensityFunction>, Double> entry : getScaledOverworldFunctions().entrySet()) {
+            double baselineScale = CustomTerrainSettings.DEFAULT_BIOME_SCALE;
+            double baselineOceanDepth = CustomTerrainSettings.DEFAULT_OCEAN_DEPTH;
+            Map<ResourceKey<DensityFunction>, Double> scaledFunctions = getScaledOverworldFunctions(
+                    baselineScale,
+                    baselineScale,
+                    baselineScale
+            );
+
+            for (Map.Entry<ResourceKey<DensityFunction>, Double> entry : scaledFunctions.entrySet()) {
                 JsonObject modified = getModifiedSimpleDensityFunction(provider, ops, entry.getKey(), entry.getValue());
                 Path functionPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, entry.getKey().identifier());
 
                 futures.add(DataProvider.saveStable(cache, modified, functionPath));
             }
 
-            JsonObject offset = getModifiedOffsetDensityFunction(provider, ops);
-            JsonElement noiseSettings = NoiseGeneratorSettings.DIRECT_CODEC.encodeStart(ops, overworldNoiseSettings).getOrThrow(IllegalStateException::new);
-            JsonElement materialRule = MaterialRule.CODEC.encodeStart(ops, overworldMaterialRule).getOrThrow(IllegalStateException::new);
-
+            JsonObject offset = getModifiedOffsetDensityFunction(
+                    provider,
+                    ops,
+                    overworldNoiseSettings.seaLevel(),
+                    baselineScale,
+                    baselineOceanDepth
+            );
             final Path offsetPath = resolveResourcePath(outputFolder, Registries.DENSITY_FUNCTION, offsetKey.identifier());
-            final Path noiseSettingsPath = resolveResourcePath(outputFolder, Registries.NOISE_SETTINGS, NoiseGeneratorSettings.OVERWORLD.identifier());
-            final Path materialRulePath = resolveResourcePath(outputFolder, Registries.MATERIAL_RULE, OverworldMaterialRules.OVERWORLD.identifier());
 
             futures.add(DataProvider.saveStable(cache, offset, offsetPath));
-            futures.add(DataProvider.saveStable(cache, noiseSettings, noiseSettingsPath));
-            futures.add(DataProvider.saveStable(cache, materialRule, materialRulePath));
             modifyTrees(provider, outputFolder, ops, cache, futures);
         } catch (Exception e) {
             UtilSD.LOGGER.error("Failed to execute datagen tasks: {}", e.getMessage());
@@ -521,24 +579,25 @@ public class WorldGeneratorSD implements DataProvider {
         private static void modifyFog() {
             final Identifier fogDistance = UtilSD.identifier("fog_distance");
 
-            BiomeModifications.create(fogDistance).add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_FOGGY),
+            BiomeModifications.create(fogDistance)
+                    .add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_FOGGY),
                         ((_, biomeModificationContext) -> {
                             biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_START_DISTANCE, 16.0F);
                             biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_END_DISTANCE, 64.0F);
                         })
                     )
-            .add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_VERY_FOGGY),
-                    ((_, biomeModificationContext) -> {
-                        biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_START_DISTANCE, 8.0F);
-                        biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_END_DISTANCE, 32.0F);
-                    })
-            )
-            .add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_SLIGHTLY_FOGGY),
-                    ((_, biomeModificationContext) -> {
-                        biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_START_DISTANCE, 64.0F);
-                        biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_END_DISTANCE, 256.0F);
-                    })
-            );
+                    .add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_VERY_FOGGY),
+                            ((_, biomeModificationContext) -> {
+                                biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_START_DISTANCE, 8.0F);
+                                biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_END_DISTANCE, 32.0F);
+                            })
+                    )
+                    .add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_SLIGHTLY_FOGGY),
+                            ((_, biomeModificationContext) -> {
+                                biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_START_DISTANCE, 64.0F);
+                                biomeModificationContext.getAttributes().set(EnvironmentAttributes.FOG_END_DISTANCE, 256.0F);
+                            })
+                    );
         }
 
         private static void modifyOcean() {

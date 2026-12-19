@@ -17,7 +17,6 @@ import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.worldselection.CreateWorldScreen;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.repository.PackRepository;
@@ -100,9 +99,9 @@ public class CustomTerrainSettingsScreen extends Screen {
         oceanSlider = new RatioSliderButton(
                 0, 0, SLIDER_WIDTH, SLIDER_HEIGHT,
                 Component.translatable("createWorld.custom.ocean_depth_scale"),
-                new double[] { 1.0, 1.25, 1.5, 1.75, 2.0 },
+                CustomTerrainSettings.OCEAN_DEPTH_STEPS,
                 CustomTerrainSettings.oceanDepthScale,
-                v -> CustomTerrainSettings.oceanDepthScale = v
+                v -> CustomTerrainSettings.oceanDepthScale = CustomTerrainSettings.snapAndClampOceanDepth(v)
         );
 
         list.addDouble(continentSlider, biomeSlider);
@@ -154,12 +153,11 @@ public class CustomTerrainSettingsScreen extends Screen {
             Path tempDataPackDir = createScreen.getOrCreateTempDataPackDir();
             WorldDataConfiguration config = createScreen.getUiState().getSettings().dataConfiguration();
             Pair<Path, PackRepository> settings = createScreen.getDataPackSelectionSettings(config);
-            HolderLookup.Provider registries = createScreen.getUiState().getSettings().worldgenLoadContext();
 
             if (settings != null) {
                 PackRepository tempRepo = settings.getSecond();
 
-                WorldGeneratorSD.customizeWorldGeneration(tempDataPackDir, registries);
+                WorldGeneratorSD.customizeWorldGeneration(tempDataPackDir);
                 tempRepo.reload();
                 createScreen.applyNewPackConfig(
                         tempRepo,

@@ -18,10 +18,15 @@ import java.nio.file.Path;
 public class CustomTerrainSettings {
     public static final double MAX_BIOME_SCALE = 16.0; // To match Large Biomes
     public static final double MIN_BIOME_SCALE = 1.0 / MAX_BIOME_SCALE;
-    public static final double DEFAULT_BIOME_SCALE = 2.0;
-    public static final double DEFAULT_OCEAN_DEPTH = 1.5;
-    private static final double MAX_VALUE_OCEAN = 2.0;
-    private static final double MIN_VALUE_OCEAN = 0.1;
+    public static final double DEFAULT_BIOME_SCALE = 1.5;
+    public static final double UI_DEFAULT_BIOME_SCALE = 1.0; // Vanilla
+
+    public static final double MIN_OCEAN_DEPTH = 1.0;
+    public static final double MAX_OCEAN_DEPTH = 4.0;
+    public static final double DEFAULT_OCEAN_DEPTH = MAX_OCEAN_DEPTH;
+    public static final double UI_DEFAULT_OCEAN_DEPTH = MIN_OCEAN_DEPTH;
+    public static final double[] OCEAN_DEPTH_STEPS = { 1.0, 2.0, 3.0, 4.0 };
+
     private static final String DATA_FILE = "custom_terrain_settings.json";
     private static final Gson PRETTY_GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -43,16 +48,24 @@ public class CustomTerrainSettings {
         ).apply(instance, TerrainData::new));
     }
 
+    private static double snapAndClampLoadedBiomeScale(double scale) {
+        return scale == DEFAULT_BIOME_SCALE ? scale : snapAndClampBiomeScale(scale);
+    }
+
     public static double snapAndClampBiomeScale(double scale) {
         return Math.clamp(MthSD.snapToPowerOf2(scale), MIN_BIOME_SCALE, MAX_BIOME_SCALE);
     }
 
+    public static double snapAndClampOceanDepth(double depth) {
+        return MthSD.snapToSteps(depth, OCEAN_DEPTH_STEPS, MIN_OCEAN_DEPTH, MAX_OCEAN_DEPTH);
+    }
+
     public static void setBiomeScale(double newBiomeScale) {
-        double normalized = snapAndClampBiomeScale(newBiomeScale);
-        biomeScale = normalized;
-        continentScale = normalized;
-        erosionScale = normalized;
-        masterScale = normalized;
+        double snappedScale = snapAndClampBiomeScale(newBiomeScale);
+        biomeScale = snappedScale;
+        continentScale = snappedScale;
+        erosionScale = snappedScale;
+        masterScale = snappedScale;
     }
 
     public static void reset() {
@@ -64,19 +77,19 @@ public class CustomTerrainSettings {
             return;
         }
 
-        masterScale = DEFAULT_BIOME_SCALE;
-        continentScale = DEFAULT_BIOME_SCALE;
-        biomeScale = DEFAULT_BIOME_SCALE;
-        erosionScale = DEFAULT_BIOME_SCALE;
-        oceanDepthScale = DEFAULT_OCEAN_DEPTH;
+        masterScale = UI_DEFAULT_BIOME_SCALE;
+        continentScale = UI_DEFAULT_BIOME_SCALE;
+        biomeScale = UI_DEFAULT_BIOME_SCALE;
+        erosionScale = UI_DEFAULT_BIOME_SCALE;
+        oceanDepthScale = UI_DEFAULT_OCEAN_DEPTH;
     }
 
     public static void applyTerrainData(TerrainData data) {
-        masterScale = snapAndClampBiomeScale(data.masterScale());
-        continentScale = snapAndClampBiomeScale(data.continentScale());
-        biomeScale = snapAndClampBiomeScale(data.biomeScale());
-        erosionScale = snapAndClampBiomeScale(data.erosionScale());
-        oceanDepthScale = Math.clamp(data.oceanDepthScale(), MIN_VALUE_OCEAN, MAX_VALUE_OCEAN);
+        masterScale = snapAndClampLoadedBiomeScale(data.masterScale());
+        continentScale = snapAndClampLoadedBiomeScale(data.continentScale());
+        biomeScale = snapAndClampLoadedBiomeScale(data.biomeScale());
+        erosionScale = snapAndClampLoadedBiomeScale(data.erosionScale());
+        oceanDepthScale = snapAndClampOceanDepth(data.oceanDepthScale());
     }
 
     private static CustomTerrainSettingsScreen getSettingsScreen() {
@@ -96,7 +109,7 @@ public class CustomTerrainSettings {
             continentScale = snappedScale;
             biomeScale = snappedScale;
             erosionScale = snappedScale;
-            oceanDepthScale = Math.clamp(getSoftScale(DEFAULT_OCEAN_DEPTH, snappedScale), MIN_VALUE_OCEAN, MAX_VALUE_OCEAN);
+            oceanDepthScale = snapAndClampOceanDepth(getSoftScale(UI_DEFAULT_OCEAN_DEPTH, snappedScale));
         }
     }
 

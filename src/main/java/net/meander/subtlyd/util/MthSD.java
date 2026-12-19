@@ -14,4 +14,26 @@ public class MthSD {
 
         return 1.0;
     }
+
+    public static double snapToSteps(double value, double[] steps, double min, double max) {
+        double clamped = Math.clamp(value, min, max);
+
+        if (steps != null && steps.length != 0) {
+            double best = steps[0];
+            double bestDist = Math.abs(clamped - best);
+
+            for (int i = 1; i < steps.length; i++) {
+                double dist = Math.abs(clamped - steps[i]);
+
+                if (dist < bestDist) {
+                    bestDist = dist;
+                    best = steps[i];
+                }
+            }
+
+            return Math.clamp(best, min, max);
+        }
+
+        return clamped;
+    }
 }

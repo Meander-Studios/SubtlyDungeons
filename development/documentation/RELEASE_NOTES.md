@@ -3,6 +3,10 @@
 ## New Features
 
 ## Changes
+### Custom Terrain Settings
+- Marginally improved the custom terrain system
+- Biome and continent scale are now back to being just 50% larger.
+
 ### Sneaky Tamed Animal Teleporting
 - Tamable animals (wolves, cats, etc.) will now be more subtle when they teleport to their owners
 - Tamed animals will no longer teleport if the player can see them
@@ -13,3 +17,4 @@
 ### Bug Fixes & Optimizations
 - Fixed a bug causing biome names to show their registry identifier, rather than their name
 - Fixed a typo relating to discreet (not DISCRETE!) weapons
+- Fixed custom terrain sliders not properly snapping
