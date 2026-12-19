@@ -1,6 +1,8 @@
 # [6.1] - UNRELEASED
 
 ## New Features
+### Textures
+- Added baby Frostbite leader texture
 
 ## Changes
 ### Custom Terrain Settings
