@@ -12,7 +12,6 @@ import net.meander.subtlyd.network.syncher.EntityDataAccessors;
 import net.meander.subtlyd.stats.StatsSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.effect.MobEffectsSD;
-import net.meander.subtlyd.world.entity.ai.attributes.DefaultAttributesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentEffectComponentsSD;
 import net.meander.subtlyd.world.level.GameRulesSD;
@@ -43,7 +42,6 @@ public class InitializerSD implements ModInitializer {
         MobEffectsSD.init();
         BlocksSD.registration();
         BlockEntityTypesSD.registration();
-        DefaultAttributesSD.registration();
         ItemsSD.registration();
         BlockFamiliesSD.init();
     }

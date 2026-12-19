@@ -1,6 +1,7 @@
 package net.meander.subtlyd.world.entity;
 
 import net.meander.subtlyd.references.EntityTypeIdsSD;
+import net.meander.subtlyd.world.entity.ai.attributes.DefaultAttributesSD;
 import net.meander.subtlyd.world.entity.decoration.Tent;
 import net.meander.subtlyd.world.entity.monster.skeleton.Sunken;
 import net.minecraft.world.entity.EntityType;
@@ -37,4 +38,9 @@ public class EntityTypesSD {
                     .clientTrackingRange(8)
                     .notInPeaceful()
     );
+
+
+    static {
+        DefaultAttributesSD.registration();
+    }
 }
