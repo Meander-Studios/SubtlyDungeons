@@ -19,3 +19,4 @@
 - Fixed a typo relating to discreet (not DISCRETE!) weapons
 - Fixed custom terrain sliders not properly snapping
 - Fixed false log warning about Sunkens not having attributes
+- Fixed bug causing Conduit advancements from being granted
