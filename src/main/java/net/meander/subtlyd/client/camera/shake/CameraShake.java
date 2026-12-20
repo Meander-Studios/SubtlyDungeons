@@ -78,7 +78,7 @@ public class CameraShake {
         Entity player = Minecraft.getInstance().getCameraEntity();
 
         if (player != null && !player.isSpectator() && player.level().isClientSide()) {
-            Vec3 sourcePos = new Vec3(source.x, source.y, source.z);
+            Vec3 sourcePos = new Vec3(source.x(), source.y(), source.z());
             float distance = (float) Math.sqrt(player.distanceToSqr(sourcePos));
 
             try {
