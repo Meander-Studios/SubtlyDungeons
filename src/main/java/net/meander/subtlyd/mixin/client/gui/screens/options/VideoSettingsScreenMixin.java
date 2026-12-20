@@ -26,6 +26,7 @@ public class VideoSettingsScreenMixin {
     private static void preferenceOptions(Options options, CallbackInfoReturnable<OptionInstance<?>[]> cir) {
         List<OptionInstance<?>> optionInstanceList = new ArrayList<>(List.of(cir.getReturnValue().clone()));
 
+        optionInstanceList.add(3, options.shieldIndicator());
         optionInstanceList.add(4, options.experimentalGui());
         cir.setReturnValue(optionInstanceList.toArray(new OptionInstance[0]));
     }

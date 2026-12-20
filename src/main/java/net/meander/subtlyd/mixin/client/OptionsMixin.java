@@ -15,8 +15,8 @@ public class OptionsMixin implements OptionsSD {
             access.process("camera_shake", options.cameraShake());
             access.process("experimental_gui", options.experimentalGui());
             access.process("shield_crouch", options.shieldCrouch());
-            access.process("fancy_entities", options.fancyEntities());
             access.process("shield_animation", options.shieldAnimation());
+            access.process("shield_indicator", options.shieldIndicator());
         }
     }
 
@@ -24,6 +24,7 @@ public class OptionsMixin implements OptionsSD {
     private void processDumpedOptions(Options.OptionAccess access, CallbackInfo ci) {
         if (((Options) (Object) this) instanceof Options options) {
             access.process("entity_culling", options.entityCulling());
+            access.process("fancy_entities", options.fancyEntities());
             access.process("server_safe_mode", options.serverSafeMode());
         }
     }

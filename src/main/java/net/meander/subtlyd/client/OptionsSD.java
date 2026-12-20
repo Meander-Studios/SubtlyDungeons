@@ -4,10 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.meander.subtlyd.client.renderer.entity.OcclusionManager;
 import net.meander.subtlyd.util.UtilSD;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.OptionInstance;
-import net.minecraft.client.Options;
+import net.minecraft.client.*;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.renderer.extract.LevelExtractor;
 import net.minecraft.network.chat.CommonComponents;
@@ -49,6 +46,15 @@ public interface OptionsSD {
             }
     );
     OptionInstance<Boolean> SERVER_SAFE_MODE = OptionInstance.createBoolean("options.server_safe_mode", OptionInstance.cachedConstantTooltip(SERVER_SAFE_MODE_TOOLTIP), false);
+    OptionInstance<ShieldIndicatorStatus> SHIELD_INDICATOR = new OptionInstance<>(
+            "options.shield_indicator",
+            OptionInstance.noTooltip(),
+            (_, value) -> value.caption(),
+            new OptionInstance.Enum<>(Arrays.asList(ShieldIndicatorStatus.values()), ShieldIndicatorStatus.LEGACY_CODEC),
+            ShieldIndicatorStatus.CROSSHAIR,
+            OptionInstance.NO_ACTION
+    );
+
     KeyMapping[] MACRO_KEYS = new KeyMapping[10];
 
     default OptionInstance<Boolean> cameraShake() {
@@ -77,6 +83,10 @@ public interface OptionsSD {
 
     default OptionInstance<Boolean> serverSafeMode() {
         return SERVER_SAFE_MODE;
+    }
+
+    default OptionInstance<ShieldIndicatorStatus> shieldIndicator() {
+        return SHIELD_INDICATOR;
     }
 
     private static void commandMacroBindings() {
