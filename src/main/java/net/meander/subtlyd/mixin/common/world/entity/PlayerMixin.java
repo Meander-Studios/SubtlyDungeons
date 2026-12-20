@@ -138,10 +138,6 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerSD {
         }
     }
 
-    /**
-     * @param itemStack The item being enchanted.
-     * @param enchantmentCost The experience cost.
-     */
     @Inject(method = "onEnchantmentPerformed", at = @At("TAIL"))
     private void setMagicLevel(ItemStack itemStack, int enchantmentCost, CallbackInfo ci) {
         int magicLevel = itemStack.getOrDefault(DataComponentsSD.MAGIC_LEVEL, 0) + Mth.ceil(enchantmentCost * 1.5);
