@@ -33,7 +33,7 @@ public class ClientInitializerSD implements ClientModInitializer {
     }
 
     private void core() {
-        PacketNetworking.registerPayloadHandlers();
+        PacketNetworking.registerClientPayloadHandlers();
         OptionsSD.bindOptions();
         CommandsSD.load();
     }
