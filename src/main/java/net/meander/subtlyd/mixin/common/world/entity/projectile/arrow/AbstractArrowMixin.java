@@ -45,7 +45,7 @@ public abstract class AbstractArrowMixin {
     private boolean hasResolvedWaterInertiaOnServer = false;
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void subtlyd$defineWaterInertiaData(final SynchedEntityData.Builder entityData, final CallbackInfo ci) {
+    private void defineSynchedData(final SynchedEntityData.Builder entityData, final CallbackInfo ci) {
         entityData.define(WATER_INERTIA, 0.6F);
     }
 
