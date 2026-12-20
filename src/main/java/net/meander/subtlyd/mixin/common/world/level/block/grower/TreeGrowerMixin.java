@@ -16,10 +16,7 @@ import java.util.Objects;
 @Mixin(TreeGrower.class)
 public class TreeGrowerMixin {
     @ModifyVariable(method = "<init>", at = @At("HEAD"), argsOnly = true, name = "megaTrees")
-    private static WeightedList<ResourceKey<Feature>> addBaobabTree(
-            WeightedList<ResourceKey<Feature>> megaTrees,
-            @Local(name = "trees", argsOnly = true) WeightedList<ResourceKey<Feature>> trees
-    ) {
+    private static WeightedList<ResourceKey<Feature>> addBaobabTree(WeightedList<ResourceKey<Feature>> megaTrees, @Local(name = "trees", argsOnly = true) WeightedList<ResourceKey<Feature>> trees) {
         if (Objects.equals(trees, WeightedList.of(TreeFeatures.ACACIA))) {
             megaTrees = WeightedList.of(TreeFeaturesSD.BAOBAB);
         }

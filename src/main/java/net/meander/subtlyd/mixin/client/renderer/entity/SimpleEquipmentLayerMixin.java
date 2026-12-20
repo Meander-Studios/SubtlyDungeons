@@ -49,6 +49,7 @@ public abstract class SimpleEquipmentLayerMixin <S extends LivingEntityRenderSta
                 return nautilusState.bodyArmorItem;
             }
         }
+
         return ItemStack.EMPTY;
     }
 }
