@@ -2,8 +2,10 @@ package net.meander.subtlyd.data.tags;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
+import net.meander.subtlyd.references.EntityTypeIdsSD;
 import net.meander.subtlyd.tags.EntityTypeTagsSD;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityTypeIds;
 
 import java.util.concurrent.CompletableFuture;
@@ -112,5 +114,12 @@ public class EntityTypeTagsProviderSD extends FabricTagsProvider.EntityTypeTagsP
                 .add(EntityTypeIds.CAVE_SPIDER)
                 .add(EntityTypeIds.SILVERFISH)
                 .add(EntityTypeIds.ENDERMITE);
+        tag(EntityTypeTags.BURN_IN_DAYLIGHT)
+                .add(EntityTypeIds.SKELETON_HORSE)
+                .add(EntityTypeIdsSD.SUNKEN);
+        tag(EntityTypeTags.SKELETONS)
+                .add(EntityTypeIdsSD.SUNKEN);
+        tag(EntityTypeTags.AXOLOTL_ALWAYS_HOSTILES)
+                .add(EntityTypeIdsSD.SUNKEN);
     }
 }

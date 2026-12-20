@@ -29,6 +29,10 @@ accessible method net/minecraft/client/GraphicsPreset set (Lnet/minecraft/client
 accessible field net/minecraft/client/Options TOOLTIP_NEEDS_RESTART Lnet/minecraft/network/chat/Component;
 accessible method net/minecraft/client/Options operateOnLevelExtractor (Ljava/util/function/Consumer;)V
 
+# Model
+accessible field net/minecraft/client/model/geom/LayerDefinitions INNER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
+accessible field net/minecraft/client/model/geom/LayerDefinitions OUTER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
+
 # World
 ## Level
 ### Blocks
@@ -64,12 +68,12 @@ accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder FULL_RANG
 accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder inlandContinentalness Lnet/minecraft/world/level/biome/Climate$Parameter;
 accessible field net/minecraft/world/level/biome/OverworldBiomeBuilder farInlandContinentalness Lnet/minecraft/world/level/biome/Climate$Parameter;
 
-
 ## Items
 accessible method net/minecraft/world/item/Items registerItem (Lnet/minecraft/resources/ResourceKey;Ljava/util/function/Function;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
 accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/world/item/Item;
 accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Ljava/util/function/UnaryOperator;)Lnet/minecraft/world/item/Item;
 accessible method net/minecraft/world/item/Items registerBlock (Lnet/minecraft/references/BlockItemId;Lnet/minecraft/world/level/block/Block;Lnet/minecraft/world/item/Item$Properties;)Lnet/minecraft/world/item/Item;
+accessible method net/minecraft/world/item/Items registerSpawnEgg (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/entity/EntityType;)Lnet/minecraft/world/item/Item;
 
 ### Potions
 accessible method net/minecraft/world/item/alchemy/Potions register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/alchemy/Potion;)Lnet/minecraft/core/Holder;
@@ -87,13 +91,18 @@ accessible method net/minecraft/world/entity/EntityTypes register (Lnet/minecraf
 accessible field net/minecraft/world/entity/player/Player sleepCounter I
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow INERTIA F
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow WATER_INERTIA F
+accessible method net/minecraft/world/entity/Mob populateDefaultEquipmentSlots (Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/DifficultyInstance;)V
+
+# References
+accessible method net/minecraft/references/ItemIds createSpawnEgg (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/ResourceKey;
 
 
 # Data
 ## World Generation
 accessible method net/minecraft/data/worldgen/features/VegetationFeatures flowerBedPatchBuilder (Lnet/minecraft/world/level/block/Block;)Lnet/minecraft/util/random/WeightedList$Builder;
-accessible field net/minecraft/data/worldgen/TerrainProvider BEACH_CONTINENTALNESS F
 accessible field net/minecraft/data/worldgen/TerrainProvider DEEP_OCEAN_CONTINENTALNESS F
+accessible field net/minecraft/data/worldgen/TerrainProvider OCEAN_CONTINENTALNESS F
+accessible field net/minecraft/data/worldgen/TerrainProvider BEACH_CONTINENTALNESS F
 
 ## Loot
 accessible field net/minecraft/data/loot/EntityLootSubProvider enchantments Lnet/minecraft/core/HolderGetter;
@@ -128,22 +137,21 @@ accessible method net/minecraft/core/cauldron/CauldronInteraction$Dispatcher put
 ## Options
 inject-interface net/minecraft/client/Options net/meander/subtlyd/client/OptionsSD
 
-## Entities
-inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
-inject-interface net/minecraft/world/entity/TamableAnimal  net/meander/subtlyd/world/entity/TamableAnimalSD
-inject-interface net/minecraft/world/entity/player/Player net/meander/subtlyd/world/entity/player/PlayerSD
-inject-interface net/minecraft/server/level/ServerPlayer net/meander/subtlyd/server/level/ServerPlayerSD
-inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
-
 ## World
-### Level
-inject-interface net/minecraft/world/level/Level net/meander/subtlyd/world/level/LevelSD
-
-### Blocks
-inject-interface net/minecraft/world/level/block/state/properties/BlockStateProperties net/meander/subtlyd/world/level/block/state/properties/BlockStatePropertiesSD
-
 ### Items
 inject-interface net/minecraft/world/item/ItemStack net/meander/subtlyd/world/item/ItemStackSD
 
+### Level
+inject-interface net/minecraft/world/level/Level net/meander/subtlyd/world/level/LevelSD
+
+#### Blocks
+inject-interface net/minecraft/world/level/block/state/properties/BlockStateProperties net/meander/subtlyd/world/level/block/state/properties/BlockStatePropertiesSD
+
 ### Entities
 inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
+inject-interface net/minecraft/world/entity/player/Player net/meander/subtlyd/world/entity/player/PlayerSD
+inject-interface net/minecraft/world/entity/LivingEntity net/meander/subtlyd/world/entity/LivingEntitySD
+
+## Server
+### Level
+inject-interface net/minecraft/server/level/ServerPlayer net/meander/subtlyd/server/level/ServerPlayerSD

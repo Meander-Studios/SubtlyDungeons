@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 @Mixin(ServerPlayer.class)
 public class ServerPlayerMixin implements ServerPlayerSD {
     @Redirect(method = "updatePlayerAttributes", at = @At(value = "INVOKE", target = "Lnet/minecraft/server/level/ServerPlayer;isCrouching()Z"))
-    private boolean setCrawlingToDiscrete(ServerPlayer player) {
+    private boolean setCrawlingToDiscreet(ServerPlayer player) {
         return player.isCrouching() || player.isVisuallyCrawling();
     }
 }

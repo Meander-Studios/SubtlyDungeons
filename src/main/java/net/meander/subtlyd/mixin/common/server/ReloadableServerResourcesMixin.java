@@ -42,6 +42,6 @@ public class ReloadableServerResourcesMixin {
         ChestLootSD.register(lootRegistry);
         GiftLootSD.register(lootRegistry);
         FishingLootSD.register(lootRegistry, lookupProvider);
-        EntityLootSD.register(lootRegistry, lookupProvider);
+        EntityLootSD.Modified.register(lootRegistry, lookupProvider);
     }
 }

@@ -9,35 +9,43 @@ public class RatioSliderButton extends AbstractSliderButton {
     private final double[] steps;
     private final Consumer<Double> onValueChanged;
 
+    private Double exactValue;
+
     public RatioSliderButton(int x, int y, int width, int height, Component prefix, double[] steps, double currentValue, Consumer<Double> onValueChanged) {
-        super(x, y, width, height, Component.empty(), getInitialRatio(currentValue, steps));
+        super(x, y, width, height, Component.empty(), getRatio(currentValue, steps));
         this.prefix = prefix;
         this.steps = steps;
         this.onValueChanged = onValueChanged;
+        this.exactValue = isStep(currentValue, steps) ? null : currentValue;
 
         updateMessage();
     }
 
-    private static double getInitialRatio(double currentValue, double[] steps) {
-        int index = getNearestStepIndex(currentValue, steps);
+    private static double getRatio(double value, double[] steps) {
+        if (steps.length < 2) {
+            return 0.0;
+        }
 
-        return steps.length > 1 ? (double) index / (steps.length - 1) : 0.0;
+        double clamped = Math.clamp(value, steps[0], steps[steps.length - 1]);
+        int lower = 0;
+
+        while (lower < steps.length - 2 && clamped >= steps[lower + 1]) {
+            lower++;
+        }
+
+        double fraction = (clamped - steps[lower]) / (steps[lower + 1] - steps[lower]);
+
+        return (lower + fraction) / (steps.length - 1);
     }
 
-    private static int getNearestStepIndex(double value, double[] steps) {
-        int nearestIndex = 0;
-        double minDiff = Math.abs(value - steps[0]);
-
-        for (int i = 0; i < steps.length; i++) {
-            double diff = Math.abs(value - steps[i]);
-
-            if (diff < minDiff) {
-                minDiff = diff;
-                nearestIndex = i;
+    private static boolean isStep(double value, double[] steps) {
+        for (double step : steps) {
+            if (step == value) {
+                return true;
             }
         }
 
-        return nearestIndex;
+        return false;
     }
 
     private double getSnappedValue() {
@@ -49,7 +57,7 @@ public class RatioSliderButton extends AbstractSliderButton {
 
     @Override
     protected void updateMessage() {
-        double realValue = getSnappedValue();
+        double realValue = exactValue != null ? exactValue : getSnappedValue();
         String formattedValue;
 
         if (realValue < 1.0) {
@@ -69,12 +77,13 @@ public class RatioSliderButton extends AbstractSliderButton {
     protected void applyValue() {
         double realValue = getSnappedValue();
 
+        setRatioValue(realValue);
         onValueChanged.accept(realValue);
     }
 
     public void setRatioValue(final double newValue) {
-        int index = getNearestStepIndex(newValue, steps);
-        value = steps.length > 1 ? (double) index / (steps.length - 1) : 0.0;
+        value = getRatio(newValue, steps);
+        exactValue = isStep(newValue, steps) ? null : newValue;
 
         updateMessage();
     }

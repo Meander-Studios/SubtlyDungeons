@@ -7,16 +7,20 @@ import net.meander.subtlyd.advancements.packs.HusbandryAdvancementsSD;
 import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.stats.StatsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.world.level.GameRulesSD;
-import net.meander.subtlyd.world.level.block.BlocksSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.entity.ai.attributes.AttributesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentsSD;
+import net.meander.subtlyd.world.level.GameRulesSD;
+import net.meander.subtlyd.world.level.biome.BiomesSD;
+import net.meander.subtlyd.world.level.block.BlocksSD;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.gamerules.GameRule;
 
@@ -32,11 +36,15 @@ public class LanguageProviderSD extends FabricLanguageProvider {
     }
 
     private void addMusic(TranslationBuilder translationBuilder, String musicId, String value) {
-        translationBuilder.add("subtlyd.music." + musicId, value);
+        translationBuilder.add(UtilSD.NAMESPACE + ".music." + musicId, value);
     }
 
     private void addGameRule(TranslationBuilder translationBuilder, GameRule<?> gameRule, String value) {
         translationBuilder.add("gamerule." + gameRule.id().replace(':', '.'), value);
+    }
+
+    private void addBiome(TranslationBuilder translationBuilder, ResourceKey<Biome> biome, String value) {
+        translationBuilder.add("biome." + biome.identifier().getNamespace() +  "." + biome.identifier().getPath(), value);
     }
 
     private void addGameRuleDesc(TranslationBuilder translationBuilder, GameRule<?> gameRule, String value) {
@@ -206,6 +214,11 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(BlocksSD.STRIPPED_WARPED_STEM_SLAB, "Stripped Warped Stem Slab");
     }
 
+    private void biomes(TranslationBuilder translationBuilder) {
+        addBiome(translationBuilder, BiomesSD.GRAVEL_BEACH, "Gravel Beach");
+        addBiome(translationBuilder, BiomesSD.WARM_RIVER, "Warm River");
+    }
+
     private void gui(TranslationBuilder translationBuilder) {
         translationBuilder.add("createWorld.custom.biome_scale", "Biome Scale");
         translationBuilder.add("createWorld.custom.continent_scale", "Continent Scale");
@@ -236,7 +249,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add("options.entity_culling.occlusion", "Occlusion");
         translationBuilder.add("options.entity_culling.occlusion.tooltip", "Culling method that hides entities that are hidden behind blocks or fog. This method is combined with frustum culling.");
 
-        translationBuilder.add("key.category.subtlyd.command_macros", "Command Macros");
+        translationBuilder.add("key.category."+ UtilSD.NAMESPACE + ".command_macros", "Command Macros");
         translationBuilder.add("key.command_macros.0", "Command Macro 0");
         translationBuilder.add("key.command_macros.1", "Command Macro 1");
         translationBuilder.add("key.command_macros.2", "Command Macro 2");
@@ -261,6 +274,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         addGameRuleDesc(translationBuilder, GameRulesSD.HARSH_ENVIRONMENTS, "Certain environments become hazardous to players without proper equipment.");
 
         translationBuilder.add("multiplayer.stopSleeping", "Stop Sleeping");
+
+        translationBuilder.add("title.credits", "© Mojang AB");
     }
 
     private void commands(TranslationBuilder translationBuilder) {
@@ -285,6 +300,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(EntityTypesSD.TENT.getDescriptionId() + ".occupied", "This tent is occupied");
         translationBuilder.add(EntityTypesSD.TENT.getDescriptionId() + ".too_far_away", "You may not rest now; the tent is too far away");
         translationBuilder.add(EntityTypesSD.BLAST_FUNGUS, "Blast Fungus");
+        translationBuilder.add(EntityTypesSD.SUNKEN, "Sunken");
     }
 
     private void items(TranslationBuilder translationBuilder) {
@@ -306,8 +322,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemsSD.GOLDEN_DAGGER, "Golden Dagger");
         translationBuilder.add(ItemsSD.LIGHT_STEW, "Light Stew");
         translationBuilder.add(ItemsSD.NETHERITE_DAGGER, "Netherite Dagger");
-        translationBuilder.add("item.subtlyd.potion.long_potion", "Long %s");
-        translationBuilder.add("item.subtlyd.potion.strong_potion", "Strong %s");
+        translationBuilder.add("item." + UtilSD.NAMESPACE + ".potion.long_potion", "Long %s");
+        translationBuilder.add("item." + UtilSD.NAMESPACE + ".potion.strong_potion", "Strong %s");
         translationBuilder.add(ItemsSD.POTTAGE, "Pottage");
         translationBuilder.add(ItemsSD.QUIVER, "Quiver");
         translationBuilder.add(ItemsSD.STONE_DAGGER, "Stone Dagger");
@@ -361,6 +377,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemsSD.DYED_QUIVER.white(), "White Quiver");
         translationBuilder.add(ItemsSD.DYED_QUIVER.yellow(), "Yellow Quiver");
         translationBuilder.add(ItemsSD.CHOCOLATE_BOTTLE, "Chocolate Bottle");
+        translationBuilder.add(ItemsSD.SUNKEN_SPAWN_EGG, "Sunken Spawn Egg");
     }
 
     private void sounds(TranslationBuilder translationBuilder) {
@@ -383,7 +400,13 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(SoundEventsSD.BLADE_CLASH, "Blades clang");
         translationBuilder.add(SoundEventsSD.BLADE_WOOD_CLASH, "Blades clack");
         translationBuilder.add(SoundEventsSD.LEAVES_AMBIENT.value(), "Leaves stir");
-        translationBuilder.add(SoundEventsSD.GRASS_AMBIENT, "Crickets chirp");
+        translationBuilder.add(SoundEventsSD.GRASS_AMBIENT, "Grass stirs");
+        translationBuilder.add(SoundEventsSD.SKELETON_CONVERTED_TO_SUNKEN, "Skeleton converts to Sunken");
+        translationBuilder.add(SoundEventsSD.SUNKEN_AMBIENT, "Sunken rattles");
+        translationBuilder.add(SoundEventsSD.SUNKEN_DEATH, "Sunken dies");
+        translationBuilder.add(SoundEventsSD.SUNKEN_HURT, "Sunken is hurt");
+        translationBuilder.add(SoundEventsSD.SUNKEN_STEP, "Footsteps");
+        translationBuilder.add(SoundEventsSD.SUNKEN_SWIM, "Sunken swims");
     }
 
     private void music(TranslationBuilder translationBuilder) {
@@ -452,6 +475,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         attributes(translationBuilder);
         stats(translationBuilder);
         blocks(translationBuilder);
+        biomes(translationBuilder);
         gui(translationBuilder);
         commands(translationBuilder);
         enchantments(translationBuilder);

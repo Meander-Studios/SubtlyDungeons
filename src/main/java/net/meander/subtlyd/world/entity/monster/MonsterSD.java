@@ -1,6 +1,7 @@
 package net.meander.subtlyd.world.entity.monster;
 
 import net.meander.subtlyd.tags.BiomeTagsSD;
+import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
@@ -77,6 +78,7 @@ public class MonsterSD {
             return switch (variant) {
                 case COLD -> EntityTypes.STRAY;
                 case DRY -> EntityTypes.PARCHED;
+                case AQUATIC -> EntityTypesSD.SUNKEN;
                 case SWAMPY -> EntityTypes.BOGGED;
                 default -> EntityTypes.SKELETON;
             };

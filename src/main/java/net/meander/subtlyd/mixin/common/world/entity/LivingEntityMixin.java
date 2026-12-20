@@ -330,7 +330,7 @@ public abstract class LivingEntityMixin extends Entity {
                 } else if (stealthLevel <= stealth.obscuredThreshold()) { // 0.7
                     return damage + stealth.obscuredDamageBonus();
                 } else if (stealthLevel < 1.0) {
-                    return damage + stealth.discreteDamageBonus();
+                    return damage + stealth.discreetDamageBonus();
                 }
             }
         }

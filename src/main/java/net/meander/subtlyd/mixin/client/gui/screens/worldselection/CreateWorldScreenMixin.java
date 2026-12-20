@@ -90,6 +90,7 @@ public abstract class CreateWorldScreenMixin extends Screen {
             ci.cancel();
         }
     }
+
     @Inject(method = "createNewWorld", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/worldselection/WorldOpenFlows;createLevelFromExistingSettings(Lnet/minecraft/world/level/storage/LevelStorageSource$LevelStorageAccess;Lnet/minecraft/server/ReloadableServerResources;Lnet/minecraft/core/LayeredRegistryAccess;Lnet/minecraft/world/level/storage/LevelDataAndDimensions$WorldDataAndGenSettings;Ljava/util/Optional;)V"))
     private void saveCustomTerrainData(LayeredRegistryAccess<?> finalLayers, LevelDataAndDimensions.WorldDataAndGenSettings worldDataAndGenSettings, Optional<GameRules> gameRules, CallbackInfoReturnable<Boolean> cir, @Local(name = "newWorldAccess") Optional<LevelStorageSource.LevelStorageAccess> newWorldAccess) {
         if (newWorldAccess.isPresent()) {
@@ -189,9 +190,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                     uiState.setDifficulty(Difficulty.HARD);
 
                     if (isHardcore) {
-                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.FLINTANDSTEEL_USE)));
+                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.FLINTANDSTEEL_USE), 1.0F, 1.0F));
                         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.FIRECHARGE_USE), 0.8F, 0.125F));
-                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.FIRE_AMBIENT), 1.0F, 0.125F));
+                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Holder.direct(SoundEvents.FIRE_AMBIENT), 1.0F, 0.5F));
                     }
                 }).withInfo(HARDCORE_INFO);
 

@@ -5,6 +5,7 @@ import net.meander.subtlyd.references.BlockItemIdsSD;
 import net.meander.subtlyd.references.ItemIdsSD;
 import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.entity.ai.attributes.AttributesSD;
 import net.meander.subtlyd.world.food.FoodsSD;
 import net.meander.subtlyd.world.item.component.ConsumablesSD;
@@ -249,6 +250,7 @@ public class ItemsSD {
     public static final Item STRIPPED_PALE_OAK_LOG_SLAB = Items.registerBlock(BlockItemIdsSD.STRIPPED_PALE_OAK_LOG_SLAB, BlocksSD.STRIPPED_PALE_OAK_LOG_SLAB);
     public static final Item STRIPPED_CRIMSON_STEM_SLAB = Items.registerBlock(BlockItemIdsSD.STRIPPED_CRIMSON_STEM_SLAB, BlocksSD.STRIPPED_CRIMSON_STEM_SLAB);
     public static final Item STRIPPED_WARPED_STEM_SLAB = Items.registerBlock(BlockItemIdsSD.STRIPPED_WARPED_STEM_SLAB, BlocksSD.STRIPPED_WARPED_STEM_SLAB);
+    public static final Item SUNKEN_SPAWN_EGG = Items.registerSpawnEgg(ItemIdsSD.SUNKEN_SPAWN_EGG, EntityTypesSD.SUNKEN);
 
     public static void registration() {
         UtilSD.LOGGER.debug("Registering items...");

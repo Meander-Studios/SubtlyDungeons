@@ -36,6 +36,97 @@
       "minecraft:item/bucket/fill_lava3"
     ]
   },
+  "entity.skeleton.converted_to_sunken": {
+    "subtitle": "subtitles.subtlyd.entity.skeleton.converted_to_sunken",
+    "sounds": [
+      {
+        "name": "subtlyd:entity/skeleton/convert1",
+        "volume": 0.6
+      },
+      {
+        "name": "subtlyd:entity/skeleton/convert2",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.sunken.ambient": {
+    "subtitle": "subtitles.subtlyd.entity.sunken.ambient",
+    "sounds": [
+      {
+        "name": "subtlyd:entity/sunken/sunken_ambient1",
+        "volume": 0.3
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_ambient2",
+        "volume": 0.3
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_ambient3",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.sunken.death": {
+    "subtitle": "subtitles.subtlyd.entity.sunken.death",
+    "sounds": [
+      {
+        "name": "subtlyd:entity/sunken/sunken_death",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.sunken.hurt": {
+    "subtitle": "subtitles.subtlyd.entity.sunken.hurt",
+    "sounds": [
+      {
+        "name": "subtlyd:entity/sunken/sunken_hurt1",
+        "volume": 0.5
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_hurt2",
+        "volume": 0.5
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_hurt3",
+        "volume": 0.5
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_hurt4",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.sunken.step": {
+    "subtitle": "subtitles.subtlyd.entity.sunken.step",
+    "sounds": [
+      {
+        "name": "subtlyd:entity/sunken/sunken_step1",
+        "volume": 0.4
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_step2",
+        "volume": 0.4
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_step3",
+        "volume": 0.4
+      },
+      {
+        "name": "subtlyd:entity/sunken/sunken_step4",
+        "volume": 0.4
+      }
+    ]
+  },
+  "entity.sunken.swim": {
+    "subtitle": "subtitles.subtlyd.entity.sunken.swim",
+    "sounds": [
+      "liquid/swim1",
+      "liquid/swim2",
+      "liquid/swim3",
+      "liquid/swim4",
+      "liquid/swim5"
+    ]
+  },
   "block.frosted_ice.freeze": {
     "subtitle": "subtitles.subtlyd.block.frosted_ice.freeze",
     "sounds": [
@@ -77,51 +168,6 @@
       "subtlyd:block/short_grass/grass1",
       "subtlyd:block/short_grass/grass2",
       "subtlyd:block/short_grass/grass3"
-    ]
-  },
-  "block.snow_bricks.break": {
-    "subtitle": "subtitles.block.generic.break",
-    "sounds": [
-      "subtlyd:block/snow_bricks/snow_bricks_dig1",
-      "subtlyd:block/snow_bricks/snow_bricks_dig2",
-      "subtlyd:block/snow_bricks/snow_bricks_dig3",
-      "subtlyd:block/snow_bricks/snow_bricks_dig4"
-    ]
-  },
-  "block.snow_bricks.step": {
-    "subtitle": "subtitles.block.generic.footsteps",
-    "sounds": [
-      "subtlyd:block/snow_bricks/snow_bricks_dig1",
-      "subtlyd:block/snow_bricks/snow_bricks_dig2",
-      "subtlyd:block/snow_bricks/snow_bricks_dig3",
-      "subtlyd:block/snow_bricks/snow_bricks_dig4"
-    ]
-  },
-  "block.snow_bricks.place": {
-    "subtitle": "subtitles.block.generic.place",
-    "sounds": [
-      "subtlyd:block/snow_bricks/snow_bricks_dig1",
-      "subtlyd:block/snow_bricks/snow_bricks_dig2",
-      "subtlyd:block/snow_bricks/snow_bricks_dig3",
-      "subtlyd:block/snow_bricks/snow_bricks_dig4"
-    ]
-  },
-  "block.snow_bricks.hit": {
-    "subtitle": "subtitles.block.generic.hit",
-    "sounds": [
-      "subtlyd:block/snow_bricks/snow_bricks_dig1",
-      "subtlyd:block/snow_bricks/snow_bricks_dig2",
-      "subtlyd:block/snow_bricks/snow_bricks_dig3",
-      "subtlyd:block/snow_bricks/snow_bricks_dig4"
-    ]
-  },
-  "block.snow_bricks.fall": {
-    "subtitle": "subtitles.block.generic.fall",
-    "sounds": [
-      "subtlyd:block/snow_bricks/snow_bricks_dig1",
-      "subtlyd:block/snow_bricks/snow_bricks_dig2",
-      "subtlyd:block/snow_bricks/snow_bricks_dig3",
-      "subtlyd:block/snow_bricks/snow_bricks_dig4"
     ]
   },
   "entity.area_effect_cloud.gas": {

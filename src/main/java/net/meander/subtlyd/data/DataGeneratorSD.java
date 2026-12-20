@@ -8,6 +8,7 @@ import net.meander.subtlyd.client.data.models.PotionModelsProviderSD;
 import net.meander.subtlyd.core.registries.RegistriesSD;
 import net.meander.subtlyd.data.advancements.AdvancementProviderSD;
 import net.meander.subtlyd.data.loot.packs.BlockLootSD;
+import net.meander.subtlyd.data.loot.packs.EntityLootSD;
 import net.meander.subtlyd.data.loot.packs.GameplayLootSD;
 import net.meander.subtlyd.data.recipies.RecipeProviderSD;
 import net.meander.subtlyd.data.registries.DynamicRegistriesSD;
@@ -69,6 +70,7 @@ public class DataGeneratorSD implements DataGeneratorEntrypoint {
     private void items(FabricDataGenerator.Pack pack) {
         pack.addProvider(GameplayLootSD::new);
         pack.addProvider(BlockLootSD::new);
+        pack.addProvider(EntityLootSD::new);
     }
 
     @Override

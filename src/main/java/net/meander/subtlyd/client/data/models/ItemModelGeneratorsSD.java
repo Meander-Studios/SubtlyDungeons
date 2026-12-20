@@ -65,5 +65,6 @@ public class ItemModelGeneratorsSD {
         generatePotionArchetypes();
         generateShield(ItemsSD.HEAVY_SHIELD);
         itemModelGenerators.generateFlatItem(ItemsSD.CHOCOLATE_BOTTLE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ItemsSD.SUNKEN_SPAWN_EGG, ModelTemplates.FLAT_ITEM);
     }
 }

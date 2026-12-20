@@ -15,6 +15,7 @@ public class EntityRenderersSD {
     public static EntityRendererProvider<?> bootstrap(final Registry<EntityRendererProvider<?>> registry) {
         UtilSD.LOGGER.debug("Registering entity renderers...");
         EntityRenderers.register(registry, EntityTypesSD.TENT, context -> new TentRenderer(context, ModelLayersSD.TENT));
-        return EntityRenderers.register(registry, EntityTypesSD.BLAST_FUNGUS, ThrownItemRenderer::new);
+        EntityRenderers.register(registry, EntityTypesSD.BLAST_FUNGUS, ThrownItemRenderer::new);
+        return EntityRenderers.register(registry, EntityTypesSD.SUNKEN, SunkenRenderer::new);
     }
 }

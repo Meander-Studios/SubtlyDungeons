@@ -180,7 +180,7 @@ public class EnchantmentsSD {
             context.register(currentEnchantment, Enchantment.enchantment(
                             Enchantment.definition(
                                     items.getOrThrow(ItemTags.CROSSBOW_ENCHANTABLE),
-                                    items.getOrThrow(ItemTags.CROSSBOW_ENCHANTABLE),
+                                    items.getOrThrow(ItemTags.BOW_ENCHANTABLE),
                                     1,
                                     1,
                                     Enchantment.constantCost(1),
