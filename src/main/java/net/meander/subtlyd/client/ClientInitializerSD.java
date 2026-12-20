@@ -14,9 +14,13 @@ import net.meander.subtlyd.world.level.LevelSD;
 public class ClientInitializerSD implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        core();
-        level();
-        render();
+        OptionsSD.bindOptions();
+
+        if (!EarlyReader.serverSafeMode()) {
+            core();
+            level();
+            render();
+        }
     }
 
     private void render() {
@@ -33,8 +37,7 @@ public class ClientInitializerSD implements ClientModInitializer {
     }
 
     private void core() {
-        PacketNetworking.registerPayloadHandlers();
-        OptionsSD.bindOptions();
+        PacketNetworking.registerClientPayloadHandlers();
         CommandsSD.load();
     }
 }

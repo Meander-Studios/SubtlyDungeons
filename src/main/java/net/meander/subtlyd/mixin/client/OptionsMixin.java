@@ -24,6 +24,7 @@ public class OptionsMixin implements OptionsSD {
     private void processDumpedOptions(Options.OptionAccess access, CallbackInfo ci) {
         if (((Options) (Object) this) instanceof Options options) {
             access.process("entity_culling", options.entityCulling());
+            access.process("server_safe_mode", options.serverSafeMode());
         }
     }
 }

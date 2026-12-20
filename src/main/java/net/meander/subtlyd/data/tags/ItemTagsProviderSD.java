@@ -61,8 +61,8 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
                 .add(ItemIdsSD.DIAMOND_DAGGER)
                 .add(ItemIdsSD.NETHERITE_DAGGER);
         tag(ItemTagsSD.SWEEPING_WEAPON)
-                .forceAddTag(ItemTags.AXES)
-                .forceAddTag(ItemTags.SWORDS)
+                .addOptionalTag(ItemTags.AXES)
+                .addOptionalTag(ItemTags.SWORDS)
                 .add(ItemIds.MACE);
         tag(ItemTags.ARMOR_ENCHANTABLE)
                 .addTag(ItemTagsSD.NON_HUMANOID_ARMOR);
@@ -81,22 +81,22 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.SWEEPING_ENCHANTABLE)
                 .addTag(ItemTagsSD.SWEEPING_WEAPON);
         tag(ItemTags.FIRE_ASPECT_ENCHANTABLE)
-                .forceAddTag(ItemTags.AXES);
+                .addOptionalTag(ItemTags.AXES);
         tag(ItemTags.MINING_LOOT_ENCHANTABLE)
                 .addTag(ItemTagsSD.DAGGERS);
         tag(ItemTags.LUNGE_ENCHANTABLE)
                 .addTag(ItemTagsSD.DAGGERS);
         tag(ItemTagsSD.CAN_PARRY_SWORDS)
-                .forceAddTag(ItemTags.SWORDS);
+                .addOptionalTag(ItemTags.SWORDS);
         tag(ItemTagsSD.CAN_PARRY_DAGGERS)
-                .forceAddTag(ItemTagsSD.DAGGERS);
+                .addOptionalTag(ItemTagsSD.DAGGERS);
         tag(ItemTagsSD.HAS_MAGIC_LIMIT)
-                .forceAddTag(ItemTags.ARMOR_ENCHANTABLE)
-                .forceAddTag(ItemTags.EQUIPPABLE_ENCHANTABLE)
-                .forceAddTag(ItemTags.DURABILITY_ENCHANTABLE)
-                .forceAddTag(ItemTags.WEAPON_ENCHANTABLE)
-                .forceAddTag(ItemTags.CROSSBOW_ENCHANTABLE)
-                .forceAddTag(ItemTags.BOW_ENCHANTABLE)
+                .addOptionalTag(ItemTags.ARMOR_ENCHANTABLE)
+                .addOptionalTag(ItemTags.EQUIPPABLE_ENCHANTABLE)
+                .addOptionalTag(ItemTags.DURABILITY_ENCHANTABLE)
+                .addOptionalTag(ItemTags.WEAPON_ENCHANTABLE)
+                .addOptionalTag(ItemTags.CROSSBOW_ENCHANTABLE)
+                .addOptionalTag(ItemTags.BOW_ENCHANTABLE)
                 .add(ItemIds.BOOK)
                 .add(ItemIds.ENCHANTED_BOOK);
         tag(ItemTags.SULFUR_CUBE_ARCHETYPE_REGULAR)
@@ -108,7 +108,7 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_FLAT)
                 .add(BlockItemIdsSD.IRON_GRATE.item());
         tag(ItemTagsSD.STEW_INGREDIENT)
-                .forceAddTag(ItemTags.MUSHROOMS)
+                .addOptionalTag(ItemTags.MUSHROOMS)
                 .add(BlockItemIds.CARROT_CROP.item())
                 .add(ItemIds.BEETROOT)
                 .add(ItemIds.WHEAT)
@@ -142,9 +142,9 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
                 .add(ItemIds.SHIELD)
                 .add(ItemIdsSD.HEAVY_SHIELD);
         tag(ItemTagsSD.INVISIBILITY_REACTIVE_EQUIPMENT)
-                .forceAddTag(ItemTags.HEAD_ARMOR)
-                .forceAddTag(ItemTags.CHEST_ARMOR)
-                .forceAddTag(ItemTags.LEG_ARMOR)
-                .forceAddTag(ItemTags.FOOT_ARMOR);
+                .addOptionalTag(ItemTags.HEAD_ARMOR)
+                .addOptionalTag(ItemTags.CHEST_ARMOR)
+                .addOptionalTag(ItemTags.LEG_ARMOR)
+                .addOptionalTag(ItemTags.FOOT_ARMOR);
     }
 }

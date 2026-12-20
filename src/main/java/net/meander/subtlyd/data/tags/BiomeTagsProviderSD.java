@@ -57,7 +57,7 @@ public class BiomeTagsProviderSD extends FabricTagsProvider<Biome> {
                 .add(Biomes.DEEP_FROZEN_OCEAN)
                 .add(Biomes.FROZEN_OCEAN)
                 .add(Biomes.FROZEN_PEAKS)
-                .forceAddTag(BiomeTags.SPAWNS_COLD_VARIANTS_UNDERGROUND);
+                .addOptionalTag(BiomeTags.SPAWNS_COLD_VARIANTS_UNDERGROUND);
         tag(BiomeTagsSD.SPAWNS_DRY_VARIANT_MONSTERS)
                 .add(Biomes.DESERT)
                 .add(Biomes.BADLANDS)
@@ -66,8 +66,8 @@ public class BiomeTagsProviderSD extends FabricTagsProvider<Biome> {
                 .add(Biomes.SWAMP)
                 .add(Biomes.MANGROVE_SWAMP);
         tag(BiomeTagsSD.SPAWNS_AQUATIC_VARIANT_MONSTERS)
-                .forceAddTag(BiomeTags.IS_OCEAN)
-                .forceAddTag(BiomeTags.IS_BEACH)
+                .addOptionalTag(BiomeTags.IS_OCEAN)
+                .addOptionalTag(BiomeTags.IS_BEACH)
                 .add(Biomes.ERODED_BADLANDS);
         tag(BiomeTagsSD.SPAWNS_COLOSSAL_SQUIDS)
                 .add(Biomes.DEEP_COLD_OCEAN)

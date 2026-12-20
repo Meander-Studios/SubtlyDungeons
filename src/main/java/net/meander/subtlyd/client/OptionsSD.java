@@ -26,6 +26,7 @@ public interface OptionsSD {
     Component SHIELD_ANIMATION_TOOLTIP = Component.translatable("options.accessibility.shield_animation.tooltip");
     Component FRUSTUM_CULLING_TOOLTIP = Component.translatable("options.entity_culling.frustum.tooltip");
     Component OCCULSION_CULLING_TOOLTIP = Component.translatable("options.entity_culling.occlusion.tooltip");
+    Component SERVER_SAFE_MODE_TOOLTIP = CommonComponents.joinLines(Options.TOOLTIP_NEEDS_RESTART, CommonComponents.EMPTY, Component.translatable("options.server_safe_mode.tooltip"));
 
     OptionInstance<Boolean> CAMERA_SHAKE = OptionInstance.createBoolean("options.accessibility.camera_shake", OptionInstance.cachedConstantTooltip(CAMERA_SHAKE_TOOLTIP), true);
     OptionInstance<Boolean> EXPERIMENTAL_GUI = OptionInstance.createBoolean("options.experimental.gui", OptionInstance.cachedConstantTooltip(EXPERIMENTAL_GUI_TOOLTIP), true);
@@ -47,6 +48,7 @@ public interface OptionsSD {
                 Options.operateOnLevelExtractor(LevelExtractor::resetSampler);
             }
     );
+    OptionInstance<Boolean> SERVER_SAFE_MODE = OptionInstance.createBoolean("options.server_safe_mode", OptionInstance.cachedConstantTooltip(SERVER_SAFE_MODE_TOOLTIP), false);
     KeyMapping[] MACRO_KEYS = new KeyMapping[10];
 
     default OptionInstance<Boolean> cameraShake() {
@@ -71,6 +73,10 @@ public interface OptionsSD {
 
     default OptionInstance<EntityCullingMethod> entityCulling() {
         return ENTITY_CULLING;
+    }
+
+    default OptionInstance<Boolean> serverSafeMode() {
+        return SERVER_SAFE_MODE;
     }
 
     private static void commandMacroBindings() {

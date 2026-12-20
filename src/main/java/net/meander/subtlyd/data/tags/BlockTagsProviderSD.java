@@ -134,7 +134,7 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIds.TALL_GRASS.block())
                 .add(BlockItemIds.LARGE_FERN.block());
         tag(BlockTagsSD.REQUIRED_FOR_LEAF_AMBIENCE)
-                .forceAddTag(BlockTags.LEAVES)
+                .addOptionalTag(BlockTags.LEAVES)
                 .remove(BlockItemIds.PALE_OAK_LEAVES.block())
                 .remove(BlockItemIds.DARK_OAK_LEAVES.block());
         tag(BlockTagsSD.TALL_PLANTS)
@@ -146,11 +146,11 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
         tag(BlockTags.UNDERWATER_BONEMEALS)
                 .add(BlockItemIdsSD.REEDS.block());
         tag(BlockTags.ENCHANTMENT_POWER_TRANSMITTER)
-                .forceAddTag(BlockTags.WOOL_CARPETS)
-                .forceAddTag(BlockTags.CANDLES)
-                .forceAddTag(BlockTags.FLOWER_POTS)
-                .forceAddTag(BlockTags.CAN_GLIDE_THROUGH)
-                .forceAddTag(BlockTags.CHAINS)
+                .addOptionalTag(BlockTags.WOOL_CARPETS)
+                .addOptionalTag(BlockTags.CANDLES)
+                .addOptionalTag(BlockTags.FLOWER_POTS)
+                .addOptionalTag(BlockTags.CAN_GLIDE_THROUGH)
+                .addOptionalTag(BlockTags.CHAINS)
                 .add(BlockItemIds.CAULDRON.block())
                 .add(BlockItemIds.BREWING_STAND.block())
                 .add(BlockItemIds.CHISELED_BOOKSHELF.block())
@@ -159,7 +159,7 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
         tag(BlockTags.SUPPORTS_WARPED_ROOTS)
                 .add(BlockItemIds.WARPED_WART_BLOCK.block());
         tag(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT)
-                .forceAddTag(BlockTags.OVERWORLD_NATURAL_LOGS);
+                .addOptionalTag(BlockTags.OVERWORLD_NATURAL_LOGS);
         tag(BlockTags.INSIDE_STEP_SOUND_BLOCKS)
                 .add(BlockItemIdsSD.PERSE_WILDFLOWERS.block());
         tag(BlockTags.BEE_ATTRACTIVE)
@@ -176,7 +176,7 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
                 .addTag(BlockItemTagsSD.DYED_TERRACOTTA_STAIRS.block())
                 .addTag(BlockItemTagsSD.DYED_TERRACOTTA_SLABS.block());
         tag(BlockTags.MINEABLE_WITH_AXE)
-                .forceAddTag(BlockTags.SKULLS);
+                .addOptionalTag(BlockTags.SKULLS);
         tag(BlockTags.SHEARS_EXTREME_BREAKING_SPEED)
                 .add(BlockItemIdsSD.WARPED_OVERHANG.block());
         tag(BlockTags.NEEDS_STONE_TOOL)
@@ -185,7 +185,7 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
                 .add(BlockItemIdsSD.IRON_GRATE.block());
         tag(BlockTagsSD.ARROW_FLAMMABLE)
                 .addAll(registries.lookupOrThrow(Registries.BLOCK).listElements().filter(b -> b.value().defaultBlockState().ignitedByLava()).map(Holder.Reference::key))
-                .forceAddTag(BlockTags.FLOWERS);
+                .addOptionalTag(BlockTags.FLOWERS);
         tag(BlockTagsSD.CHILLS_SNOW_GOLEM)
                 .add(BlockItemIds.BLUE_ICE.block());
     }

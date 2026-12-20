@@ -28,7 +28,7 @@ public class DamageTypeTagsProviderSD extends FabricTagsProvider<DamageType> {
                 .add(DamageTypes.THORNS)
                 .add(DamageTypes.WITHER);
         tag(DamageTypeTagsSD.CAUSES_FLOCK_PANIC)
-                .forceAddTag(DamageTypeTags.PANIC_CAUSES)
+                .addOptionalTag(DamageTypeTags.PANIC_CAUSES)
                 .removeTag(DamageTypeTags.PANIC_ENVIRONMENTAL_CAUSES)
                 .add(DamageTypes.LIGHTNING_BOLT);
     }

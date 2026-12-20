@@ -1,5 +1,6 @@
 package net.meander.subtlyd.mixin.client.renderer.entity;
 
+import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.client.renderer.entity.EntityRenderersSD;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -13,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class EntityRenderersMixin {
     @Inject(method = "bootstrap", at = @At("TAIL"))
     private static void registerModEntityRenderers(WritableRegistry<EntityRendererProvider<?>> registry, CallbackInfo ci) {
-        EntityRenderersSD.bootstrap(registry);
+        if (!EarlyReader.serverSafeMode()) {
+            EntityRenderersSD.bootstrap(registry);
+        }
     }
 }

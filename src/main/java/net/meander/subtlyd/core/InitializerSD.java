@@ -2,6 +2,7 @@ package net.meander.subtlyd.core;
 
 import net.fabricmc.api.ModInitializer;
 import net.meander.subtlyd.advancements.triggers.CriteriaTriggersSD;
+import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.commands.CommandsSD;
 import net.meander.subtlyd.core.component.DataComponentsSD;
 import net.meander.subtlyd.core.particles.ParticleTypesSD;
@@ -50,8 +51,13 @@ public class InitializerSD implements ModInitializer {
     @Override
     public void onInitialize() {
         UtilSD.LOGGER.info("Initializing Subtly Dungeons");
-        server();
-        gameplay();
-        level();
+
+        if (!EarlyReader.serverSafeMode()) {
+            server();
+            gameplay();
+            level();
+        } else {
+            UtilSD.LOGGER.info("Enabled Server-Safe mode");
+        }
     }
 }

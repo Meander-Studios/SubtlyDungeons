@@ -1,6 +1,7 @@
 package net.meander.subtlyd.mixin.client.gui.screens.worldselection;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.client.gui.components.ThumbnailButton;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettingsScreen;
@@ -328,7 +329,7 @@ public abstract class CreateWorldScreenMixin extends Screen {
             helper.getUiState().addListener(data -> {
                 Holder<WorldPreset> worldPreset = data.getWorldType().preset();
 
-                if (worldPreset != null && worldPreset.is(WorldPresets.NORMAL)) {
+                if (worldPreset != null && worldPreset.is(WorldPresets.NORMAL) && !EarlyReader.serverSafeMode()) {
                     customizeTypeButton.active = true;
                 }
             });

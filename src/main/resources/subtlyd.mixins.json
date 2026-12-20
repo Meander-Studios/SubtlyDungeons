@@ -1,5 +1,6 @@
 {
   "required": true,
+  "plugin": "net.meander.subtlyd.mixin.ServerSafeMode",
   "package": "net.meander.subtlyd.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
