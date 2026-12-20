@@ -24,7 +24,7 @@ public final class ServerSafeMode implements IMixinConfigPlugin {
             "client.gui.screens.worldselection.CreateWorldScreenMixin",
             "client.level.LevelMixin",
             "client.entity.EntityMixin",
-            "server.packs.MultiPackResourceManagerMixin"
+            "common.server.packs.resources.MultiPackResourceManagerMixin"
     );
     private static final List<String> ALLOWED_MIXIN_PREFIXES = List.of(
         "client.renderer.",
@@ -33,7 +33,8 @@ public final class ServerSafeMode implements IMixinConfigPlugin {
         "client.gui.screens.worldselection."
     );
     private static final Set<String> DISABLED_MIXINS = Set.of(
-            "client.renderer.entity.LivingEntityRendererMixin"
+            "client.renderer.entity.LivingEntityRendererMixin",
+            "client.renderer.entity.player.AvatarRendererMixin"
     );
 
     @Override

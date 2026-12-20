@@ -20,7 +20,7 @@ public class ClientLevelMixin {
     }
 
     @Inject(method = "playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V", at = @At("RETURN"))
-    private void playLocalSound(double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay, CallbackInfo ci) {
+    private void shakeScreen(double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay, CallbackInfo ci) {
         CameraShake.shakeScreenFromSource(sound, new Vec3(x, y, z));
     }
 }

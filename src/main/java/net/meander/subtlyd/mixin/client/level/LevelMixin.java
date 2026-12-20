@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Level.class)
 public class LevelMixin {
     @Inject(method = "playSound(Lnet/minecraft/world/entity/Entity;DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V", at = @At("RETURN"))
-    private void playSound(Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, CallbackInfo ci) {
+    private void shakeScreen(Entity except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, CallbackInfo ci) {
         CameraShake.shakeScreenFromSource(sound, new Vec3(x, y, z));
     }
 }

@@ -1,5 +1,6 @@
 package net.meander.subtlyd.client.camera.shake;
 
+import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.core.registries.RegistriesSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
@@ -75,33 +76,35 @@ public class CameraShake {
      * @param source The source of the camera shake event.
      */
     public static void shakeScreenFromSource(final SoundEvent soundEvent, final Vec3 source, float modifier) {
-        Entity player = Minecraft.getInstance().getCameraEntity();
+        if (!EarlyReader.serverSafeMode()) {
+            Entity player = Minecraft.getInstance().getCameraEntity();
 
-        if (player != null && !player.isSpectator() && player.level().isClientSide()) {
-            Vec3 sourcePos = new Vec3(source.x(), source.y(), source.z());
-            float distance = (float) Math.sqrt(player.distanceToSqr(sourcePos));
+            if (player != null && !player.isSpectator() && player.level().isClientSide()) {
+                Vec3 sourcePos = new Vec3(source.x(), source.y(), source.z());
+                float distance = (float) Math.sqrt(player.distanceToSqr(sourcePos));
 
-            try {
-                Registry<CameraShakeEvent> registry = player.level().registryAccess().lookupOrThrow(RegistriesSD.CAMERA_SHAKE_EVENT);
+                try {
+                    Registry<CameraShakeEvent> registry = player.level().registryAccess().lookupOrThrow(RegistriesSD.CAMERA_SHAKE_EVENT);
 
-                for (CameraShakeEvent event : registry) {
-                    if (event.soundEvent().equals(soundEvent.location())) {
-                        int duration = event.durationTicks();
-                        int maxDistance = event.range();
+                    for (CameraShakeEvent event : registry) {
+                        if (event.soundEvent().equals(soundEvent.location())) {
+                            int duration = event.durationTicks();
+                            int maxDistance = event.range();
 
-                        if (modifier == 4.0F) {
-                            modifier = event.intensity();
-                        } else {
-                            maxDistance = ((int) (16.0F * (modifier / 3.0F)));
-                            duration = 15;
+                            if (modifier == 4.0F) {
+                                modifier = event.intensity();
+                            } else {
+                                maxDistance = ((int) (16.0F * (modifier / 3.0F)));
+                                duration = 15;
+                            }
+
+                            setShake(duration, maxDistance, distance, modifier);
+                            break;
                         }
-
-                        setShake(duration, maxDistance, distance, modifier);
-                        break;
                     }
+                } catch (Exception e) {
+                    UtilSD.LOGGER.error("Failed to load shake event: {}", e.getMessage());
                 }
-            } catch (Exception e) {
-                UtilSD.LOGGER.error("Failed to load shake event: {}", e.getMessage());
             }
         }
     }
