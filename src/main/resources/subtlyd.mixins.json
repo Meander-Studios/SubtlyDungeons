@@ -89,6 +89,7 @@
     "client.OptionsMixin",
     "client.entity.EntityMixin",
     "client.gui.BundleMouseActionsMixin",
+    "client.gui.components.LogoRendererMixin",
     "client.gui.screens.FaviconTextureMixin",
     "client.gui.screens.TitleScreenMixin",
     "client.gui.screens.WinScreenMixin",

@@ -1,6 +1,9 @@
 # [6.1] - UNRELEASED
 
 ## New Features
+### Title Screen
+- Updated the Title Screen
+
 ### Textures
 - Added baby Frostbite leader texture
 

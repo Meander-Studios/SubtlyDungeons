@@ -274,6 +274,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         addGameRuleDesc(translationBuilder, GameRulesSD.HARSH_ENVIRONMENTS, "Certain environments become hazardous to players without proper equipment.");
 
         translationBuilder.add("multiplayer.stopSleeping", "Stop Sleeping");
+
+        translationBuilder.add("title.credits", "© Mojang AB");
     }
 
     private void commands(TranslationBuilder translationBuilder) {
