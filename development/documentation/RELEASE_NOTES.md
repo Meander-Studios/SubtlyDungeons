@@ -29,6 +29,9 @@ This update we,'ve been fixing bugs, ~~stealing~~ porting features from Bedrock 
 - Changed the Title Screen to look a little bit different!
 - The new design is somewhat inspired by Bedrock Edition!
 
+### Recipes
+- Changed Wood and Log slabs and stairs to be usable as cooking fuel
+
 ## Technical Changes
 ### Data Tags
 - Added `invisibility_reactive_equipment` item tag
