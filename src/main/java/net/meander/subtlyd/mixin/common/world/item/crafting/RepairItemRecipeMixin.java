@@ -1,4 +1,4 @@
-package net.meander.subtlyd.mixin.client.world.item.crafting;
+package net.meander.subtlyd.mixin.common.world.item.crafting;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
