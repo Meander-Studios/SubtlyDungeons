@@ -30,8 +30,9 @@ public class LayerDefinitionsSD {
     public static void registration() {
         UtilSD.LOGGER.debug("Registering model layers...");
 
-        ArmorModelSet<LayerDefinition> humanoidArmor = HumanoidModel.createArmorMeshSet(LayerDefinitions.INNER_ARMOR_DEFORMATION, LayerDefinitions.OUTER_ARMOR_DEFORMATION)
-                .map(mesh -> LayerDefinition.create(mesh, 64, 32));
+        ArmorModelSet<LayerDefinition> humanoidArmor = HumanoidModel.createArmorMeshSet(LayerDefinitions.INNER_ARMOR_DEFORMATION, LayerDefinitions.OUTER_ARMOR_DEFORMATION).map(mesh ->
+                LayerDefinition.create(mesh, 64, 32)
+        );
 
         register(ModelLayersSD.TENT, TentModel::createBodyLayer);
         register(ModelLayersSD.HEAVY_SHIELD, HeavyShieldModel::createLayer);
