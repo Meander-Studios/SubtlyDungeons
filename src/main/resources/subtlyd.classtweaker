@@ -92,6 +92,7 @@ accessible field net/minecraft/world/entity/player/Player sleepCounter I
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow INERTIA F
 accessible field net/minecraft/world/entity/projectile/arrow/AbstractArrow WATER_INERTIA F
 accessible method net/minecraft/world/entity/Mob populateDefaultEquipmentSlots (Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/DifficultyInstance;)V
+accessible field net/minecraft/world/entity/LivingEntity lastDamageStamp J
 
 # References
 accessible method net/minecraft/references/ItemIds createSpawnEgg (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/ResourceKey;
@@ -136,6 +137,9 @@ accessible method net/minecraft/core/cauldron/CauldronInteraction$Dispatcher put
 # Interface Injection
 ## Options
 inject-interface net/minecraft/client/Options net/meander/subtlyd/client/OptionsSD
+
+## Renderer
+inject-interface net/minecraft/client/renderer/entity/state/HumanoidRenderState net/meander/subtlyd/client/renderer/entity/state/HumanoidRenderStateSD
 
 ## World
 ### Items

@@ -11,6 +11,14 @@ import org.jetbrains.annotations.Nullable;
  * @see Player
  */
 public interface PlayerSD {
+    boolean isArmorHidden();
+
+    void setArmorHidden(boolean hidden);
+
+    default boolean canHideArmor() {
+        return false;
+    }
+
     default Either<TentSleepingProblem, Unit> startSleepInTent(final BlockPos pos) {
         if (this instanceof Player player) {
             player.startSleeping(pos);

@@ -23,6 +23,7 @@ import net.meander.subtlyd.world.level.block.entity.BlockEntityTypesSD;
 public class InitializerSD implements ModInitializer {
     private void server() {
         PacketNetworking.registerPayloadTypes();
+        PacketNetworking.registerServerPayloadHandlers();
         ParticleTypesSD.registerServer();
         EntityDataAccessors.definitions();
     }

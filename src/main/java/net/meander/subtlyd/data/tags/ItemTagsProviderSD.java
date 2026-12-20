@@ -141,5 +141,10 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
         tag(ItemTagsSD.SHIELDS)
                 .add(ItemIds.SHIELD)
                 .add(ItemIdsSD.HEAVY_SHIELD);
+        tag(ItemTagsSD.INVISIBILITY_REACTIVE_EQUIPMENT)
+                .forceAddTag(ItemTags.HEAD_ARMOR)
+                .forceAddTag(ItemTags.CHEST_ARMOR)
+                .forceAddTag(ItemTags.LEG_ARMOR)
+                .forceAddTag(ItemTags.FOOT_ARMOR);
     }
 }

@@ -1,14 +1,11 @@
 package net.meander.subtlyd.mixin.client.renderer.entity.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.model.HumanoidModel;
+import net.meander.subtlyd.tags.ItemTagsSD;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantable;
@@ -18,22 +15,22 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(HumanoidArmorLayer.class)
-public abstract class HumanoidArmorLayerMixin <S extends HumanoidRenderState, M extends HumanoidModel<S>> extends RenderLayer<S, M>  {
-    public HumanoidArmorLayerMixin(RenderLayerParent<S, M> renderer) {
-        super(renderer);
-    }
+public abstract class HumanoidArmorLayerMixin<S extends HumanoidRenderState> {
+    private static final int INVISIBILITY_ENCHANTABILITY_THRESHOLD = 15;
 
-    /**
-     * Enables invisible armor for high enchantability armors.
-     */
     @Inject(method = "renderArmorPiece", at = @At("HEAD"), cancellable = true)
-    private void invisibilityCompatibility(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, EquipmentSlot slot, int lightCoords, S state, CallbackInfo ci) {
-        if (state.isInvisible && itemStack.is(ItemTags.ARMOR_ENCHANTABLE)) {
-            Enchantable enchantablity = itemStack.get(DataComponents.ENCHANTABLE);
+    private void hideArmor(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, ItemStack itemStack, EquipmentSlot slot, int lightCoords, S state, CallbackInfo ci) {
+        if (itemStack.is(ItemTagsSD.INVISIBILITY_REACTIVE_EQUIPMENT)) {
 
-            if (enchantablity != null && enchantablity.value() >= 15) {
+            if (state.isArmorHidden() || (state.isInvisible && reactsToPotion(itemStack))) {
                 ci.cancel();
             }
         }
+    }
+
+    private static boolean reactsToPotion(ItemStack itemStack) {
+        Enchantable enchantable = itemStack.get(DataComponents.ENCHANTABLE);
+
+        return enchantable != null && enchantable.value() >= INVISIBILITY_ENCHANTABILITY_THRESHOLD;
     }
 }

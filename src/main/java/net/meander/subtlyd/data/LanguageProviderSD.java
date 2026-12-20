@@ -263,6 +263,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
 
         translationBuilder.add("container.repair.unenchantable", "Magic Capacity Met!");
         translationBuilder.add("container.repair.unfixable", "Unrepairable!");
+        translationBuilder.add("inventory.armor_hidden", "Armor hidden");
+        translationBuilder.add("inventory.armor_visible", "Armor visible");
 
         addGameRule(translationBuilder, GameRulesSD.ARROW_ARSON, "Allow flaming arrow griefing");
         addGameRuleDesc(translationBuilder, GameRulesSD.ARROW_ARSON, "If enabled, flaming arrows can set fire to their environment");
@@ -272,6 +274,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         addGameRuleDesc(translationBuilder, GameRulesSD.BLADE_CLASH_WINDOW, "The window of time (in ticks) that two entities must attack each other within, to trigger a blade clash. A value of 0 disables this feature.");
         addGameRule(translationBuilder, GameRulesSD.HARSH_ENVIRONMENTS, "Harsh environments");
         addGameRuleDesc(translationBuilder, GameRulesSD.HARSH_ENVIRONMENTS, "Certain environments become hazardous to players without proper equipment.");
+        addGameRule(translationBuilder, GameRulesSD.INVISIBLE_ARMOR, "Invisible armor");
+        addGameRuleDesc(translationBuilder, GameRulesSD.INVISIBLE_ARMOR, "Let players hide their equipped armor from the inventory screen");
 
         translationBuilder.add("multiplayer.stopSleeping", "Stop Sleeping");
 
@@ -467,6 +471,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemTagsSD.TENTS, "Tents");
         translationBuilder.add(ItemTagsSD.QUIVERS, "Quivers");
         translationBuilder.add(ItemTagsSD.SHIELDS, "Shields");
+        translationBuilder.add(ItemTagsSD.INVISIBILITY_REACTIVE_EQUIPMENT, "Invisiblity Reactive Equipment");
     }
 
     @Override
