@@ -43,6 +43,7 @@ public class ItemTagsSD {
         for  (Holder<Item> holder : holders) {
             items.add(holder.value());
         }
+
         return items;
     }
 }
