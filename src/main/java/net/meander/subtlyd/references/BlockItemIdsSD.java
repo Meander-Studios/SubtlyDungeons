@@ -104,6 +104,7 @@ public class BlockItemIdsSD {
     public static final BlockItemId STRIPPED_PALE_OAK_LOG_SLAB = create("stripped_pale_oak_log_slab");
     public static final BlockItemId STRIPPED_CRIMSON_STEM_SLAB = create("stripped_crimson_stem_slab");
     public static final BlockItemId STRIPPED_WARPED_STEM_SLAB = create("stripped_warped_stem_slab");
+    public static final BlockItemId DYE_CAULDRON = create("dye_cauldron");
     public static final ColorCollection<BlockItemId> DYED_TERRACOTTA_STAIRS = createSimpleColored("terracotta_stairs");
     public static final ColorCollection<BlockItemId> DYED_TERRACOTTA_SLAB = createSimpleColored("terracotta_slab");
 

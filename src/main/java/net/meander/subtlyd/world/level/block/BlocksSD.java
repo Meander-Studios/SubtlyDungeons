@@ -156,6 +156,7 @@ public class BlocksSD {
     public static final Block STRIPPED_PALE_OAK_LOG_SLAB = registerSlab(BlockItemIdsSD.STRIPPED_PALE_OAK_LOG_SLAB, Blocks.STRIPPED_PALE_OAK_LOG);
     public static final Block STRIPPED_CRIMSON_STEM_SLAB = registerSlab(BlockItemIdsSD.STRIPPED_CRIMSON_STEM_SLAB, Blocks.STRIPPED_CRIMSON_STEM);
     public static final Block STRIPPED_WARPED_STEM_SLAB = registerSlab(BlockItemIdsSD.STRIPPED_WARPED_STEM_SLAB, Blocks.STRIPPED_WARPED_STEM);
+    public static final Block DYE_CAULDRON = Blocks.register(BlockItemIdsSD.DYE_CAULDRON, DyeCauldronBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
 
     public static void registration() {
         UtilSD.LOGGER.debug("Registering blocks...");

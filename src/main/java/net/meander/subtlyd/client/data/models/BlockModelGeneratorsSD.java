@@ -3,6 +3,7 @@ package net.meander.subtlyd.client.data.models;
 import net.meander.subtlyd.client.data.models.model.ModelTemplatesSD;
 import net.meander.subtlyd.data.BlockFamiliesSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
+import net.meander.subtlyd.world.level.block.DyeCauldronBlock;
 import net.meander.subtlyd.world.level.block.PotionCauldronBlock;
 import net.meander.subtlyd.world.level.block.StewCauldronBlock;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -149,6 +150,19 @@ public class BlockModelGeneratorsSD {
                         .select(3, true, BlockModelGenerators.plainVariant(finishedModels[2]))));
     }
 
+    private void generateDyeCauldron() {
+        Identifier blockId = BuiltInRegistries.BLOCK.getKey(BlocksSD.DYE_CAULDRON);
+        Identifier[] waterModels = generateCauldronContentsModel(blockId, "", Identifier.tryParse("minecraft:block/water_still"));
+
+        blockModelGenerators.blockStateOutput.accept(MultiVariantGenerator.dispatch(BlocksSD.DYE_CAULDRON)
+                .with(PropertyDispatch.initial(DyeCauldronBlock.LEVEL)
+                        .select(1, BlockModelGenerators.plainVariant(waterModels[0]))
+                        .select(2, BlockModelGenerators.plainVariant(waterModels[1]))
+                        .select(3, BlockModelGenerators.plainVariant(waterModels[2]))
+                )
+        );
+    }
+
     public static void generateRuntimeBlockModels(ResourceManager resourceManager) {
         for (Block block : BuiltInRegistries.BLOCK) {
             if (block.defaultBlockState().hasProperty(BlockStateProperties.SNOWLOGGED_LAYERS)) {
@@ -262,6 +276,7 @@ public class BlockModelGeneratorsSD {
         generatePillarSlabFromVanilla(Blocks.BASALT, BlocksSD.BASALT_SLAB, true);
         generatePotionCauldron();
         generateStewCauldron();
+        generateDyeCauldron();
         generateWoodFamily();
         blockModelGenerators.family(Blocks.TERRACOTTA).generateFor(BlockFamiliesSD.TERRACOTTA);
         BlockFamiliesSD.DYED_TERRACOTTA.forEach(family -> blockModelGenerators.family(family.getBaseBlock()).generateFor(family));

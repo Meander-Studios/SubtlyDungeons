@@ -477,6 +477,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemTagsSD.QUIVERS, "Quivers");
         translationBuilder.add(ItemTagsSD.SHIELDS, "Shields");
         translationBuilder.add(ItemTagsSD.INVISIBILITY_REACTIVE_EQUIPMENT, "Invisiblity Reactive Equipment");
+        translationBuilder.add(ItemTagsSD.CAULDRON_DYEABLE, "Cauldron Dyeable");
     }
 
     @Override

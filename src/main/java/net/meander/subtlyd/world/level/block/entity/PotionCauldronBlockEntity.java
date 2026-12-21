@@ -22,6 +22,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.Optional;
 
 public class PotionCauldronBlockEntity extends BlockEntity {
+    private static final String TYPE_TAG = "PotionType";
+    private static final String NAME_TAG = "PotionName";
     private Holder<Potion> potion;
     private Item potionType;
 
@@ -50,9 +52,9 @@ public class PotionCauldronBlockEntity extends BlockEntity {
 
     @Override
     public void loadAdditional(ValueInput valueInput) {
-        if (valueInput.getString("PotionName").isPresent() && valueInput.getString("PotionType").isPresent()) {
-            Identifier id = Identifier.tryParse(valueInput.getString("PotionName").get());
-            Identifier typeId = Identifier.tryParse(valueInput.getString("PotionType").get());
+        if (valueInput.getString(NAME_TAG).isPresent() && valueInput.getString(TYPE_TAG).isPresent()) {
+            Identifier id = Identifier.tryParse(valueInput.getString(NAME_TAG).get());
+            Identifier typeId = Identifier.tryParse(valueInput.getString(TYPE_TAG).get());
 
             if (id != null && typeId != null) {
                 Optional<Holder.Reference<Potion>> holder = BuiltInRegistries.POTION.get(id);
@@ -73,8 +75,8 @@ public class PotionCauldronBlockEntity extends BlockEntity {
             Identifier typeResource = BuiltInRegistries.ITEM.getKey(potionType);
 
             if (potionResource != null) {
-                valueOutput.putString("PotionName", potionResource.toString());
-                valueOutput.putString("PotionType", typeResource.toString());
+                valueOutput.putString(NAME_TAG, potionResource.toString());
+                valueOutput.putString(TYPE_TAG, typeResource.toString());
             }
         }
     }

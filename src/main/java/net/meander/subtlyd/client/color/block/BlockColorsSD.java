@@ -18,5 +18,6 @@ public class BlockColorsSD {
         UtilSD.LOGGER.debug("Registering block colors...");
         BlockColorRegistry.register(List.of(BLANK_LAYER, BlockTintSources.grass()), BlocksSD.PERSE_WILDFLOWERS);
         BlockColorRegistry.register(BlockTintSourcesSD.potionCauldron(), BlocksSD.POTION_CAULDRON);
+        BlockColorRegistry.register(BlockTintSourcesSD.dyeCauldron(), BlocksSD.DYE_CAULDRON);
     }
 }

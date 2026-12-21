@@ -146,5 +146,11 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
                 .addOptionalTag(ItemTags.CHEST_ARMOR)
                 .addOptionalTag(ItemTags.LEG_ARMOR)
                 .addOptionalTag(ItemTags.FOOT_ARMOR);
+        tag(ItemTagsSD.CAULDRON_DYEABLE)
+                .add(ItemIds.LEATHER_HELMET)
+                .add(ItemIds.LEATHER_CHESTPLATE)
+                .add(ItemIds.LEATHER_LEGGINGS)
+                .add(ItemIds.LEATHER_BOOTS)
+                .add(ItemIds.WOLF_ARMOR);
     }
 }

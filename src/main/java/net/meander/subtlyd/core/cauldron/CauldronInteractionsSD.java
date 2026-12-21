@@ -4,44 +4,49 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.meander.subtlyd.server.level.ServerLevelSD;
 import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
+import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
+import net.meander.subtlyd.world.level.block.DyeCauldronBlock;
 import net.meander.subtlyd.world.level.block.PotionCauldronBlock;
 import net.meander.subtlyd.world.level.block.StewCauldronBlock;
+import net.meander.subtlyd.world.level.block.entity.DyeCauldronBlockEntity;
 import net.meander.subtlyd.world.level.block.entity.PotionCauldronBlockEntity;
 import net.meander.subtlyd.world.level.block.entity.StewCauldronBlockEntity;
-import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.cauldron.CauldronInteractions;
+import net.minecraft.core.component.DataComponentLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ItemUtils;
-import net.minecraft.world.item.Items;
+import net.minecraft.world.item.*;
 import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 
@@ -55,10 +60,13 @@ public class CauldronInteractionsSD {
     public static CauldronInteraction.Dispatcher POTION = new CauldronInteraction.Dispatcher();
     public static CauldronInteraction.Dispatcher INCOMPLETE_STEW = new CauldronInteraction.Dispatcher();
     public static CauldronInteraction.Dispatcher STEW = new CauldronInteraction.Dispatcher();
+    public static final CauldronInteraction.Dispatcher DYE = new CauldronInteraction.Dispatcher();
 
     public static void bootstrap() {
         CauldronInteractions.addDefaultInteractions(POTION);
         CauldronInteractions.addDefaultInteractions(INCOMPLETE_STEW);
+        CauldronInteractions.addDefaultInteractions(DYE);
+
         CauldronInteractions.EMPTY.put(Items.SPLASH_POTION, CauldronInteractionsSD::fillEmptyCauldronWithPotion);
         CauldronInteractions.EMPTY.put(Items.LINGERING_POTION, CauldronInteractionsSD::fillEmptyCauldronWithPotion);
         CauldronInteractions.EMPTY.put(Items.POTION, CauldronInteractionsSD::fillEmptyCauldronWithPotion);
@@ -71,7 +79,10 @@ public class CauldronInteractionsSD {
 
         INCOMPLETE_STEW.put(Items.BOWL, CauldronInteractionsSD::serveStew);
         STEW.put(Items.BOWL, CauldronInteractionsSD::serveStew);
+
         ServerLevelSD.registerEvent(putStewIngredients());
+        ServerLevelSD.registerEvent(putDyeIngredients());
+        ServerLevelSD.registerEvent(putDyeableItems());
     }
 
     private static ServerLifecycleEvents.ServerStarting putStewIngredients() {
@@ -120,10 +131,12 @@ public class CauldronInteractionsSD {
                     }
 
                     level.playSound(null, blockPos, SoundEventsSD.STEW_STEWS, SoundSource.BLOCKS, 1.0F, 1.5F);
+
                     return InteractionResult.SUCCESS_SERVER;
                 }
             }
         }
+
         return InteractionResult.SUCCESS;
     }
 
@@ -148,12 +161,15 @@ public class CauldronInteractionsSD {
                         }
 
                         level.playSound(null, blockPos, SoundEventsSD.STEW_STEWS, SoundSource.BLOCKS, 1.0F, 1.5F);
+
                         return InteractionResult.SUCCESS_SERVER;
                     }
                 }
+
                 return InteractionResult.SUCCESS;
             }
         }
+
         return InteractionResult.PASS;
     }
 
@@ -173,10 +189,13 @@ public class CauldronInteractionsSD {
                 } else {
                     level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
                 }
+
                 return InteractionResult.SUCCESS_SERVER;
             }
+
             return InteractionResult.SUCCESS;
         }
+
         return InteractionResult.PASS;
     }
 
@@ -212,6 +231,7 @@ public class CauldronInteractionsSD {
 
                             return InteractionResult.SUCCESS_SERVER;
                         }
+
                         return InteractionResult.SUCCESS;
                     }
                 } else if (potion == Potions.WATER) {
@@ -223,10 +243,12 @@ public class CauldronInteractionsSD {
 
                         return InteractionResult.SUCCESS_SERVER;
                     }
+
                     return InteractionResult.SUCCESS;
                 }
             }
         }
+
         return InteractionResult.PASS;
     }
 
@@ -271,6 +293,7 @@ public class CauldronInteractionsSD {
                                         return InteractionResult.SUCCESS_SERVER;
                                     }
                                 }
+
                                 return InteractionResult.SUCCESS;
                             }
                         }
@@ -278,6 +301,7 @@ public class CauldronInteractionsSD {
                 }
             }
         }
+
         return InteractionResult.PASS;
     }
 
@@ -311,11 +335,13 @@ public class CauldronInteractionsSD {
 
                             return InteractionResult.SUCCESS_SERVER;
                         }
+
                         return InteractionResult.SUCCESS;
                     }
                 }
             }
         }
+
         return InteractionResult.PASS;
     }
 
@@ -358,10 +384,129 @@ public class CauldronInteractionsSD {
                         level.gameEvent(null, GameEvent.FLUID_PICKUP, blockPos);
                     }
                 }
+
                 return InteractionResult.SUCCESS_SERVER;
             }
+
             return InteractionResult.SUCCESS;
         }
+
+        return InteractionResult.PASS;
+    }
+
+    private static ServerLifecycleEvents.ServerStarting putDyeableItems() {
+        return (_) -> {
+            for (Item item : ItemTagsSD.getItems(ItemTagsSD.CAULDRON_DYEABLE)) {
+                DYE.put(item, CauldronInteractionsSD::dyeItem);
+            }
+        };
+    }
+
+    private static ServerLifecycleEvents.ServerStarting putDyeIngredients() {
+        return (server) -> {
+            DataComponentLookup<Item> itemComponents = server.registryAccess().lookupOrThrow(Registries.ITEM).componentLookup();
+
+            for (DyeColor dyeColor : DyeColor.VALUES) {
+                for (Holder<Item> dyeHolder : itemComponents.findAll(DataComponents.DYE, dyeColor)) {
+                    Item dyeItem = dyeHolder.value();
+
+                    CauldronInteractions.WATER.put(dyeItem, CauldronInteractionsSD::fillWaterCauldronWithDye);
+                    DYE.put(dyeItem, CauldronInteractionsSD::blendDyeIntoCauldron);
+                }
+            }
+        };
+    }
+
+    public static InteractionResult fillWaterCauldronWithDye(final BlockState blockState, final Level level, final BlockPos blockPos, final Player player, final InteractionHand hand, final ItemStack itemStack) {
+        DyeColor dyeColor = itemStack.get(DataComponents.DYE);
+
+        if (dyeColor != null) {
+            if (level instanceof ServerLevel) {
+                int currentLevel = blockState.getValue(LayeredCauldronBlock.LEVEL);
+                level.setBlockAndUpdate(blockPos, BlocksSD.DYE_CAULDRON.defaultBlockState().setValue(DyeCauldronBlock.LEVEL, currentLevel));
+
+                if (level.getBlockEntity(blockPos) instanceof DyeCauldronBlockEntity blockEntity) {
+                    blockEntity.setColor(ARGB.transparent(CommonColors.TEXTURE_TINT_COLORS.pick(dyeColor)));
+                }
+
+                if (!player.hasInfiniteMaterials()) {
+                    itemStack.shrink(1);
+                }
+
+                level.playSound(null, blockPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.gameEvent(null, GameEvent.BLOCK_CHANGE, blockPos);
+
+                return InteractionResult.SUCCESS_SERVER;
+            }
+
+            return InteractionResult.SUCCESS;
+        }
+
+        return InteractionResult.PASS;
+    }
+
+    public static InteractionResult blendDyeIntoCauldron(final BlockState blockState, final Level level, final BlockPos blockPos, final Player player, final InteractionHand hand, final ItemStack itemStack) {
+        DyeColor addedDyeColor = itemStack.get(DataComponents.DYE);
+
+        if (addedDyeColor != null && level.getBlockEntity(blockPos) instanceof DyeCauldronBlockEntity blockEntity) {
+            int currentColor = blockEntity.getColor();
+            int addedColor = ARGB.transparent(CommonColors.TEXTURE_TINT_COLORS.pick(addedDyeColor));
+
+            if (currentColor != addedColor) {
+                if (level instanceof ServerLevel) {
+                    int mixedColor = currentColor == -1 ? addedColor : ARGB.transparent(ARGB.average(ARGB.opaque(currentColor), ARGB.opaque(addedColor)));
+
+                    blockEntity.setColor(mixedColor);
+
+                    if (!player.hasInfiniteMaterials()) {
+                        itemStack.shrink(1);
+                    }
+
+                    level.playSound(null, blockPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.gameEvent(null, GameEvent.BLOCK_CHANGE, blockPos);
+
+                    return InteractionResult.SUCCESS_SERVER;
+                }
+
+                return InteractionResult.SUCCESS;
+            }
+        }
+
+        return InteractionResult.PASS;
+    }
+
+    public static InteractionResult dyeItem(final BlockState blockState, final Level level, final BlockPos blockPos, final Player player, final InteractionHand hand, final ItemStack itemStack) {
+        if (level.getBlockEntity(blockPos) instanceof DyeCauldronBlockEntity blockEntity) {
+            int cauldronColor = blockEntity.getColor();
+
+            if (cauldronColor != -1) {
+                if (level instanceof ServerLevel) {
+                    ItemStack dyedStack = itemStack.copyWithCount(itemStack.getCount());
+                    DyedItemColor existingDye = itemStack.get(DataComponents.DYED_COLOR);
+
+                    int nextColor = existingDye != null ? ARGB.transparent(ARGB.average(ARGB.opaque(existingDye.rgb()), ARGB.opaque(cauldronColor))) : cauldronColor;
+
+                    dyedStack.set(DataComponents.DYED_COLOR, new DyedItemColor(nextColor));
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(itemStack, player, dyedStack, false));
+
+                    int currentLevel = blockState.getValue(DyeCauldronBlock.LEVEL);
+
+                    if (currentLevel > 1) {
+                        level.setBlockAndUpdate(blockPos, blockState.setValue(DyeCauldronBlock.LEVEL, currentLevel - 1));
+                    } else {
+                        level.setBlockAndUpdate(blockPos, Blocks.CAULDRON.defaultBlockState());
+                    }
+
+                    level.playSound(null, blockPos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.gameEvent(null, GameEvent.BLOCK_CHANGE, blockPos);
+
+                    return InteractionResult.SUCCESS_SERVER;
+                }
+
+                return InteractionResult.SUCCESS;
+            }
+        }
+
         return InteractionResult.PASS;
     }
 }

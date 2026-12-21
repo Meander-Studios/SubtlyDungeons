@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTypes;
 public class BlockEntityTypesSD {
     public static final BlockEntityType<PotionCauldronBlockEntity> POTION_CAULDRON = BlockEntityTypes.register(BlockEntityTypeIdsSD.POTION_CAULDRON, PotionCauldronBlockEntity::new, BlocksSD.POTION_CAULDRON);
     public static final BlockEntityType<StewCauldronBlockEntity> STEW_CAULDRON = BlockEntityTypes.register(BlockEntityTypeIdsSD.STEW_CAULDRON, StewCauldronBlockEntity::new, BlocksSD.STEW_CAULDRON);
+    public static final BlockEntityType<DyeCauldronBlockEntity> DYE_CAULDRON = BlockEntityTypes.register(BlockEntityTypeIdsSD.DYE_CAULDRON, DyeCauldronBlockEntity::new, BlocksSD.DYE_CAULDRON);
 
     public static void registration() {
         UtilSD.LOGGER.debug("Registering block entity types...");

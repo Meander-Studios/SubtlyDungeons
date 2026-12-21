@@ -27,6 +27,7 @@ public class ItemTagsSD {
     public static final TagKey<Item> QUIVERS = bind("quivers");
     public static final TagKey<Item> SHIELDS = bind("shields");
     public static final TagKey<Item> INVISIBILITY_REACTIVE_EQUIPMENT = bind("invisibility_reactive_equipment");
+    public static final TagKey<Item> CAULDRON_DYEABLE = bind("cauldron_dyeable");
 
     private static TagKey<Item> bind(String name) {
         return TagKey.create(Registries.ITEM, UtilSD.identifier(name));
