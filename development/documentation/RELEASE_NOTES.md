@@ -12,7 +12,7 @@
 - From Bedrock Edition!
 
 ### Shield Indicator
-- Added Shield Inedicator option
+- Added Shield Indicator option
 
 ## Changes
 ### Leather Armor
