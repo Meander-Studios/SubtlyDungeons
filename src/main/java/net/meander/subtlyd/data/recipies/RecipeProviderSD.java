@@ -242,6 +242,6 @@ public class RecipeProviderSD extends FabricRecipeProvider {
     }
 
     @Override public @NotNull String getName() {
-        return "Subtly Dungeons Recipe Provider";
+        return "Recipe Provider";
     }
 }
