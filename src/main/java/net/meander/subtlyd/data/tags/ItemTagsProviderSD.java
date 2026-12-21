@@ -6,6 +6,7 @@ import net.meander.subtlyd.references.BlockItemIdsSD;
 import net.meander.subtlyd.references.ItemIdsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.tags.BlockItemTagsProvider;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.tags.ItemTags;
@@ -152,5 +153,6 @@ public class ItemTagsProviderSD extends FabricTagsProvider.ItemTagsProvider {
                 .add(ItemIds.LEATHER_LEGGINGS)
                 .add(ItemIds.LEATHER_BOOTS)
                 .add(ItemIds.WOLF_ARMOR);
+        new BlockItemTagsProviderSD(tagId -> BlockItemTagsProvider.wrapForItems(tag(tagId.item()))).run();
     }
 }

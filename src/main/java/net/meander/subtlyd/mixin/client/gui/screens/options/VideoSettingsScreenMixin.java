@@ -28,6 +28,7 @@ public class VideoSettingsScreenMixin {
 
         optionInstanceList.add(3, options.shieldIndicator());
         optionInstanceList.add(4, options.experimentalGui());
+        optionInstanceList.add(5, options.tutorials());
         cir.setReturnValue(optionInstanceList.toArray(new OptionInstance[0]));
     }
 }

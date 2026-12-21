@@ -4,8 +4,6 @@
   "package": "net.meander.subtlyd.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "client.entity.ScansorialEntityMixin",
-    "common.world.item.crafting.RepairItemRecipeMixin",
     "common.data.OverworldMaterialRulesMixin",
     "common.server.ReloadableServerResourcesMixin",
     "common.server.ServerAdvancementManagerMixin",
@@ -52,6 +50,7 @@
     "common.world.item.PotionItemMixin",
     "common.world.item.ProjectileWeaponItemMixin",
     "common.world.item.TridentItemMixin",
+    "common.world.item.crafting.RepairItemRecipeMixin",
     "common.world.item.enchantment.EnchantmentMixin",
     "common.world.level.ServerExplosionMixin",
     "common.world.level.biome.BiomeMixin",
@@ -88,8 +87,11 @@
   "client": [
     "client.GraphicsPresetMixin",
     "client.KeyboardHandlerMixin",
+    "client.MinecraftMixin",
     "client.OptionsMixin",
+    "client.TutorialMixin",
     "client.entity.EntityMixin",
+    "client.entity.ScansorialEntityMixin",
     "client.gui.BundleMouseActionsMixin",
     "client.gui.HudMixin",
     "client.gui.components.LogoRendererMixin",
@@ -153,7 +155,8 @@
     "client.resources.SplashManagerMixin",
     "client.resources.model.ModelManagerMixin",
     "client.resources.sounds.GuardianAttackSoundInstanceMixin",
-    "client.world.inventory.AnvilScreenMixin"
+    "client.world.inventory.AnvilScreenMixin",
+    "client.world.item.ItemStackClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

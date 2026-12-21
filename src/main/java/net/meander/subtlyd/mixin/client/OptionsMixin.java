@@ -17,6 +17,7 @@ public class OptionsMixin implements OptionsSD {
             access.process("shield_crouch", options.shieldCrouch());
             access.process("shield_animation", options.shieldAnimation());
             access.process("shield_indicator", options.shieldIndicator());
+            access.process("tutorials", options.tutorials());
         }
     }
 

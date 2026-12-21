@@ -188,5 +188,7 @@ public class BlockTagsProviderSD extends FabricTagsProvider.BlockTagsProvider {
                 .addOptionalTag(BlockTags.FLOWERS);
         tag(BlockTagsSD.CHILLS_SNOW_GOLEM)
                 .add(BlockItemIds.BLUE_ICE.block());
+        tag(BlockItemTagsSD.REDSTONE_POWERED.block())
+                .addOptionalTag(BlockTags.WOODEN_SHELVES);
     }
 }

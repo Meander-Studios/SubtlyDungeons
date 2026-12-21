@@ -41,6 +41,7 @@ public class DataGeneratorSD implements DataGeneratorEntrypoint {
     private void assets(FabricDataGenerator.Pack pack) {
         pack.addProvider(PotionModelsProviderSD::new);
         pack.addProvider(ModelGeneratorSD::new);
+        pack.addProvider(TooltipTutorialProvider::new);
         pack.addProvider(LanguageProviderSD::new);
     }
 

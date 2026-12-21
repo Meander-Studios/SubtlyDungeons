@@ -24,6 +24,7 @@ public interface OptionsSD {
     Component FRUSTUM_CULLING_TOOLTIP = Component.translatable("options.entity_culling.frustum.tooltip");
     Component OCCULSION_CULLING_TOOLTIP = Component.translatable("options.entity_culling.occlusion.tooltip");
     Component SERVER_SAFE_MODE_TOOLTIP = CommonComponents.joinLines(Options.TOOLTIP_NEEDS_RESTART, CommonComponents.EMPTY, Component.translatable("options.server_safe_mode.tooltip"));
+    Component TUTORIALS_TOOLTIP = Component.translatable("options.tutorials.tooltip");
 
     OptionInstance<Boolean> CAMERA_SHAKE = OptionInstance.createBoolean("options.accessibility.camera_shake", OptionInstance.cachedConstantTooltip(CAMERA_SHAKE_TOOLTIP), true);
     OptionInstance<Boolean> EXPERIMENTAL_GUI = OptionInstance.createBoolean("options.experimental.gui", OptionInstance.cachedConstantTooltip(EXPERIMENTAL_GUI_TOOLTIP), true);
@@ -54,6 +55,7 @@ public interface OptionsSD {
             ShieldIndicatorStatus.CROSSHAIR,
             OptionInstance.NO_ACTION
     );
+    OptionInstance<Boolean> TUTORIALS = OptionInstance.createBoolean("options.tutorials", OptionInstance.cachedConstantTooltip(TUTORIALS_TOOLTIP), true);
 
     KeyMapping[] MACRO_KEYS = new KeyMapping[10];
 
@@ -87,6 +89,10 @@ public interface OptionsSD {
 
     default OptionInstance<ShieldIndicatorStatus> shieldIndicator() {
         return SHIELD_INDICATOR;
+    }
+
+    default OptionInstance<Boolean> tutorials() {
+        return TUTORIALS;
     }
 
     private static void commandMacroBindings() {

@@ -4,6 +4,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.meander.subtlyd.advancements.packs.AdventureAdvancementsSD;
 import net.meander.subtlyd.advancements.packs.HusbandryAdvancementsSD;
+import net.meander.subtlyd.client.gui.components.TooltipTutorials;
 import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.stats.StatsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
@@ -51,6 +52,10 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add("gamerule." + gameRule.id().replace(':', '.') + ".description", value);
     }
 
+    private void addTooltipTutorial(TranslationBuilder translationBuilder, TooltipTutorials.Definition definition, String value) {
+        translationBuilder.add(definition.translationKey(), value);
+    }
+
     private void advancements(TranslationBuilder translationBuilder) {
         translationBuilder.add(AdventureAdvancementsSD.CAMP_FAR_AWAY_TITLE.getString(), "Tentative Accommodations");
         translationBuilder.add(AdventureAdvancementsSD.CAMP_FAR_AWAY_DESC.getString(), "Sleep in a Tent over 1km away from your respawn point");
@@ -66,7 +71,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(AdventureAdvancementsSD.CREATE_CONDUIT_DESC.getString(), "Activate a Conduit");
         translationBuilder.add(AdventureAdvancementsSD.CREATE_FULL_CONDUIT_TITLE.getString(), "Moskstraumen");
         translationBuilder.add(AdventureAdvancementsSD.CREATE_FULL_CONDUIT_DESC.getString(), "Bring a Conduit to full power");
-        translationBuilder.add("advancements.adventure.voluntary_exile.description", "Drink from an Ominous Bottle.\nMaybe consider staying away from villages for the time being...");
+        translationBuilder.add("advancements.adventure.voluntary_exile.description", "Drink from an Ominous Bottle." + "\n" + "Maybe consider staying away from villages for the time being...");
     }
 
     private void attributes(TranslationBuilder translationBuilder) {
@@ -236,23 +241,32 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add("options.accessibility.shield_animation.tooltip", "Toggles the visibility of active shields in the First Person view.");
         translationBuilder.add("options.accessibility.shield_crouch", "Shield on Crouch");
         translationBuilder.add("options.accessibility.shield_crouch.tooltip", "Toggles activating shields by crouching.");
+
         translationBuilder.add("options.fancy_entities", "Fancy Entities");
         translationBuilder.add("options.fancy_entities.tooltip", "Toggles fancy entity animations. Turning this off may cause entity hitboxes to line up incorrectly with their models.");
+
         translationBuilder.add("options.experimental.gui", "Experimental GUI");
         translationBuilder.add("options.experimental.gui.tooltip", "Toggles the experimental GUI changes from Subtly Dungeons.");
+
         translationBuilder.add("options.command_macros", "Command Macros..." );
         translationBuilder.add("options.command_macros.title", "Command Macros" );
         translationBuilder.add("options.command_macros.entry", "Command Macro %s");
+
         translationBuilder.add("options.entity_culling", "Entity Culling");
         translationBuilder.add("options.entity_culling.frustum", "Frustum");
         translationBuilder.add("options.entity_culling.frustum.tooltip", "Culling method that hides entities that are outside the player's FOV.");
         translationBuilder.add("options.entity_culling.occlusion", "Occlusion");
         translationBuilder.add("options.entity_culling.occlusion.tooltip", "Culling method that hides entities that are hidden behind blocks or fog. This method is combined with frustum culling.");
+
         translationBuilder.add("options.server_safe_mode", "Server-Safe Mode");
         translationBuilder.add("options.server_safe_mode.tooltip", "Safely play on Realms and servers without Subtly Dungeons errors.");
+
         translationBuilder.add("options.shield_indicator", "Shield Indicator");
         translationBuilder.add("options.block.crosshair", "Crosshair");
         translationBuilder.add("options.block.hotbar", "Hotbar");
+
+        translationBuilder.add("options.tutorials", "Tutorials");
+        translationBuilder.add("options.tutorials.tooltip", "See tutorial toasts and item information in tooltips.");
 
         translationBuilder.add("key.category."+ UtilSD.NAMESPACE + ".command_macros", "Command Macros");
         translationBuilder.add("key.command_macros.0", "Command Macro 0");
@@ -389,6 +403,55 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemsSD.SUNKEN_SPAWN_EGG, "Sunken Spawn Egg");
     }
 
+    private void tooltipTutorials(TranslationBuilder translationBuilder) {
+        addTooltipTutorial(translationBuilder, TooltipTutorials.ANVILS, "Repair & enchant tools");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.BARREL, "Storage");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.CHEST, "Storage");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.SHULKER_BOXES, "Storage");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.COPPER_CHESTS, "Storage & sorting");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.BLAST_FURNACE, "Quickly smelt metal");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.BONE_MEAL, "Fertilizer");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.BREWING_STAND, "Brew potions");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.BRUSH, "Excavate & brush");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.CARTOGRAPHY_TABLE, "Make & modify maps");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.CAULDRON, "Holds liquids & potions");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.COMPARATOR, "Reads signal strength");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.COMPASS, "Points to world spawn");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.COMPOSTER, "Make bone meal");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.CRAFTER, "Automate crafting");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.CRAFTING_TABLE, "Make stuff");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.DISPENSER, "Automate actions");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.DROPPER, "Eject items");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.ENCHANTING_TABLE, "Enchant tools & books");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.ENDER_CHEST, "Storage in every dimension");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.FLINT_AND_STEEL, "Make fire");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.FURNACE, "Smelt & cook");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.GRINDSTONE, "Repair tools & remove enchantments");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.HONEY_BLOCK, "Sticky");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.HOPPER, "Moves items to and from chests" + "\n" + "Locked when powered");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.LECTERN, "Display books");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.LODESTONE, "Alter compasses");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.LOOM, "Decorate banners");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.OBSERVER, "Detects change");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.OMINOUS_BOTTLE, "Causes an ominous event when entering a village or trial chamber");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.PISTON, "Push blocks");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.RECOVERY_COMPASS, "See where you died");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.REPEATER, "Add signal delay");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.SHEARS, "Cut & trim");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.SLIME_BLOCK, "Bouncy");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.SMITHING_TABLE, "Upgrade tools & armor");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.SMOKER, "Quickly cook food");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.SPONGE, "Absorbs water");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.STICKY_PISTON, "Pull blocks");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.STONECUTTER, "Cut stone & copper");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.TOTEM_OF_UNDYING, "Prevents death");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.WOOLS, "Dampens vibrations");
+
+        addTooltipTutorial(translationBuilder, TooltipTutorials.REDSTONE_POWERED, "Redstone powered");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.REDSTONE_POWER_SOURCES, "Redstone power source");
+        addTooltipTutorial(translationBuilder, TooltipTutorials.REDSTONE_CONDUCTORS, "Carries redstone signal");
+    }
+
     private void sounds(TranslationBuilder translationBuilder) {
         translationBuilder.add(SoundEventsSD.WIND, "Wind howls");
         translationBuilder.add(SoundEventsSD.BUSH_IDLE, "Windy sounds");
@@ -492,6 +555,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         enchantments(translationBuilder);
         entities(translationBuilder);
         items(translationBuilder);
+        tooltipTutorials(translationBuilder);
         sounds(translationBuilder);
         music(translationBuilder);
         tags(translationBuilder);

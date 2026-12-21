@@ -21,15 +21,6 @@ public class ItemStackMixin {
             PotionsSD.DECAY.value()
     );
 
-    @Inject(method = "getRarity", at = @At("HEAD"))
-    private void modifyRarity(CallbackInfoReturnable<Rarity> cir) {
-        ItemStack itemStack = (ItemStack) (Object) this;
-
-        if (isRarePotion(itemStack)) {
-            itemStack.set(DataComponents.RARITY, Rarity.RARE);
-        }
-    }
-
     private boolean isRarePotion(ItemStack itemStack) {
         if (itemStack.getComponents().has(DataComponents.POTION_CONTENTS)) {
             Optional<Holder<Potion>> potion = itemStack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).potion();
@@ -40,5 +31,14 @@ public class ItemStackMixin {
         }
 
         return false;
+    }
+
+    @Inject(method = "getRarity", at = @At("HEAD"))
+    private void modifyRarity(CallbackInfoReturnable<Rarity> cir) {
+        ItemStack itemStack = (ItemStack) (Object) this;
+
+        if (isRarePotion(itemStack)) {
+            itemStack.set(DataComponents.RARITY, Rarity.RARE);
+        }
     }
 }

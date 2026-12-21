@@ -11,6 +11,17 @@
 - Leather and Wolf Armor may be dyed this way
 - From Bedrock Edition!
 
+### Tutorial Tooltips
+- Added Tutorial Tooltips
+- Brief descriptions of certain items in their tooltips
+- Can be disabled via Options
+    - Diabling Tutorials will also disable tutorial toasts
+- Are data-driven
+    - You can make your own! Or change the existing ones!
+- Also from Bedrock Edition!
+    - Developer Note: We had this idea before Mojang added it to the game!
+- Developer Note: We believe that finding new things and testing them out on your own is part of the fun. This system will likely not expand beyond redstone blocks & certain functional items.
+
 ### Shield Indicator
 - Added Shield Indicator option
 
@@ -29,5 +40,16 @@
 - Mojang originally did this during Village & Pillage
 
 ## Technical Changes
+### Resource Pack
+- Added the `tooltip_tutorials` resource format at `assets/<namespace>/tooltip_tutorials/<path>.json`.
+
+#### Tooltip Tutorial
+- `items` - A single item or item tag ID, or a list of IDs, to attach a tutorial to
+- `description` - A single text component or list of text components displayed in the item tooltip
+
+### Data Tags
+- Added `tooltip_tutorial/redstone/redstone_conductors` block item tag
+- Added `tooltip_tutorial/redstone/redstone_powered` block item tag
+- Added `tooltip_tutorial/redstone/redstone_power_sources` block item tag
 
 ### Bug Fixes & Optimizations
