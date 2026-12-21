@@ -8,7 +8,7 @@
 
 ### Dye Cauldrons
 - Added Dye Cauldrons
-- Leather and wolf armor may be dyed this way
+- Leather and Wolf Armor may be dyed this way
 - From Bedrock Edition!
 
 ### Shield Indicator
