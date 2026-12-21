@@ -13,19 +13,21 @@ public final class ServerSafeMode implements IMixinConfigPlugin {
             "client.GraphicsPresetMixin",
             "client.KeyboardHandlerMixin",
             "client.OptionsMixin",
+            "client.color.block.BlockColorsMixin",
             "client.gui.screens.options.AccessibilityOptionsScreenMixin",
             "client.gui.screens.options.VideoSettingsScreenMixin",
             "client.gui.screens.options.controls.ControlsScreenMixin",
             "client.gui.screens.options.OnlineOptionsScreenMixin",
             "client.gui.screens.worldselection.CreateWorldScreenMixin",
             "client.level.LevelMixin",
+            "client.multiplayer.ClientLevelMixin",
             "client.entity.EntityMixin",
             "common.server.packs.resources.MultiPackResourceManagerMixin"
     );
     private static final List<String> ALLOWED_MIXIN_PREFIXES = List.of(
-        "client.renderer.",
-        "client.resources.",
-        "client.gui."
+            "client.renderer.",
+            "client.resources.",
+            "client.gui."
     );
     private static final Set<String> DISABLED_MIXINS = Set.of(
             "client.renderer.entity.LivingEntityRendererMixin",

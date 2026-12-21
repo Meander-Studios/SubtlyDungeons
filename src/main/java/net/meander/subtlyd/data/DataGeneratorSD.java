@@ -3,6 +3,7 @@ package net.meander.subtlyd.data;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.meander.subtlyd.client.camera.shake.CameraShakeEventData;
+import net.meander.subtlyd.client.data.AtlasProviderSD;
 import net.meander.subtlyd.client.data.models.ModelGeneratorSD;
 import net.meander.subtlyd.client.data.models.PotionModelGeneratorsSD;
 import net.meander.subtlyd.core.registries.RegistriesSD;
@@ -25,6 +26,7 @@ import net.meander.subtlyd.data.worldgen.placement.VegetationPlacementsSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentsSD;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.DataProvider;
 
 public class DataGeneratorSD implements DataGeneratorEntrypoint {
 	@Override

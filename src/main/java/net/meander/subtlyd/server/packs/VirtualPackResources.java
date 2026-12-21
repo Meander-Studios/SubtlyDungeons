@@ -28,7 +28,6 @@ class VirtualPackResources implements PackResources {
         return null;
     }
 
-
     @Override
     public @Nullable IoSupplier<InputStream> getResource(PackType type, Identifier id) {
         if (VirtualResourceRegistry.hasFile(id)) {
@@ -54,7 +53,6 @@ class VirtualPackResources implements PackResources {
     public Set<String> getNamespaces(PackType type) {
         return Set.of(UtilSD.NAMESPACE, "minecraft");
     }
-
 
     @Override
     public @Nullable <T> T getMetadataSection(MetadataSectionType<T> metadataSerializer) {

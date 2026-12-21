@@ -1,6 +1,8 @@
 package net.meander.subtlyd.client.data.models;
 
 import net.meander.subtlyd.client.data.models.model.ModelTemplatesSD;
+import net.meander.subtlyd.client.renderer.block.SnowyLeaves;
+import net.meander.subtlyd.client.renderer.texture.atlas.sources.LeavesBlockSnowTransition;
 import net.meander.subtlyd.data.BlockFamiliesSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
 import net.meander.subtlyd.world.level.block.DyeCauldronBlock;
@@ -263,6 +265,18 @@ public class BlockModelGeneratorsSD {
         logFamily(BlockFamiliesSD.STRIPPED_WARPED_STEM, BlockFamilies.WARPED_PLANKS, BlockFamily.Variant.STRIPPED_LOG);
     }
 
+    private void generateSnowyLeaves() {
+        for (Block block : SnowyLeaves.BLOCKS) {
+            Identifier snowy = SnowyLeaves.snowyTexture(block);
+
+            for (int stage = 1; stage <= SnowyLeaves.STAGES; stage++) {
+                Identifier id = LeavesBlockSnowTransition.stageId(snowy, stage);
+
+                ModelTemplates.LEAVES.create(id, TextureMapping.cube(new Material(id)), blockModelGenerators.modelOutput);
+            }
+        }
+    }
+
     public void generateBlockModels() {
         blockModelGenerators.family(BlocksSD.POLISHED_DRIPSTONE).generateFor(BlockFamiliesSD.POLISHED_DRIPSTONE);
         blockModelGenerators.family(BlocksSD.STONE_TILES).generateFor(BlockFamiliesSD.STONE_TILES);
@@ -281,5 +295,6 @@ public class BlockModelGeneratorsSD {
         blockModelGenerators.family(Blocks.TERRACOTTA).generateFor(BlockFamiliesSD.TERRACOTTA);
         BlockFamiliesSD.DYED_TERRACOTTA.forEach(family -> blockModelGenerators.family(family.getBaseBlock()).generateFor(family));
         generateLogFamily();
+        generateSnowyLeaves();
     }
 }

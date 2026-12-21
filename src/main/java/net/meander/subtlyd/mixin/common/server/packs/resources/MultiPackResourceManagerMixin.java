@@ -31,10 +31,7 @@ public class MultiPackResourceManagerMixin {
             }
         } else {
             modified.addAll(packs);
-
-            if (type == PackType.SERVER_DATA) {
-                modified.add(VirtualResourceRegistry.getVirtualPack());
-            }
+            modified.add(VirtualResourceRegistry.getVirtualPack());
         }
 
         return modified;

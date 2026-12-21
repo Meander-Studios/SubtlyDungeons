@@ -11,6 +11,11 @@
 - Leather and Wolf Armor may be dyed this way
 - From Bedrock Edition!
 
+### Snowy Leaves
+- Added Snowy Leaves
+- Leaves will transition to white during snow
+- From Bedrock Edition!
+
 ### Tutorial Tooltips
 - Added Tutorial Tooltips
 - Brief descriptions of certain items in their tooltips

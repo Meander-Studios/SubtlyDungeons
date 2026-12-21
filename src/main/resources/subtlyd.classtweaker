@@ -141,6 +141,9 @@ inject-interface net/minecraft/client/Options net/meander/subtlyd/client/Options
 ## Renderer
 inject-interface net/minecraft/client/renderer/entity/state/HumanoidRenderState net/meander/subtlyd/client/renderer/entity/state/HumanoidRenderStateSD
 
+## Multiplayer
+inject-interface net/minecraft/client/multiplayer/ClientLevel net/meander/subtlyd/client/multiplayer/ClientLevelSD
+
 ## World
 ### Items
 inject-interface net/minecraft/world/item/ItemStack net/meander/subtlyd/world/item/ItemStackSD
