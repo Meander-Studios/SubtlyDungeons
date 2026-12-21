@@ -17,7 +17,7 @@ import java.util.Set;
 
 class VirtualPackResources implements PackResources {
     private final PackLocationInfo LOCATION = new PackLocationInfo(
-            "subtlyd_virtual_pack",
+            UtilSD.NAMESPACE + "_virtual_pack",
             Component.literal("Virtual Pack"),
             PackSource.BUILT_IN,
             Optional.empty()

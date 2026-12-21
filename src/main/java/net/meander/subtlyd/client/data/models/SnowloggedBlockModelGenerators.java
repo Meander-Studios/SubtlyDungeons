@@ -509,12 +509,12 @@ public class SnowloggedBlockModelGenerators {
         json.addProperty("ambientocclusion", true);
 
         VirtualResourceRegistry.registerResource(modelPath, json.toString());
-        return "subtlyd:block/" + modelName;
+
+        return UtilSD.NAMESPACE + ":block/" + modelName;
     }
 
     private void addUnculledSnowLayers(JsonArray multipart) {
         String layers = BlockStateProperties.SNOWLOGGED_LAYERS.getName();
-        String namespace = "subtlyd";
 
         for (int index = 1; index <= 8; index++) {
             JsonObject layerCondition = new JsonObject();
@@ -529,7 +529,7 @@ public class SnowloggedBlockModelGenerators {
                 modelName = "snow_height" + (index * 2) + "_unculled";
             }
 
-            model = namespace + ":block/" + modelName;
+            model = UtilSD.NAMESPACE + ":block/" + modelName;
 
             generateUnculledSnowModel(index, modelName);
             multipart.add(createPart(layerCondition, createApply(model, 0, false)));
@@ -538,8 +538,7 @@ public class SnowloggedBlockModelGenerators {
 
     private void generateUnculledSnowModel(int layer, String modelName) {
         int height;
-
-        Identifier modelId = Identifier.fromNamespaceAndPath("subtlyd", "models/block/" + modelName + ".json");
+        Identifier modelId = UtilSD.identifier("models/block/" + modelName + ".json");
 
         JsonObject root = new JsonObject();
         JsonObject textures = new JsonObject();
