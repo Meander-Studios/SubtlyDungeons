@@ -27,7 +27,7 @@ import java.util.concurrent.CompletableFuture;
 /**
  * @see net.minecraft.client.data.models.ModelProvider
  */
-public class PotionModelsProviderSD implements DataProvider {
+public class PotionModelGeneratorsSD implements DataProvider {
     private final PackOutput.PathProvider itemsPath;
     private final PackOutput.PathProvider modelsPath;
     private final CompletableFuture<HolderLookup.Provider> completableFuture;
@@ -35,7 +35,7 @@ public class PotionModelsProviderSD implements DataProvider {
     public static final String ARCHETYPE_SPHERICAL = "spherical_bottle";
     public static final String ARCHETYPE_VIAL = "vial_bottle";
 
-    public PotionModelsProviderSD(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public PotionModelGeneratorsSD(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         itemsPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
         modelsPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/item/potion");
         completableFuture = registriesFuture;
