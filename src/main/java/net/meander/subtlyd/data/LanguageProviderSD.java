@@ -7,6 +7,7 @@ import net.meander.subtlyd.advancements.packs.HusbandryAdvancementsSD;
 import net.meander.subtlyd.client.gui.components.TooltipTutorials;
 import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.stats.StatsSD;
+import net.meander.subtlyd.tags.BlockItemTagsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
@@ -541,6 +542,9 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemTagsSD.SHIELDS, "Shields");
         translationBuilder.add(ItemTagsSD.INVISIBILITY_REACTIVE_EQUIPMENT, "Invisiblity Reactive Equipment");
         translationBuilder.add(ItemTagsSD.CAULDRON_DYEABLE, "Cauldron Dyeable");
+        translationBuilder.add(BlockItemTagsSD.REDSTONE_CONDUCTORS.item(), "Redstone Conductors");
+        translationBuilder.add(BlockItemTagsSD.REDSTONE_POWERED.item(), "Redstone Powered");
+        translationBuilder.add(BlockItemTagsSD.REDSTONE_POWER_SOURCES.item(), "Redstone Power Sources");
     }
 
     @Override
