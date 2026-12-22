@@ -104,13 +104,14 @@ public abstract class HudMixin {
 
                 if (minecraft.options.shieldIndicator().get() == ShieldIndicatorStatus.CROSSHAIR) {
                     ItemStack shieldStack = getShieldItemStack(player);
+                    boolean onCooldown = player.getCooldowns().isOnCooldown(shieldStack);
+                    boolean tryingToBlock = !shieldStack.isEmpty() && player.getActiveItem() == shieldStack && player.isUsingItem();
 
-                    if (!shieldStack.isEmpty() && player.getActiveItem() == shieldStack) {
+                    if (player.isBlocking() || tryingToBlock) {
                         int x = centerX - 8;
                         int y = centerY - 7 + 16;
 
-                        boolean onCooldown = player.getCooldowns().isOnCooldown(shieldStack);
-                        Identifier sprite = onCooldown ? CROSSHAIR_SHIELD_INDICATOR_DISABLED_SPRITE : CROSSHAIR_SHIELD_INDICATOR_FULL_SPRITE;
+                        Identifier sprite = tryingToBlock && onCooldown ? CROSSHAIR_SHIELD_INDICATOR_DISABLED_SPRITE : CROSSHAIR_SHIELD_INDICATOR_FULL_SPRITE;
 
                         graphics.blitSprite(GuiPipeline.CROSSHAIR, sprite, x, y, 16, 16);
                     }
@@ -151,16 +152,17 @@ public abstract class HudMixin {
 
             if (player != null) {
                 ItemStack shieldStack = getShieldItemStack(player);
+                boolean onCooldown = player.getCooldowns().isOnCooldown(shieldStack);
+                boolean tryingToBlock = !shieldStack.isEmpty() && player.getActiveItem() == shieldStack && player.isUsingItem();
 
-                if (!shieldStack.isEmpty() && player.getActiveItem() == shieldStack) {
+                if (player.isBlocking() || tryingToBlock) {
                     if (options.attackIndicator().get() != AttackIndicatorStatus.HOTBAR || player.getAttackStrengthScale(0.0F) >= 1.0F) {
                         HumanoidArm offhandArm = player.getMainArm().getOpposite();
                         int screenCenter = graphics.guiWidth() / 2;
                         int y = graphics.guiHeight() - 20;
                         int x = offhandArm == HumanoidArm.RIGHT ? screenCenter - halfHotbar - 22 : screenCenter + halfHotbar + 6;
 
-                        boolean onCooldown = player.getCooldowns().isOnCooldown(shieldStack);
-                        Identifier sprite = onCooldown ? HOTBAR_SHIELD_INDICATOR_DISABLED_SPRITE : HOTBAR_SHIELD_INDICATOR_FULL_SPRITE;
+                        Identifier sprite = tryingToBlock && onCooldown ? HOTBAR_SHIELD_INDICATOR_DISABLED_SPRITE : HOTBAR_SHIELD_INDICATOR_FULL_SPRITE;
 
                         graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, 18, 18);
                     }
