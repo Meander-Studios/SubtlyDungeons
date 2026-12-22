@@ -545,7 +545,6 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(BlockItemTagsSD.REDSTONE_CONDUCTORS.item(), "Redstone Conductors");
         translationBuilder.add(BlockItemTagsSD.REDSTONE_POWERED.item(), "Redstone Powered");
         translationBuilder.add(BlockItemTagsSD.REDSTONE_POWER_SOURCES.item(), "Redstone Power Sources");
-        // TODO Something's untranslated
     }
 
     @Override
