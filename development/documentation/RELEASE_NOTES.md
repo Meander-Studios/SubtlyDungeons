@@ -1,4 +1,14 @@
-# [6.2] - UNRELEASED
+# [6.2] - 12/21/26
+'Tis the season for another update! In this update we introduce Server-Safe mode and bring a few more Bedrock Edition features over to Java! If no bugs are found, this will be the last update of the year! Happy Holidays!
+
+## Feature Highlight
+- Added Server-Safe Mode
+- Added Dye Cauldrons
+- Added Snowy Leaves
+- Added Tooltip Tutorials
+- Added Shield Indicator
+- Changed Crosshair
+- Changed Leather Armor design
 
 ## New Features
 ### Server-Safe Mode
@@ -16,8 +26,8 @@
 - Leaves will transition to white during snow
 - From Bedrock Edition!
 
-### Tutorial Tooltips
-- Added Tutorial Tooltips
+### Tooltip Tutorials
+- Added Tooltip Tutorials
 - Brief descriptions of certain items in their tooltips
 - Can be disabled via Options
     - Diabling Tutorials will also disable tutorial toasts
@@ -56,5 +66,3 @@
 - Added `tooltip_tutorial/redstone/redstone_conductors` block item tag
 - Added `tooltip_tutorial/redstone/redstone_powered` block item tag
 - Added `tooltip_tutorial/redstone/redstone_power_sources` block item tag
-
-### Bug Fixes & Optimizations
