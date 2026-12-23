@@ -1,6 +1,6 @@
 package net.meander.subtlyd.client.data;
 
-import net.meander.subtlyd.client.renderer.block.SnowyLeaves;
+import net.meander.subtlyd.client.renderer.block.SnowyLeavesBlockRenderer;
 import net.meander.subtlyd.client.renderer.texture.atlas.sources.LeavesBlockSnowTransition;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.renderer.texture.atlas.SpriteSource;
@@ -31,8 +31,8 @@ public class AtlasProviderSD implements DataProvider {
     public CompletableFuture<?> run(final CachedOutput cache) {
         Map<Identifier, Identifier> snowyLeaves = new LinkedHashMap<>();
 
-        for (Block block : SnowyLeaves.BLOCKS) {
-            snowyLeaves.put(TextureMapping.getBlockTexture(block).sprite(), SnowyLeaves.snowyTexture(block));
+        for (Block block : SnowyLeavesBlockRenderer.BLOCKS) {
+            snowyLeaves.put(TextureMapping.getBlockTexture(block).sprite(), SnowyLeavesBlockRenderer.snowyTexture(block));
         }
 
         List<SpriteSource> blockSources = List.of(new LeavesBlockSnowTransition(snowyLeaves));

@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.client.color.block;
 
 import net.meander.subtlyd.client.color.block.BlockTintSourcesSD;
-import net.meander.subtlyd.client.renderer.block.SnowyLeaves;
+import net.meander.subtlyd.client.renderer.block.SnowyLeavesBlockRenderer;
 import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.world.level.block.Block;
 import org.spongepowered.asm.mixin.Mixin;
@@ -15,7 +15,7 @@ public class BlockColorsMixin {
     private static void registerSnowyLeaves(CallbackInfoReturnable<BlockColors> cir) {
         BlockColors colors = cir.getReturnValue();
 
-        for (Block block : SnowyLeaves.BLOCKS) {
+        for (Block block : SnowyLeavesBlockRenderer.BLOCKS) {
             colors.register(colors.getTintSources(block.defaultBlockState()).stream().map(BlockTintSourcesSD::snowyLeaves).toList(), block);
         }
     }

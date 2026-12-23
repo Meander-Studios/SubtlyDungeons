@@ -122,7 +122,6 @@
     "client.renderer.LevelEventHandlerMixin",
     "client.renderer.ScreenEffectRendererMixin",
     "client.renderer.SubmitNodeCollectionMixin",
-    "client.renderer.chunk.SectionCompilerMixin",
     "client.renderer.debug.DebugRendererMixin",
     "client.renderer.debug.DebugScreenEntriesMixin",
     "client.renderer.entity.AbstractZombieRendererMixin",

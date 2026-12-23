@@ -5,7 +5,7 @@ import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.meander.subtlyd.client.renderer.block.SnowyLeaves;
+import net.meander.subtlyd.client.renderer.block.SnowyLeavesBlockRenderer;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
 import net.minecraft.client.renderer.texture.atlas.SpriteSource;
@@ -44,13 +44,13 @@ public record LeavesBlockSnowTransition(Map<Identifier, Identifier> textures) im
             Optional<Resource> snowyResource = resourceManager.getResource(snowyFile);
 
             if (baseResource.isPresent() && snowyResource.isPresent()) {
-                LazyLoadedImage baseImage = new LazyLoadedImage(baseFile, baseResource.get(), SnowyLeaves.STAGES);
-                LazyLoadedImage snowyImage = new LazyLoadedImage(snowyFile, snowyResource.get(), SnowyLeaves.STAGES);
+                LazyLoadedImage baseImage = new LazyLoadedImage(baseFile, baseResource.get(), SnowyLeavesBlockRenderer.STAGES);
+                LazyLoadedImage snowyImage = new LazyLoadedImage(snowyFile, snowyResource.get(), SnowyLeavesBlockRenderer.STAGES);
 
-                for (int stage = 1; stage <= SnowyLeaves.STAGES; stage++) {
+                for (int stage = 1; stage <= SnowyLeavesBlockRenderer.STAGES; stage++) {
                     Identifier id = stageId(snowy, stage);
                     
-                    output.add(id, new FadeSupplier(baseImage, snowyImage, (float) stage / SnowyLeaves.STAGES, id));
+                    output.add(id, new FadeSupplier(baseImage, snowyImage, (float) stage / SnowyLeavesBlockRenderer.STAGES, id));
                 }
             } else {
                 LOGGER.warn("Unable to find texture {} or {}", baseFile, snowyFile);

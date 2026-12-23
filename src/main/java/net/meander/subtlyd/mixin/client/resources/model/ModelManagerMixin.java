@@ -2,7 +2,7 @@ package net.meander.subtlyd.mixin.client.resources.model;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.meander.subtlyd.client.data.models.BlockModelGeneratorsSD;
-import net.meander.subtlyd.client.renderer.block.dispatch.SnowyLeavesModel;
+import net.meander.subtlyd.client.renderer.block.dispatch.SnowyLeavesBlockModel;
 import net.meander.subtlyd.server.packs.VirtualResourceRegistry;
 import net.minecraft.client.resources.model.BlockStateModelLoader;
 import net.minecraft.client.resources.model.ModelManager;
@@ -29,6 +29,6 @@ public class ModelManagerMixin {
             target = "Lnet/minecraft/client/resources/model/BlockStateModelLoader;loadBlockStates(Lnet/minecraft/server/packs/resources/ResourceManager;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;")
     )
     private CompletableFuture<BlockStateModelLoader.LoadedModels> addSnowyModels(CompletableFuture<BlockStateModelLoader.LoadedModels> original) {
-        return original.thenApply(SnowyLeavesModel::wrapLeaves);
+        return original.thenApply(SnowyLeavesBlockModel::wrapLeaves);
     }
 }

@@ -1,7 +1,7 @@
 package net.meander.subtlyd.client.data.models;
 
 import net.meander.subtlyd.client.data.models.model.ModelTemplatesSD;
-import net.meander.subtlyd.client.renderer.block.SnowyLeaves;
+import net.meander.subtlyd.client.renderer.block.SnowyLeavesBlockRenderer;
 import net.meander.subtlyd.client.renderer.texture.atlas.sources.LeavesBlockSnowTransition;
 import net.meander.subtlyd.data.BlockFamiliesSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
@@ -266,10 +266,10 @@ public class BlockModelGeneratorsSD {
     }
 
     private void generateSnowyLeaves() {
-        for (Block block : SnowyLeaves.BLOCKS) {
-            Identifier snowy = SnowyLeaves.snowyTexture(block);
+        for (Block block : SnowyLeavesBlockRenderer.BLOCKS) {
+            Identifier snowy = SnowyLeavesBlockRenderer.snowyTexture(block);
 
-            for (int stage = 1; stage <= SnowyLeaves.STAGES; stage++) {
+            for (int stage = 1; stage <= SnowyLeavesBlockRenderer.STAGES; stage++) {
                 Identifier id = LeavesBlockSnowTransition.stageId(snowy, stage);
 
                 ModelTemplates.LEAVES.create(id, TextureMapping.cube(new Material(id)), blockModelGenerators.modelOutput);

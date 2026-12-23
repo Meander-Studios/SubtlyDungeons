@@ -1,7 +1,7 @@
 package net.meander.subtlyd.client.color.block;
 
 import net.fabricmc.fabric.api.client.rendering.v1.BlockTintsFactory;
-import net.meander.subtlyd.client.renderer.block.SnowyLeaves;
+import net.meander.subtlyd.client.renderer.block.SnowyLeavesBlockRenderer;
 import net.meander.subtlyd.world.level.block.entity.DyeCauldronBlockEntity;
 import net.meander.subtlyd.world.level.block.entity.PotionCauldronBlockEntity;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -75,6 +75,6 @@ public class BlockTintSourcesSD {
     }
 
     private static int frost(final int color, final BlockAndTintGetter level, final BlockPos pos) {
-        return ARGB.srgbLerp((float) SnowyLeaves.stage(level, pos) / SnowyLeaves.STAGES, color, -1);
+        return ARGB.srgbLerp((float) SnowyLeavesBlockRenderer.stage(level, pos) / SnowyLeavesBlockRenderer.STAGES, color, -1);
     }
 }
