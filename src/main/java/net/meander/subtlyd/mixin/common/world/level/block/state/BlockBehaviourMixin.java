@@ -46,7 +46,7 @@ public class BlockBehaviourMixin {
 
     @Inject(method = "randomTick", at = @At("HEAD"))
     private void meltSnowloggable(BlockState state, ServerLevel level, BlockPos pos, RandomSource random, CallbackInfo ci) {
-        if (state.getBlock() instanceof SimpleSnowloggedBlock) {
+        if (state.getBlock() instanceof SimpleSnowloggedBlock && state.hasProperty(BlockStateProperties.SNOWLOGGED_LAYERS)) {
             if (level.getBrightness(LightLayer.BLOCK, pos) > 11) {
                 level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.SNOWLOGGED_LAYERS, 0));
             }
