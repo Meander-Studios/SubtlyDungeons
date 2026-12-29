@@ -21,36 +21,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(FogRenderer.class)
 public class FogRendererMixin {
-
-    @Inject(method = "setupFog", at = @At("RETURN"))
-    private void setupFog(final Camera camera,
-                          final int renderDistanceInChunks,
-                          final DeltaTracker deltaTracker,
-                          final float darkenWorldAmount,
-                          final ClientLevel level,
-                          final boolean shouldCreateBossFog,
-                          CallbackInfoReturnable<FogData> cir
-    ) {
-        FogData fogData = cir.getReturnValue();
-
-        setFogForCulling(fogData);
-        adjustWaterFogDistance(camera, fogData, level);
-    }
-
-    @Inject(method = "computeFogColor", at = @At("RETURN"))
-    private void adjustWaterFogColor(final Camera camera, final float partialTicks, final ClientLevel level, final int renderDistance, final float darkenWorldAmount, final Vector4f dest, CallbackInfo ci) {
-        if (camera.getFogType() == FogType.WATER && shouldSeeDarkOcean(camera)) {
-            float depth = level.getSeaLevel() - (float) camera.position().y();
-
-            if (depth > 15.0F) {
-                float darknessLerp = Math.clamp((depth - 15.0F) / 30.0F, 0.0F, 1.0F);
-                float multiplier = Mth.lerp(darknessLerp, 1.0F, 0.3F);
-
-                dest.set(dest.x() * multiplier, dest.y() * multiplier, dest.z() * multiplier, dest.w());
-            }
-        }
-    }
-
     private void setFogForCulling(FogData fogData) {
         float fogEnd = Math.min(fogData.environmentalEnd, fogData.renderDistanceEnd);
 
@@ -81,6 +51,35 @@ public class FogRendererMixin {
                 fogData.renderDistanceEnd *= distanceSquash;
                 fogData.environmentalStart = Math.min(fogData.environmentalStart, fogData.renderDistanceStart);
                 fogData.environmentalEnd = Math.min(fogData.environmentalEnd, fogData.renderDistanceEnd);
+            }
+        }
+    }
+
+    @Inject(method = "setupFog", at = @At("RETURN"))
+    private void setupFog(final Camera camera,
+                          final int renderDistanceInChunks,
+                          final DeltaTracker deltaTracker,
+                          final float darkenWorldAmount,
+                          final ClientLevel level,
+                          final boolean shouldCreateBossFog,
+                          CallbackInfoReturnable<FogData> cir
+    ) {
+        FogData fogData = cir.getReturnValue();
+
+        setFogForCulling(fogData);
+        adjustWaterFogDistance(camera, fogData, level);
+    }
+
+    @Inject(method = "computeFogColor", at = @At("RETURN"))
+    private void adjustWaterFogColor(final Camera camera, final float partialTicks, final ClientLevel level, final int renderDistance, final float darkenWorldAmount, final Vector4f dest, CallbackInfo ci) {
+        if (camera.getFogType() == FogType.WATER && shouldSeeDarkOcean(camera)) {
+            float depth = level.getSeaLevel() - (float) camera.position().y();
+
+            if (depth > 15.0F) {
+                float darknessLerp = Math.clamp((depth - 15.0F) / 30.0F, 0.0F, 1.0F);
+                float multiplier = Mth.lerp(darknessLerp, 1.0F, 0.3F);
+
+                dest.set(dest.x() * multiplier, dest.y() * multiplier, dest.z() * multiplier, dest.w());
             }
         }
     }
