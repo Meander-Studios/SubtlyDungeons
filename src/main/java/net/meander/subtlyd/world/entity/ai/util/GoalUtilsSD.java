@@ -16,8 +16,7 @@ public class GoalUtilsSD {
     public static boolean needsRainShelter(Mob mob) {
         BlockPos pos = mob.blockPosition();
 
-        return mob.level().isRaining()
-                && !mob.level().getBiome(pos).value().coldEnoughToSnow(pos, mob.level().getSeaLevel());
+        return mob.level().isRaining() && !mob.level().getBiome(pos).value().coldEnoughToSnow(pos, mob.level().getSeaLevel());
     }
 
     public static boolean needsShade(Mob mob) {
@@ -38,8 +37,7 @@ public class GoalUtilsSD {
         BlockPos pos = mob.blockPosition();
         Level level = mob.level();
 
-        return mobVariant != TemperatureVariants.COLD
-                && level.getBiome(pos).value().coldEnoughToSnow(pos, level.getSeaLevel());
+        return mobVariant != TemperatureVariants.COLD && level.getBiome(pos).value().coldEnoughToSnow(pos, level.getSeaLevel());
     }
 
     public static boolean isRainShelteredPos(Level level, BlockPos pos) {
