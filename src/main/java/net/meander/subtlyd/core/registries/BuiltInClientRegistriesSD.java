@@ -11,6 +11,9 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltinRegistryBuilder;
 
+/**
+ * @see net.minecraft.client.core.registries.BuiltInClientRegistries
+ */
 public class BuiltInClientRegistriesSD {
     private static final BuiltinRegistryBuilder BUILDER = new BuiltinRegistryBuilder(ClientRegistries.ROOT_REGISTRY_NAME);
     public static final Registry<EntityRendererProvider<?>> ENTITY_RENDERER = BUILDER.registerSimple(
