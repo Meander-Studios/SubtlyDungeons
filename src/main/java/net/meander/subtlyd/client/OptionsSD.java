@@ -2,8 +2,8 @@ package net.meander.subtlyd.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.renderer.entity.OcclusionManager;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.renderer.extract.LevelExtractor;
@@ -106,7 +106,7 @@ public interface OptionsSD {
     }
 
     static void bindOptions() {
-        UtilSD.LOGGER.debug("Binding options...");
+        SharedConstantsSD.LOGGER.debug("Binding options...");
         commandMacroBindings();
     }
 }

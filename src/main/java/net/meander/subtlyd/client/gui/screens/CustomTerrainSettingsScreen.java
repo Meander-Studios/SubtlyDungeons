@@ -1,9 +1,9 @@
 package net.meander.subtlyd.client.gui.screens;
 
 import com.mojang.datafixers.util.Pair;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.gui.components.RatioSliderButton;
 import net.meander.subtlyd.data.worldgen.WorldGeneratorSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -162,7 +162,7 @@ public class CustomTerrainSettingsScreen extends Screen {
                 createScreen.applyNewPackConfig(
                         tempRepo,
                         getWorldDataConfiguration(config),
-                        (_) -> UtilSD.LOGGER.error("Minecraft aborted datapack reload! Malformed JSON syntax.")
+                        (_) -> SharedConstantsSD.LOGGER.error("Minecraft aborted datapack reload! Malformed JSON syntax.")
                 );
             }
         } else {

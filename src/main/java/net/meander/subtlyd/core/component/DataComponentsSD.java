@@ -1,7 +1,7 @@
 package net.meander.subtlyd.core.component;
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.component.StealthWeapon;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
@@ -20,7 +20,7 @@ public class DataComponentsSD {
     public static final DataComponentType<DyeColor> TENT_COLOR = register("tent/color", (b) -> b.persistent(DyeColor.CODEC).networkSynchronized(DyeColor.STREAM_CODEC));
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering data components...");}
+        SharedConstantsSD.LOGGER.debug("Registering data components...");}
 
     private static <T> DataComponentType<T> register(final String id, final UnaryOperator<DataComponentType.Builder<T>> builder) {
         return DataComponents.register(IdentifierSD.identifier(id).toString(), builder);

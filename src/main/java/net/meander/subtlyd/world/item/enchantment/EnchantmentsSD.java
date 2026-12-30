@@ -1,10 +1,10 @@
 package net.meander.subtlyd.world.item.enchantment;
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.DamageTypeTagsSD;
 import net.meander.subtlyd.tags.EnchantmentTagsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.advancements.predicates.DamageSourcePredicate;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.predicates.TagPredicate;
@@ -196,7 +196,7 @@ public class EnchantmentsSD {
                     .build(currentEnchantment.identifier())
             );
         } catch (Exception e) {
-            UtilSD.LOGGER.error("Failed to register {}: {}", currentEnchantment.identifier(), e.getMessage());
+            SharedConstantsSD.LOGGER.error("Failed to register {}: {}", currentEnchantment.identifier(), e.getMessage());
         }
     }
 }

@@ -1,10 +1,10 @@
 package net.meander.subtlyd.world.item;
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.core.component.DataComponentsSD;
 import net.meander.subtlyd.references.BlockItemIdsSD;
 import net.meander.subtlyd.references.ItemIdsSD;
 import net.meander.subtlyd.sounds.SoundEventsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.entity.ai.attributes.AttributesSD;
 import net.meander.subtlyd.world.food.FoodsSD;
@@ -373,7 +373,7 @@ public class ItemsSD {
     public static final Item SUNKEN_SPAWN_EGG = Items.registerSpawnEgg(ItemIdsSD.SUNKEN_SPAWN_EGG, EntityTypesSD.SUNKEN);
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering items...");
+        SharedConstantsSD.LOGGER.debug("Registering items...");
         CreativeModeTabsSD.registration();
         ItemSD.modifyComponents();
     }

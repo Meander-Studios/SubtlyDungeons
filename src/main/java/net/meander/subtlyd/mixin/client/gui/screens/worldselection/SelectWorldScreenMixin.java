@@ -1,6 +1,6 @@
 package net.meander.subtlyd.mixin.client.gui.screens.worldselection;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -129,8 +129,8 @@ public abstract class SelectWorldScreenMixin extends Screen {
 
             footerRow.addChild(new SpacerElement(width / 2 - (BUTTON_MIDDLE_X - (ROW_SPACING * 3)), 0));
             footerRow.addChild(Button.builder(Component.translatable("selectWorld.create"), _ -> CreateWorldScreen.openFresh(minecraft, list::returnToScreen)).build());
-            footerRow.addChild(new SpacerElement(width / 2 - (BUTTON_MIDDLE_X + (UtilSD.GUI_COMMON.BACK_BUTTON_WIDTH / 2) + (7 * ROW_SPACING)), 0));
-            footerRow.addChild(Button.builder(CommonComponents.GUI_BACK, _ -> minecraft.setScreenAndShow(lastScreen)).width(UtilSD.GUI_COMMON.BACK_BUTTON_WIDTH).build());
+            footerRow.addChild(new SpacerElement(width / 2 - (BUTTON_MIDDLE_X + (SharedConstantsSD.Gui.BACK_BUTTON_WIDTH / 2) + (7 * ROW_SPACING)), 0));
+            footerRow.addChild(Button.builder(CommonComponents.GUI_BACK, _ -> minecraft.setScreenAndShow(lastScreen)).width(SharedConstantsSD.Gui.BACK_BUTTON_WIDTH).build());
             ci.cancel();
         }
     }

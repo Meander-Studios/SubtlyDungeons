@@ -2,6 +2,7 @@ package net.meander.subtlyd.data;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.advancements.packs.AdventureAdvancementsSD;
 import net.meander.subtlyd.advancements.packs.HusbandryAdvancementsSD;
 import net.meander.subtlyd.client.gui.components.TooltipTutorials;
@@ -9,7 +10,6 @@ import net.meander.subtlyd.sounds.SoundEventsSD;
 import net.meander.subtlyd.stats.StatsSD;
 import net.meander.subtlyd.tags.BlockItemTagsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.entity.ai.attributes.AttributesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
@@ -38,7 +38,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
     }
 
     private void addMusic(TranslationBuilder translationBuilder, String musicId, String value) {
-        translationBuilder.add(UtilSD.NAMESPACE + ".music." + musicId, value);
+        translationBuilder.add(SharedConstantsSD.NAMESPACE + ".music." + musicId, value);
     }
 
     private void addGameRule(TranslationBuilder translationBuilder, GameRule<?> gameRule, String value) {
@@ -269,7 +269,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add("options.tutorials", "Tutorials");
         translationBuilder.add("options.tutorials.tooltip", "See tutorial toasts and item information in tooltips.");
 
-        translationBuilder.add("key.category."+ UtilSD.NAMESPACE + ".command_macros", "Command Macros");
+        translationBuilder.add("key.category."+ SharedConstantsSD.NAMESPACE + ".command_macros", "Command Macros");
         translationBuilder.add("key.command_macros.0", "Command Macro 0");
         translationBuilder.add("key.command_macros.1", "Command Macro 1");
         translationBuilder.add("key.command_macros.2", "Command Macro 2");
@@ -348,8 +348,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add(ItemsSD.GOLDEN_DAGGER, "Golden Dagger");
         translationBuilder.add(ItemsSD.LIGHT_STEW, "Light Stew");
         translationBuilder.add(ItemsSD.NETHERITE_DAGGER, "Netherite Dagger");
-        translationBuilder.add("item." + UtilSD.NAMESPACE + ".potion.long_potion", "Long %s");
-        translationBuilder.add("item." + UtilSD.NAMESPACE + ".potion.strong_potion", "Strong %s");
+        translationBuilder.add("item." + SharedConstantsSD.NAMESPACE + ".potion.long_potion", "Long %s");
+        translationBuilder.add("item." + SharedConstantsSD.NAMESPACE + ".potion.strong_potion", "Strong %s");
         translationBuilder.add(ItemsSD.POTTAGE, "Pottage");
         translationBuilder.add(ItemsSD.QUIVER, "Quiver");
         translationBuilder.add(ItemsSD.STONE_DAGGER, "Stone Dagger");

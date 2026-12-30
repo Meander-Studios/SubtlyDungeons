@@ -1,6 +1,6 @@
 package net.meander.subtlyd.world.level.block.entity;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
@@ -14,6 +14,6 @@ public class BlockEntityTypesSD {
     public static final BlockEntityType<DyeCauldronBlockEntity> DYE_CAULDRON = BlockEntityTypes.register(BlockEntityTypeIdsSD.DYE_CAULDRON, DyeCauldronBlockEntity::new, BlocksSD.DYE_CAULDRON);
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering block entity types...");
+        SharedConstantsSD.LOGGER.debug("Registering block entity types...");
     }
 }

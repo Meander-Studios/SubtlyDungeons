@@ -1,7 +1,7 @@
 package net.meander.subtlyd.stats;
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -16,7 +16,7 @@ public class StatsSD {
     public static final Identifier DAMAGE_BLOCKED_BY_WEAPON = makeCustomStat("damaged_blocked_by_weapon", StatFormatter.DIVIDE_BY_TEN);
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering statistics...");}
+        SharedConstantsSD.LOGGER.debug("Registering statistics...");}
 
     private static Identifier makeCustomStat(final String id, final StatFormatter formatter) {
         Identifier location = IdentifierSD.identifier(id);

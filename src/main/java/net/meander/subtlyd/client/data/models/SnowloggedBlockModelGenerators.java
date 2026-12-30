@@ -3,9 +3,9 @@ package net.meander.subtlyd.client.data.models;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.server.packs.VirtualResourceRegistry;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -511,7 +511,7 @@ public class SnowloggedBlockModelGenerators {
 
         VirtualResourceRegistry.registerResource(modelPath, json.toString());
 
-        return UtilSD.NAMESPACE + ":block/" + modelName;
+        return SharedConstantsSD.NAMESPACE + ":block/" + modelName;
     }
 
     private void addUnculledSnowLayers(JsonArray multipart) {
@@ -530,7 +530,7 @@ public class SnowloggedBlockModelGenerators {
                 modelName = "snow_height" + (index * 2) + "_unculled";
             }
 
-            model = UtilSD.NAMESPACE + ":block/" + modelName;
+            model = SharedConstantsSD.NAMESPACE + ":block/" + modelName;
 
             generateUnculledSnowModel(index, modelName);
             multipart.add(createPart(layerCondition, createApply(model, 0, false)));

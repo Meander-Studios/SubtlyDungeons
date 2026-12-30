@@ -1,12 +1,12 @@
 package net.meander.subtlyd.mixin.client.gui.screens.worldselection;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.client.gui.components.ThumbnailButton;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettingsScreen;
 import net.meander.subtlyd.resources.IdentifierSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.*;
@@ -77,9 +77,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
 
             rowHelper.addChild(new SpacerElement(createWorldScreen.width / 2 - (BUTTON_MIDDLE_X - (ROW_SPACING * 3)), 0));
             rowHelper.addChild(Button.builder(Component.translatable("selectWorld.create"), _ -> createWorldScreen.onCreate()).build());
-            rowHelper.addChild(new SpacerElement(createWorldScreen.width / 2 - (BUTTON_MIDDLE_X + (UtilSD.GUI_COMMON.BACK_BUTTON_WIDTH / 2) + (7 * ROW_SPACING)), 0));
+            rowHelper.addChild(new SpacerElement(createWorldScreen.width / 2 - (BUTTON_MIDDLE_X + (SharedConstantsSD.Gui.BACK_BUTTON_WIDTH / 2) + (7 * ROW_SPACING)), 0));
             rowHelper.addChild(Button.builder(CommonComponents.GUI_CANCEL, (_) -> createWorldScreen.popScreen())
-                    .width(UtilSD.GUI_COMMON.BACK_BUTTON_WIDTH)
+                    .width(SharedConstantsSD.Gui.BACK_BUTTON_WIDTH)
                     .build()
             );
             layout.visitWidgets((button) -> {

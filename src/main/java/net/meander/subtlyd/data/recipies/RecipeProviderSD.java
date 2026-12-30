@@ -3,8 +3,8 @@ package net.meander.subtlyd.data.recipies;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
 import net.minecraft.advancements.Advancement;
@@ -105,8 +105,8 @@ public class RecipeProviderSD extends FabricRecipeProvider {
 
                 BlockFamilies.getAllFamilies()
                         .filter(family -> {
-                            boolean hasCustomBaseBlock = BuiltInRegistries.BLOCK.getKey(family.getBaseBlock()).getNamespace().equals(UtilSD.NAMESPACE);
-                            boolean hasCustomVariant = family.getVariants().values().stream().anyMatch(variant -> BuiltInRegistries.BLOCK.getKey(variant).getNamespace().equals(UtilSD.NAMESPACE));
+                            boolean hasCustomBaseBlock = BuiltInRegistries.BLOCK.getKey(family.getBaseBlock()).getNamespace().equals(SharedConstantsSD.NAMESPACE);
+                            boolean hasCustomVariant = family.getVariants().values().stream().anyMatch(variant -> BuiltInRegistries.BLOCK.getKey(variant).getNamespace().equals(SharedConstantsSD.NAMESPACE));
 
                             return hasCustomBaseBlock || hasCustomVariant;
                         }).forEach(family -> generateRecipes(family, FeatureFlagSet.of(FeatureFlags.VANILLA)));

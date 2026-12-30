@@ -4,7 +4,7 @@ import com.mojang.datafixers.DataFix;
 import com.mojang.datafixers.TypeRewriteRule;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.Type;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.minecraft.util.datafix.fixes.References;
 
 import java.util.Optional;
@@ -24,7 +24,7 @@ public class TentEntityColorComponentFix extends DataFix {
 
             if (idOpt.isPresent()) {
                 String oldId = idOpt.get();
-                String prefix = UtilSD.NAMESPACE + ":";
+                String prefix = SharedConstantsSD.NAMESPACE + ":";
                 String suffix = "_tent_entity";
 
                 if (oldId.startsWith(prefix) && oldId.endsWith(suffix)) {

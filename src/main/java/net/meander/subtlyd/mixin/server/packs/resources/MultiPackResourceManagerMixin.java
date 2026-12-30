@@ -1,10 +1,10 @@
 package net.meander.subtlyd.mixin.server.packs.resources;
 
 import com.llamalad7.mixinextras.sugar.Local;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.server.packs.SafeModePackResources;
 import net.meander.subtlyd.server.packs.VirtualResourceRegistry;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
@@ -23,7 +23,7 @@ public class MultiPackResourceManagerMixin {
 
         if (EarlyReader.serverSafeMode()) {
             for (PackResources pack : packs) {
-                if (!pack.packId().equals(UtilSD.NAMESPACE)) {
+                if (!pack.packId().equals(SharedConstantsSD.NAMESPACE)) {
                     modified.add(pack);
                 } else if (type == PackType.CLIENT_RESOURCES) {
                     modified.add(new SafeModePackResources(pack));

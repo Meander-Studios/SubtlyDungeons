@@ -1,6 +1,6 @@
 package net.meander.subtlyd.server.packs;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;
@@ -22,7 +22,7 @@ public final class SafeModePackResources implements PackResources {
     }
 
     private static boolean isHidden(PackType type, Identifier id) {
-        if (type == PackType.CLIENT_RESOURCES && id.getNamespace().equals(UtilSD.NAMESPACE)) {
+        if (type == PackType.CLIENT_RESOURCES && id.getNamespace().equals(SharedConstantsSD.NAMESPACE)) {
             return HIDDEN_DIRECTORIES.stream().anyMatch(directory -> id.getPath().startsWith(directory + "/"));
         }
 

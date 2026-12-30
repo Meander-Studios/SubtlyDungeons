@@ -1,9 +1,9 @@
 package net.meander.subtlyd.client.camera.shake;
 
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.core.registries.RegistriesSD;
 import net.meander.subtlyd.resources.IdentifierSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.resources.ResourceKey;
 
 public class CameraShakeEvents {
@@ -28,7 +28,7 @@ public class CameraShakeEvents {
     }
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering camera shake events...");
+        SharedConstantsSD.LOGGER.debug("Registering camera shake events...");
         DynamicRegistries.registerSynced(RegistriesSD.CAMERA_SHAKE_EVENT, CameraShakeEvent.CODEC);
     }
 }

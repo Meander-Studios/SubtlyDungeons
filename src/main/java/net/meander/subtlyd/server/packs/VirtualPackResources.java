@@ -1,6 +1,6 @@
 package net.meander.subtlyd.server.packs;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
@@ -17,7 +17,7 @@ import java.util.Set;
 
 class VirtualPackResources implements PackResources {
     private final PackLocationInfo LOCATION = new PackLocationInfo(
-            UtilSD.NAMESPACE + "_virtual_pack",
+            SharedConstantsSD.NAMESPACE + "_virtual_pack",
             Component.literal("Virtual Pack"),
             PackSource.BUILT_IN,
             Optional.empty()
@@ -51,7 +51,7 @@ class VirtualPackResources implements PackResources {
 
     @Override
     public Set<String> getNamespaces(PackType type) {
-        return Set.of(UtilSD.NAMESPACE, "minecraft");
+        return Set.of(SharedConstantsSD.NAMESPACE, "minecraft");
     }
 
     @Override

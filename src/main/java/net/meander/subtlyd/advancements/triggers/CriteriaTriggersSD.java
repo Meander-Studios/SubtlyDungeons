@@ -1,6 +1,6 @@
 package net.meander.subtlyd.advancements.triggers;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,7 +14,7 @@ public class CriteriaTriggersSD {
     public static final ConstructConduitTrigger CONSTRUCT_CONDUIT = register("construct_conduit", new ConstructConduitTrigger());
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering criteria triggers...");}
+        SharedConstantsSD.LOGGER.debug("Registering criteria triggers...");}
 
     public static <T extends CriterionTrigger<?>> T register(final String name, final T criterion) {
         return Registry.register(BuiltInRegistries.TRIGGER_TYPES, name, criterion);

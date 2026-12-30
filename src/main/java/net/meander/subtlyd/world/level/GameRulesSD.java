@@ -1,8 +1,8 @@
 package net.meander.subtlyd.world.level;
 
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
@@ -19,7 +19,7 @@ public class GameRulesSD {
     public static final GameRule<Boolean> INVISIBLE_ARMOR = registerBoolean("invisible_armor", GameRuleCategory.PLAYER, false);
 
     public static void registration() {
-        UtilSD.LOGGER.debug("Registering game rules...");}
+        SharedConstantsSD.LOGGER.debug("Registering game rules...");}
 
     private static GameRule<Boolean> registerBoolean(final String id, final GameRuleCategory category, final boolean defaultValue) {
         return GameRules.registerBoolean(IdentifierSD.identifier(id).toString(), category, defaultValue);

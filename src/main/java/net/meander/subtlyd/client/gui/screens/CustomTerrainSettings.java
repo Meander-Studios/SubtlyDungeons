@@ -7,8 +7,8 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.util.MthSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -124,7 +124,7 @@ public class CustomTerrainSettings {
 
             Files.writeString(worldRoot.resolve(DATA_FILE), PRETTY_GSON.toJson(encodedData));
         } catch (Exception e) {
-            UtilSD.LOGGER.error("Error saving custom terrain settings to file: {}", e.getMessage());
+            SharedConstantsSD.LOGGER.error("Error saving custom terrain settings to file: {}", e.getMessage());
         }
     }
 
@@ -141,7 +141,7 @@ public class CustomTerrainSettings {
                 applyTerrainData(data);
             }
         } catch (Exception e) {
-            UtilSD.LOGGER.error("Error loading custom terrain settings from file: {}", e.getMessage());
+            SharedConstantsSD.LOGGER.error("Error loading custom terrain settings from file: {}", e.getMessage());
         }
     }
 }

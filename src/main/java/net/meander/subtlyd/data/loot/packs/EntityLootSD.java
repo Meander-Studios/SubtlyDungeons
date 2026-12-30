@@ -2,7 +2,7 @@ package net.meander.subtlyd.data.loot.packs;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.predicates.LocationPredicate;
@@ -117,7 +117,7 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                 modify(registry, getLootTable(EntityTypes.TRADER_LLAMA), EntityLootSD.Modified::bonusLeather);
                 modify(registry, getLootTable(EntityTypes.STRAY), table -> freezingArrow(table, provider));
             } catch (Exception e) {
-                UtilSD.LOGGER.error("Failed to register entity loot table {}", e.getMessage());
+                SharedConstantsSD.LOGGER.error("Failed to register entity loot table {}", e.getMessage());
             }
         }
 
@@ -143,7 +143,7 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                     }
                 }
             } catch (Exception e) {
-                UtilSD.LOGGER.error("Failed to inspect loot pool entries: {}", e.getMessage());
+                SharedConstantsSD.LOGGER.error("Failed to inspect loot pool entries: {}", e.getMessage());
             }
 
             return false;

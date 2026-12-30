@@ -1,13 +1,13 @@
 package net.meander.subtlyd.resources;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.minecraft.resources.Identifier;
 
 import java.util.function.Predicate;
 
 public class IdentifierSD {
     public static Identifier identifier(String string) {
-        return Identifier.fromNamespaceAndPath(UtilSD.NAMESPACE, string);
+        return Identifier.fromNamespaceAndPath(SharedConstantsSD.NAMESPACE, string);
     }
 
     public static Identifier commandFallback(Identifier id, Predicate<Identifier> exists) {

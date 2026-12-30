@@ -1,14 +1,14 @@
 package net.meander.subtlyd.mixin;
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
-import net.meander.subtlyd.util.UtilSD;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 
 import java.util.List;
 import java.util.Set;
 
 public final class ServerSafeMode implements IMixinConfigPlugin {
-    private static final String MIXIN_ROOT = "net.meander." + UtilSD.NAMESPACE + ".mixin.";
+    private static final String MIXIN_ROOT = "net.meander." + SharedConstantsSD.NAMESPACE + ".mixin.";
     private static final Set<String> ALLOWED_MIXINS = Set.of(
             "client.GraphicsPresetMixin",
             "client.KeyboardHandlerMixin",

@@ -1,5 +1,6 @@
 package net.meander.subtlyd.client.camera;
 
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.network.protocol.CameraPacketPayload;
 import net.meander.subtlyd.network.protocol.CameraPacketPayload.*;
 import net.minecraft.client.CameraType;
@@ -12,27 +13,22 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 
 public class CameraDirector {
-    private static final float MILLIS_PER_SECOND = 1000.0F;
     private static final float MIN_FADE_SECONDS = 0.5F;
-
-    private static ClientLevel level;
-    private static CameraType previousType;
-    private static Pose last = new Pose(Vec3.ZERO, 0.0F, 0.0F);
-
-    private static Set free;
-    private static Pose from = last;
-    private static Pose goal = last;
-    private static long moveStart;
-    private static LookAt target;
     private static int attachedId = CameraPacketPayload.NO_ENTITY;
-
-    private static Fade fade;
+    private static long moveStart;
     private static long fadeStart;
-
-    private static Fov fov;
+    private static long fovStart;
     private static Float fovFrom;
     private static Float lastFov;
-    private static long fovStart;
+    private static CameraType previousType;
+    private static Set free;
+    private static LookAt target;
+    private static Fade fade;
+    private static Fov fov;
+    private static ClientLevel level;
+    private static Pose last = new Pose(Vec3.ZERO, 0.0F, 0.0F);
+    private static Pose from = last;
+    private static Pose goal = last;
 
     public record Pose(Vec3 position, float yRot, float xRot) {
 
@@ -166,7 +162,7 @@ public class CameraDirector {
         float progress = 1.0F;
 
         if (timing.seconds() > 0.0F) {
-            float linear = Math.min((Util.getMillis() - start) / (timing.seconds() * MILLIS_PER_SECOND), 1.0F);
+            float linear = Math.min((Util.getMillis() - start) / (timing.seconds() * SharedConstantsSD.MILLIS_PER_SECOND), 1.0F);
             progress = timing.type().apply(linear);
         }
 
@@ -189,7 +185,7 @@ public class CameraDirector {
         int color = 0;
 
         if (fade != null) {
-            float time = (Util.getMillis() - fadeStart) / MILLIS_PER_SECOND;
+            float time = (Util.getMillis() - fadeStart) / SharedConstantsSD.MILLIS_PER_SECOND;
             float hold = Math.max(fade.hold(), MIN_FADE_SECONDS - fade.fadeIn() - fade.fadeOut());
             float fadeOutStart = fade.fadeIn() + hold;
             float alpha = 1.0F;

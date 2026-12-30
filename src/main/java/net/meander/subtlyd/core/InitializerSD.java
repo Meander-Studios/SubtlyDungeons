@@ -1,6 +1,7 @@
 package net.meander.subtlyd.core;
 
 import net.fabricmc.api.ModInitializer;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.advancements.triggers.CriteriaTriggersSD;
 import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.commands.CommandsSD;
@@ -11,7 +12,6 @@ import net.meander.subtlyd.data.worldgen.WorldGeneratorSD;
 import net.meander.subtlyd.network.PacketNetworking;
 import net.meander.subtlyd.network.syncher.EntityDataAccessors;
 import net.meander.subtlyd.stats.StatsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.effect.MobEffectsSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentEffectComponentsSD;
@@ -50,14 +50,14 @@ public class InitializerSD implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        UtilSD.LOGGER.info("Initializing Subtly Dungeons");
+        SharedConstantsSD.LOGGER.info("Initializing Subtly Dungeons");
 
         if (!EarlyReader.serverSafeMode()) {
             server();
             gameplay();
             level();
         } else {
-            UtilSD.LOGGER.info("Enabled Server-Safe mode");
+            SharedConstantsSD.LOGGER.info("Enabled Server-Safe mode");
         }
     }
 }

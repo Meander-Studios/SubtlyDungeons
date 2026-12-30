@@ -8,6 +8,7 @@ import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
+import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
 import net.meander.subtlyd.data.worldgen.features.FeatureUtilsSD;
 import net.meander.subtlyd.data.worldgen.placement.AquaticPlacementsSD;
@@ -15,7 +16,6 @@ import net.meander.subtlyd.data.worldgen.placement.MiscOverworldPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.VegetationPlacementsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.BiomeTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.entity.SpawnPlacementsSD;
 import net.minecraft.SharedConstants;
@@ -435,7 +435,7 @@ public class WorldGeneratorSD implements DataProvider {
             )));
             modifyTrees(provider, packRoot, ops);
         } catch (Exception e) {
-            UtilSD.LOGGER.error("Failed to generate dynamic datapack at runtime: {}", e.getMessage());
+            SharedConstantsSD.LOGGER.error("Failed to generate dynamic datapack at runtime: {}", e.getMessage());
         }
     }
 
@@ -478,7 +478,7 @@ public class WorldGeneratorSD implements DataProvider {
             futures.add(DataProvider.saveStable(cache, offset, offsetPath));
             modifyTrees(provider, outputFolder, ops, cache, futures);
         } catch (Exception e) {
-            UtilSD.LOGGER.error("Failed to execute datagen tasks: {}", e.getMessage());
+            SharedConstantsSD.LOGGER.error("Failed to execute datagen tasks: {}", e.getMessage());
         }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
@@ -495,7 +495,7 @@ public class WorldGeneratorSD implements DataProvider {
         private static final Vector3f FOG_COLOR_SOGGY = ARGB.vector3fFromRGB24(0xCAE8E6);
 
         public static void run() {
-            UtilSD.LOGGER.debug("Modifying world generation...");
+            SharedConstantsSD.LOGGER.debug("Modifying world generation...");
             FeatureUtilsSD.registration();
             SpawnPlacementsSD.registration();
             modifyFog();
