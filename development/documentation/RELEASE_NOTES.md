@@ -1,4 +1,8 @@
-# [Hotfix 6.2.2] - 12/22/26
+# [Hotfix 6.3] - UNRELEASED
+
+## Changes
+- Changed sleep overlay to be darker
+
 ## Bug Fixes & Optimizations
 - Fixed snowy Leaves Sodium incompatibility
 - Improved snowy Leaves performance
