@@ -1,4 +1,4 @@
-package net.meander.subtlyd.mixin.common.server;
+package net.meander.subtlyd.mixin.server;
 
 import net.meander.subtlyd.data.loot.packs.ChestLootSD;
 import net.meander.subtlyd.data.loot.packs.EntityLootSD;

@@ -1,4 +1,4 @@
-package net.meander.subtlyd.mixin.common.server.packs.resources;
+package net.meander.subtlyd.mixin.server.packs.resources;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.meander.subtlyd.client.EarlyReader;

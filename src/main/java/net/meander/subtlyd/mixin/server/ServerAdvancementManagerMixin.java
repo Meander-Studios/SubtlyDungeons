@@ -1,4 +1,4 @@
-package net.meander.subtlyd.mixin.common.server;
+package net.meander.subtlyd.mixin.server;
 
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;

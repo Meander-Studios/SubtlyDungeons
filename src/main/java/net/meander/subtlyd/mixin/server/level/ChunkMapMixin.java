@@ -1,5 +1,5 @@
 
-package net.meander.subtlyd.mixin.common.server.level;
+package net.meander.subtlyd.mixin.server.level;
 
 import net.meander.subtlyd.datafix.DataFixersSD;
 import net.meander.subtlyd.nbt.NbtUtilsSD;

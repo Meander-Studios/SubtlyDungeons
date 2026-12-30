@@ -1,4 +1,4 @@
-package net.meander.subtlyd.mixin.common.server.level;
+package net.meander.subtlyd.mixin.server.level;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import net.meander.subtlyd.world.level.block.state.BlockStateSD;
