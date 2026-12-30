@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.meander.subtlyd.client.ShieldIndicatorStatus;
+import net.meander.subtlyd.client.camera.CameraDirector;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
 import net.minecraft.client.AttackIndicatorStatus;
@@ -172,6 +173,19 @@ public abstract class HudMixin {
                 }
             }
         }
+    }
+
+    @Inject(
+            method = "extractRenderState",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/gui/Hud;extractSleepOverlay(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V",
+                    shift = At.Shift.AFTER
+            )
+    )
+    private void extractCameraFade(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        graphics.nextStratum();
+        graphics.fill(0, 0, graphics.guiWidth(), graphics.guiHeight(), CameraDirector.fadeColor());
     }
 
     @ModifyArg(

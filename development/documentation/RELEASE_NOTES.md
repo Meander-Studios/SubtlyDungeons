@@ -1,5 +1,7 @@
 # [Hotfix 6.3] - UNRELEASED
 ### Commands
+- Added `/camera` command
+    - Has full parity with the Bedrock Edition command
 - Added Sunrise Time Marker
 - Added Sunset Time Marker
 

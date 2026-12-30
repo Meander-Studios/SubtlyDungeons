@@ -287,7 +287,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add("inventory.armor_visible", "Armor visible");
 
         addGameRule(translationBuilder, GameRulesSD.ARROW_ARSON, "Allow flaming arrow griefing");
-        addGameRuleDesc(translationBuilder, GameRulesSD.ARROW_ARSON, "If enabled, flaming arrows can set fire to their environment");
+        addGameRuleDesc(translationBuilder, GameRulesSD.ARROW_ARSON, "If enabled, flaming arrows can set fire to their environment.");
         addGameRule(translationBuilder, GameRulesSD.ADVANCED_MOBS, "Advanced mob behavior");
         addGameRuleDesc(translationBuilder, GameRulesSD.ADVANCED_MOBS, "Allows advanced mob behaviors (including nocturnal hunting, flock panicking, etc.)");
         addGameRule(translationBuilder, GameRulesSD.BLADE_CLASH_WINDOW, "Blade clash window");
@@ -295,7 +295,7 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         addGameRule(translationBuilder, GameRulesSD.HARSH_ENVIRONMENTS, "Harsh environments");
         addGameRuleDesc(translationBuilder, GameRulesSD.HARSH_ENVIRONMENTS, "Certain environments become hazardous to players without proper equipment.");
         addGameRule(translationBuilder, GameRulesSD.INVISIBLE_ARMOR, "Invisible armor");
-        addGameRuleDesc(translationBuilder, GameRulesSD.INVISIBLE_ARMOR, "Let players hide their equipped armor from the inventory screen");
+        addGameRuleDesc(translationBuilder, GameRulesSD.INVISIBLE_ARMOR, "Let players hide their equipped armor from the inventory screen.");
 
         translationBuilder.add("multiplayer.stopSleeping", "Stop Sleeping");
 
@@ -307,6 +307,8 @@ public class LanguageProviderSD extends FabricLanguageProvider {
         translationBuilder.add("commands.camerashake.success.add.single", "Applying camera shake to %s");
         translationBuilder.add("commands.camerashake.success.stop.multiple", "Stopping camera shake for %s players");
         translationBuilder.add("commands.camerashake.success.stop.single", "Stopping camera shake for %s");
+        translationBuilder.add("commands.subtlyd.camera.success", "Altered camera for %s players");
+        translationBuilder.add("commands.subtlyd.camera.unknown_easing", "Unknown easing type");
     }
 
     private void enchantments(TranslationBuilder translationBuilder) {

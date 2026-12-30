@@ -10,7 +10,10 @@ import net.minecraft.commands.Commands;
 public class CommandsSD {
     public static void registration() {
         UtilSD.LOGGER.debug("Registering commands...");
-        CommandRegistrationCallback.EVENT.register(((dispatcher, _, _) -> CameraShakeCommand.register(dispatcher)));
+        CommandRegistrationCallback.EVENT.register(((dispatcher, _, _) -> {
+            CameraShakeCommand.register(dispatcher);
+            CameraCommand.register(dispatcher);
+        }));
     }
 
     public static void load() {
