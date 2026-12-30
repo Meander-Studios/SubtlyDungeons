@@ -111,6 +111,9 @@ public class TitleScreenMixin extends Screen {
             Options options = Minecraft.getInstance().options;
 
             playerState.isCrouching = false;
+            playerState.isVisuallySwimming = false;
+            playerState.isFallFlying = false;
+            playerState.isUsingItem = false;
             playerState.skin = skinLookup.get();
             playerState.showHat = options.isModelPartEnabled(PlayerModelPart.HAT);
             playerState.showJacket = options.isModelPartEnabled(PlayerModelPart.JACKET);
