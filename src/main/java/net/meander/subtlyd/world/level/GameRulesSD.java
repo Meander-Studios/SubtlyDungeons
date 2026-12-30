@@ -1,6 +1,7 @@
 package net.meander.subtlyd.world.level;
 
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.world.flag.FeatureFlagSet;
 import net.minecraft.world.level.gamerules.GameRule;
@@ -21,7 +22,7 @@ public class GameRulesSD {
         UtilSD.LOGGER.debug("Registering game rules...");}
 
     private static GameRule<Boolean> registerBoolean(final String id, final GameRuleCategory category, final boolean defaultValue) {
-        return GameRules.registerBoolean(UtilSD.identifier(id).toString(), category, defaultValue);
+        return GameRules.registerBoolean(IdentifierSD.identifier(id).toString(), category, defaultValue);
     }
 
     private static GameRule<Integer> registerInteger(final String id, final GameRuleCategory category, final int defaultValue, final int min) {
@@ -29,6 +30,6 @@ public class GameRulesSD {
     }
 
     private static GameRule<Integer> registerInteger(final String id, final GameRuleCategory category, final int defaultValue, final int min, final int max) {
-        return GameRules.registerInteger(UtilSD.identifier(id).toString(), category, defaultValue, min, max, FeatureFlagSet.of());
+        return GameRules.registerInteger(IdentifierSD.identifier(id).toString(), category, defaultValue, min, max, FeatureFlagSet.of());
     }
 }

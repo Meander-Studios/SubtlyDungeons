@@ -4,7 +4,7 @@ import com.google.gson.JsonElement;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -103,17 +103,17 @@ public class PotionModelGeneratorsSD implements DataProvider {
                 TextureModel model = new TextureModel(
                         generatedParent,
                         Map.of(
-                                TextureSlot.LAYER0.getId(), UtilSD.identifier("item/potion/" + archetype.replace("_bottle", "_overlay")),
-                                TextureSlot.LAYER1.getId(), UtilSD.identifier("item/potion/" + fileName)
+                                TextureSlot.LAYER0.getId(), IdentifierSD.identifier("item/potion/" + archetype.replace("_bottle", "_overlay")),
+                                TextureSlot.LAYER1.getId(), IdentifierSD.identifier("item/potion/" + fileName)
                         )
                 );
 
-                ItemDef<SimpleModel> itemDef = new ItemDef<>(new SimpleModel(modelType, UtilSD.identifier("item/potion/" + fileName), List.of(new Tint(potionTint, 16253176))));
+                ItemDef<SimpleModel> itemDef = new ItemDef<>(new SimpleModel(modelType, IdentifierSD.identifier("item/potion/" + fileName), List.of(new Tint(potionTint, 16253176))));
 
-                Path modelFilePath = modelsPath.json(UtilSD.identifier(fileName));
+                Path modelFilePath = modelsPath.json(IdentifierSD.identifier(fileName));
                 futures.add(DataProvider.saveStable(writer, TextureModel.CODEC.encodeStart(JsonOps.INSTANCE, model).getOrThrow(IllegalStateException::new), modelFilePath));
 
-                Path itemFilePath = itemsPath.json(UtilSD.identifier(fileName));
+                Path itemFilePath = itemsPath.json(IdentifierSD.identifier(fileName));
                 futures.add(DataProvider.saveStable(writer, ItemDef.codec(SimpleModel.CODEC).encodeStart(JsonOps.INSTANCE, itemDef).getOrThrow(IllegalStateException::new), itemFilePath));
             }
         }

@@ -1,6 +1,6 @@
 package net.meander.subtlyd.client.gui.components;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -14,12 +14,12 @@ import net.minecraft.resources.Identifier;
 public final class InvisibleArmorButton extends AbstractButton {
     public boolean isArmorHidden;
     private static final WidgetSprites HIDDEN_SPRITES = new WidgetSprites(
-            UtilSD.identifier("armor_hidden"),
-            UtilSD.identifier("armor_hidden_highlighted")
+            IdentifierSD.identifier("armor_hidden"),
+            IdentifierSD.identifier("armor_hidden_highlighted")
     );
     private static final WidgetSprites VISIBLE_SPRITES = new WidgetSprites(
-            UtilSD.identifier("armor_visible"),
-            UtilSD.identifier("armor_visible_highlighted")
+            IdentifierSD.identifier("armor_visible"),
+            IdentifierSD.identifier("armor_visible_highlighted")
     );
     private final Runnable onToggle;
 

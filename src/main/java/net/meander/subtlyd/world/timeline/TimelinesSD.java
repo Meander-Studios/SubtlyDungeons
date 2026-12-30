@@ -1,6 +1,6 @@
 package net.meander.subtlyd.world.timeline;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.world.clock.ClockTimeMarkersSD;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
@@ -13,7 +13,7 @@ import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.timeline.Timeline;
 
 public interface TimelinesSD {
-    ResourceKey<Timeline> TIME_MARKERS = ResourceKey.create(Registries.TIMELINE, UtilSD.identifier("time_markers"));
+    ResourceKey<Timeline> TIME_MARKERS = ResourceKey.create(Registries.TIMELINE, IdentifierSD.identifier("time_markers"));
 
     static void bootstrap(final BootstrapContext<Timeline> context) {
         HolderGetter<WorldClock> clocks = context.lookup(Registries.WORLD_CLOCK);

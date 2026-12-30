@@ -2,7 +2,7 @@ package net.meander.subtlyd.mixin.client.renderer.entity.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.meander.subtlyd.client.renderer.entity.state.UndeadRenderStateSD;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.DrownedOuterLayer;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class DrownedOuterLayerMixin {
     private static final Identifier DROWNED_OUTER_LAYER_LOCATION = Identifier.withDefaultNamespace("textures/entity/zombie/drowned_outer_layer.png");
     private static final Identifier GURGLE_OUTER_LAYER_LOCATION = Identifier.withDefaultNamespace("textures/entity/zombie/drowned_outer_layer_baby.png");
-    private static final Identifier DROWNED_LEADER_OUTER_LAYER_LOCATION = UtilSD.identifier("textures/entity/zombie/drowned_leader_outer_layer.png");
-    private static final Identifier GURGLE_LEADER_OUTER_LAYER_LOCATION = UtilSD.identifier("textures/entity/zombie/drowned_leader_outer_layer_baby.png");
+    private static final Identifier DROWNED_LEADER_OUTER_LAYER_LOCATION = IdentifierSD.identifier("textures/entity/zombie/drowned_leader_outer_layer.png");
+    private static final Identifier GURGLE_LEADER_OUTER_LAYER_LOCATION = IdentifierSD.identifier("textures/entity/zombie/drowned_leader_outer_layer_baby.png");
     private Identifier layerLocation;
 
     @Inject(method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/ZombieRenderState;FF)V", at = @At("HEAD"))

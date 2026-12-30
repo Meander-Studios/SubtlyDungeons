@@ -1,6 +1,6 @@
 package net.meander.subtlyd.client.gui.components.debug;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.components.debug.DebugEntryNoop;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
@@ -15,7 +15,7 @@ public class DebugScreenEntriesSD {
     public static final ResourceKey<DebugScreenEntry> VISUALIZE_ENTITY_OCCLUSION = key("vizualize_entity_occlusion");
 
     private static ResourceKey<DebugScreenEntry> key(final String name) {
-        return ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, UtilSD.identifier(name));
+        return ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, IdentifierSD.identifier(name));
     }
 
     public static DebugScreenEntry bootstrap(final Registry<DebugScreenEntry> registry) {

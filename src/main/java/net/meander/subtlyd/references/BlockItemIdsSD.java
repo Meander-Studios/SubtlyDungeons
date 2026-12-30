@@ -1,6 +1,6 @@
 package net.meander.subtlyd.references;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.ColorCollection;
@@ -109,7 +109,7 @@ public class BlockItemIdsSD {
     public static final ColorCollection<BlockItemId> DYED_TERRACOTTA_SLAB = createSimpleColored("terracotta_slab");
 
     private static BlockItemId create(final String name) {
-        Identifier id = UtilSD.identifier(name);
+        Identifier id = IdentifierSD.identifier(name);
 
         return BlockItemId.create(id, id);
     }

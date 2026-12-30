@@ -1,6 +1,6 @@
 package net.meander.subtlyd.tags;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -30,7 +30,7 @@ public class ItemTagsSD {
     public static final TagKey<Item> CAULDRON_DYEABLE = bind("cauldron_dyeable");
 
     private static TagKey<Item> bind(String name) {
-        return TagKey.create(Registries.ITEM, UtilSD.identifier(name));
+        return TagKey.create(Registries.ITEM, IdentifierSD.identifier(name));
     }
 
     /**

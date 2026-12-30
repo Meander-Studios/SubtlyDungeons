@@ -1,6 +1,6 @@
 package net.meander.subtlyd.client.renderer.block;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
@@ -36,7 +36,7 @@ public class SnowyLeavesBlockRenderer {
     );
 
     public static Identifier snowyTexture(final Block block) {
-        return UtilSD.identifier("block/" + BuiltInRegistries.BLOCK.getKey(block).getPath() + "_snowy");
+        return IdentifierSD.identifier("block/" + BuiltInRegistries.BLOCK.getKey(block).getPath() + "_snowy");
     }
 
     public static int stage(final BlockAndTintGetter level, final BlockPos pos) {

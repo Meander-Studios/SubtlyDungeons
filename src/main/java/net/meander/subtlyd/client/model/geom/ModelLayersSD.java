@@ -1,7 +1,7 @@
 package net.meander.subtlyd.client.model.geom;
 
 import com.google.common.collect.Sets;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.ArmorModelSet;
@@ -25,7 +25,7 @@ public class ModelLayersSD {
     }
 
     private static ModelLayerLocation register(String path, String layer) {
-        ModelLayerLocation location = new ModelLayerLocation(UtilSD.identifier(path), layer);
+        ModelLayerLocation location = new ModelLayerLocation(IdentifierSD.identifier(path), layer);
 
         if (!ALL_MODELS.add(location)) {
             throw new IllegalStateException("Duplicate model layer registration for " + location);

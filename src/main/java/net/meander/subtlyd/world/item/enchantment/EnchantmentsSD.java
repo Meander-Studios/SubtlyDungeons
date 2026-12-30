@@ -1,5 +1,6 @@
 package net.meander.subtlyd.world.item.enchantment;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.DamageTypeTagsSD;
 import net.meander.subtlyd.tags.EnchantmentTagsSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
@@ -41,13 +42,13 @@ import net.minecraft.world.level.storage.loot.predicates.MatchTool;
  * @see net.minecraft.world.item.enchantment.Enchantments
  */
 public class EnchantmentsSD {
-    public static final ResourceKey<Enchantment> OCCULT_PROTECTION = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("occult_protection"));
-    public static final ResourceKey<Enchantment> ABRADING_CURSE = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("abrading_curse"));
-    public static final ResourceKey<Enchantment> GLYPH_AFFINITY = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("glyph_affinity"));
-    public static final ResourceKey<Enchantment> ILLAGERS_BANE = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("illagers_bane"));
-    public static final ResourceKey<Enchantment> ENERVATION = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("enervation"));
-    public static final ResourceKey<Enchantment> CLEAVING = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("cleaving"));
-    public static final ResourceKey<Enchantment> NAUTICAL = ResourceKey.create(Registries.ENCHANTMENT, UtilSD.identifier("nautical"));
+    public static final ResourceKey<Enchantment> OCCULT_PROTECTION = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("occult_protection"));
+    public static final ResourceKey<Enchantment> ABRADING_CURSE = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("abrading_curse"));
+    public static final ResourceKey<Enchantment> GLYPH_AFFINITY = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("glyph_affinity"));
+    public static final ResourceKey<Enchantment> ILLAGERS_BANE = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("illagers_bane"));
+    public static final ResourceKey<Enchantment> ENERVATION = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("enervation"));
+    public static final ResourceKey<Enchantment> CLEAVING = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("cleaving"));
+    public static final ResourceKey<Enchantment> NAUTICAL = ResourceKey.create(Registries.ENCHANTMENT, IdentifierSD.identifier("nautical"));
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
         HolderGetter<Item> items = context.lookup(Registries.ITEM);

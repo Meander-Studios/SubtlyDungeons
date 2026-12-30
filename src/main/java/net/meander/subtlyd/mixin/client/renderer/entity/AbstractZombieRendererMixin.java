@@ -2,7 +2,7 @@ package net.meander.subtlyd.mixin.client.renderer.entity;
 
 import net.meander.subtlyd.client.renderer.entity.state.UndeadRenderStateSD;
 import net.meander.subtlyd.network.syncher.EntityDataAccessors;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.renderer.entity.AbstractZombieRenderer;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractZombieRenderer.class)
 public class AbstractZombieRendererMixin <T extends Zombie, S extends ZombieRenderState> {
-    private final Identifier ZOMBIE_LEADER_LOCATION = UtilSD.identifier("textures/entity/zombie/zombie_leader.png");
-    private final Identifier BABY_ZOMBIE_LEADER_LOCATION = UtilSD.identifier("textures/entity/zombie/zombie_leader_baby.png");
+    private final Identifier ZOMBIE_LEADER_LOCATION = IdentifierSD.identifier("textures/entity/zombie/zombie_leader.png");
+    private final Identifier BABY_ZOMBIE_LEADER_LOCATION = IdentifierSD.identifier("textures/entity/zombie/zombie_leader_baby.png");
 
     @Inject(method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/ZombieRenderState;)Lnet/minecraft/resources/Identifier;", at = @At("RETURN"), cancellable = true)
     private void modifyLeaderTexture(ZombieRenderState state, CallbackInfoReturnable<Identifier> cir) {

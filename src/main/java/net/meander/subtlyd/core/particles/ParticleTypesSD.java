@@ -1,6 +1,7 @@
 package net.meander.subtlyd.core.particles;
 
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,6 +19,6 @@ public class ParticleTypesSD {
         UtilSD.LOGGER.debug("Registering server-side particle data...");}
 
     private static SimpleParticleType register(final String name, final boolean overrideLimiter) {
-        return Registry.register(BuiltInRegistries.PARTICLE_TYPE, UtilSD.identifier(name), FabricParticleTypes.simple(overrideLimiter));
+        return Registry.register(BuiltInRegistries.PARTICLE_TYPE, IdentifierSD.identifier(name), FabricParticleTypes.simple(overrideLimiter));
     }
 }

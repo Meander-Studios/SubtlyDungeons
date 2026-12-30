@@ -5,6 +5,7 @@ import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.client.gui.components.ThumbnailButton;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettingsScreen;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -151,9 +152,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                                         uiState.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL);
                                     }
                                 },
-                                UtilSD.identifier("textures/gui/sprites/widget/game_mode/survival.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/game_mode/survival_highlighted.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/game_mode/survival_locked.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/game_mode/survival.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/game_mode/survival_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/game_mode/survival_locked.png"),
                                 GAME_MODE_BUTTON_TEXTURE_WIDTH, GAME_MODE_BUTTON_TEXTURE_HEIGHT
                         ).build()
                 );
@@ -169,9 +170,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                                     uiState.setGameMode(WorldCreationUiState.SelectedGameMode.CREATIVE);
                                     uiState.setAllowCommands(true);
                                 },
-                                UtilSD.identifier("textures/gui/sprites/widget/game_mode/creative.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/game_mode/creative_highlighted.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/game_mode/creative_disabled.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/game_mode/creative.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/game_mode/creative_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/game_mode/creative_disabled.png"),
                                 GAME_MODE_BUTTON_TEXTURE_WIDTH, GAME_MODE_BUTTON_TEXTURE_HEIGHT
                         ).build()
                 );
@@ -212,9 +213,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                         ThumbnailButton.builder(
                                 Component.translatable("options.difficulty.peaceful"),
                                 _ -> uiState.setDifficulty(Difficulty.PEACEFUL),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/peaceful.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/peaceful_highlighted.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/peaceful_locked.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/peaceful.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/peaceful_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/peaceful_locked.png"),
                                 DIFFICULTY_BUTTON_TEXTURE_WIDTH, DIFFICULTY_BUTTON_TEXTURE_HEIGHT
                         ).build()
                 );
@@ -227,9 +228,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                         ThumbnailButton.builder(
                                 Component.translatable("options.difficulty.easy"),
                                 _ -> uiState.setDifficulty(Difficulty.EASY),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/easy.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/easy_highlighted.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/easy_locked.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/easy.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/easy_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/easy_locked.png"),
                                 DIFFICULTY_BUTTON_TEXTURE_WIDTH, DIFFICULTY_BUTTON_TEXTURE_HEIGHT
                         ).build()
                 );
@@ -242,9 +243,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                         ThumbnailButton.builder(
                                 Component.translatable("options.difficulty.normal"),
                                 _ -> uiState.setDifficulty(Difficulty.NORMAL),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/normal.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/normal_highlighted.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/normal_locked.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/normal.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/normal_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/normal_locked.png"),
                                 DIFFICULTY_BUTTON_TEXTURE_WIDTH, DIFFICULTY_BUTTON_TEXTURE_HEIGHT
                         ).build()
                 );
@@ -257,9 +258,9 @@ public abstract class CreateWorldScreenMixin extends Screen {
                         ThumbnailButton.builder(
                                 Component.translatable("options.difficulty.hard"),
                                 _ -> uiState.setDifficulty(Difficulty.HARD),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/hard.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/hard_highlighted.png"),
-                                UtilSD.identifier("textures/gui/sprites/widget/difficulty/hard_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/hard.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/hard_highlighted.png"),
+                                IdentifierSD.identifier("textures/gui/sprites/widget/difficulty/hard_highlighted.png"),
                                 DIFFICULTY_BUTTON_TEXTURE_WIDTH, DIFFICULTY_BUTTON_TEXTURE_HEIGHT
                         ).build()
                 );

@@ -1,6 +1,6 @@
 package net.meander.subtlyd.mixin.common.server;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.meander.subtlyd.world.level.biome.BiomesSD;
@@ -214,7 +214,7 @@ public class ServerAdvancementManagerMixin {
             mutableRequirements.clear();
             modifyCriteria(criteria, mutableRequirements, registries, Collections.singletonList(Items.OMINOUS_BOTTLE));
         } else if (advancementId == COUNTRY_LODE) {
-            parent = Optional.of(UtilSD.identifier("adventure/banner_marker"));
+            parent = Optional.of(IdentifierSD.identifier("adventure/banner_marker"));
         } else if (advancementId == ADVENTURING_TIME) {
             modifyCriteria(criteria, mutableRequirements, registries, BIOMES);
         } else if (advancementId.equals(MONSTER_HUNTER)) {

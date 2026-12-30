@@ -3,6 +3,7 @@ package net.meander.subtlyd.client.data.models;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.server.packs.VirtualResourceRegistry;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
@@ -501,7 +502,7 @@ public class SnowloggedBlockModelGenerators {
      */
     private String generateAoModel(String targetModelPath) {
         String modelName = "snowlogged_" + targetModelPath.substring(targetModelPath.lastIndexOf('/') + 1);
-        Identifier modelPath = UtilSD.identifier("models/block/" + modelName + ".json");
+        Identifier modelPath = IdentifierSD.identifier("models/block/" + modelName + ".json");
 
         JsonObject json = new JsonObject();
 
@@ -538,7 +539,7 @@ public class SnowloggedBlockModelGenerators {
 
     private void generateUnculledSnowModel(int layer, String modelName) {
         int height;
-        Identifier modelId = UtilSD.identifier("models/block/" + modelName + ".json");
+        Identifier modelId = IdentifierSD.identifier("models/block/" + modelName + ".json");
 
         JsonObject root = new JsonObject();
         JsonObject textures = new JsonObject();

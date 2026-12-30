@@ -1,8 +1,8 @@
 package net.meander.subtlyd.mixin.client.renderer.item;
 
 import net.meander.subtlyd.client.renderer.entity.state.ChargedTridentState;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.PotionTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.ItemHelperSD;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
@@ -57,11 +57,11 @@ public class ItemModelResolverMixin {
                     }
 
                     if (potion.is(PotionTagsSD.CONICAL)) {
-                        modelId = UtilSD.identifier(prefix + "conical_bottle");
+                        modelId = IdentifierSD.identifier(prefix + "conical_bottle");
                     } else if (potion.is(PotionTagsSD.SPHERICAL)) {
-                        modelId = UtilSD.identifier(prefix + "spherical_bottle");
+                        modelId = IdentifierSD.identifier(prefix + "spherical_bottle");
                     } else if (potion.is(PotionTagsSD.VIAL)) {
-                        modelId = UtilSD.identifier(prefix + "vial_bottle");
+                        modelId = IdentifierSD.identifier(prefix + "vial_bottle");
                     }
 
                     if (modelId != null) {

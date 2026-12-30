@@ -1,7 +1,7 @@
 package net.meander.subtlyd.client.gui.components;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.BlockItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.references.ItemIds;
 import net.minecraft.resources.Identifier;
@@ -97,7 +97,7 @@ public final class TooltipTutorials {
     }
 
     private static Definition add(String path, ExtraCodecs.TagOrElementLocation... targets) {
-        Identifier id = UtilSD.identifier(path);
+        Identifier id = IdentifierSD.identifier(path);
         Definition definition = new Definition(id, List.of(targets));
 
         if (DEFINITIONS.putIfAbsent(id, definition) != null) {

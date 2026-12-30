@@ -1,6 +1,6 @@
 package net.meander.subtlyd.tags;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
@@ -23,6 +23,6 @@ public class BiomeTagsSD {
     public static final TagKey<Biome> HAS_SILENT_BUGS = create("has_silent_bugs");
 
     private static TagKey<Biome> create(String string) {
-        return TagKey.create(Registries.BIOME, UtilSD.identifier(string));
+        return TagKey.create(Registries.BIOME, IdentifierSD.identifier(string));
     }
 }

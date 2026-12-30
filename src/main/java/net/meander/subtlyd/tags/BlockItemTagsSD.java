@@ -1,6 +1,6 @@
 package net.meander.subtlyd.tags;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockItemTagId;
 
@@ -17,7 +17,7 @@ public class BlockItemTagsSD {
     public static final BlockItemTagId REDSTONE_POWER_SOURCES = create("tooltip_tutorial/redstone/redstone_power_sources");
 
     public static BlockItemTagId create(final String name) {
-        Identifier id = UtilSD.identifier(name);
+        Identifier id = IdentifierSD.identifier(name);
 
         return BlockItemTagId.create(id, id);
     }

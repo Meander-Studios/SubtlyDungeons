@@ -1,5 +1,6 @@
 package net.meander.subtlyd.core.component;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.component.StealthWeapon;
 import net.minecraft.core.component.DataComponentType;
@@ -22,6 +23,6 @@ public class DataComponentsSD {
         UtilSD.LOGGER.debug("Registering data components...");}
 
     private static <T> DataComponentType<T> register(final String id, final UnaryOperator<DataComponentType.Builder<T>> builder) {
-        return DataComponents.register(UtilSD.identifier(id).toString(), builder);
+        return DataComponents.register(IdentifierSD.identifier(id).toString(), builder);
     }
 }

@@ -13,6 +13,7 @@ import net.meander.subtlyd.data.worldgen.features.FeatureUtilsSD;
 import net.meander.subtlyd.data.worldgen.placement.AquaticPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.MiscOverworldPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.VegetationPlacementsSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.BiomeTagsSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
@@ -509,9 +510,9 @@ public class WorldGeneratorSD implements DataProvider {
 
         private static void modifySwampLike() {
             final Vector3f SKY_COLOR = ARGB.vector3fFromRGB24(0xD4E2FA);
-            final Identifier mangroveSwampAtmosphere = UtilSD.identifier("mangrove_swamp_atmosphere");
-            final Identifier swampAtmosphere = UtilSD.identifier("swamp_atmosphere");
-            final Identifier swampFrogWeight = UtilSD.identifier("swamp_frog_weight");
+            final Identifier mangroveSwampAtmosphere = IdentifierSD.identifier("mangrove_swamp_atmosphere");
+            final Identifier swampAtmosphere = IdentifierSD.identifier("swamp_atmosphere");
+            final Identifier swampFrogWeight = IdentifierSD.identifier("swamp_frog_weight");
 
             BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SWAMP), GenerationStep.Decoration.VEGETAL_DECORATION, AquaticPlacementsSD.REEDS);
             BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.SWAMP), GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacementsSD.PERSE_WILDFLOWERS_SWAMP);
@@ -531,8 +532,8 @@ public class WorldGeneratorSD implements DataProvider {
         }
 
         private static void modifyForestLike() {
-            final Identifier patchBirchGrass = UtilSD.identifier("patch_birch_grass");
-            final Identifier darkForestAtmosphere = UtilSD.identifier("dark_forest_atmosphere");
+            final Identifier patchBirchGrass = IdentifierSD.identifier("patch_birch_grass");
+            final Identifier darkForestAtmosphere = IdentifierSD.identifier("dark_forest_atmosphere");
 
             BiomeModifications.addFeature(BiomeSelectors.includeByKey(Biomes.DAPPLED_FOREST), GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacementsSD.PERSE_WILDFLOWERS_DAPPLED_FOREST);
             BiomeModifications.create(patchBirchGrass)
@@ -552,7 +553,7 @@ public class WorldGeneratorSD implements DataProvider {
         }
 
         private static void modifyPlainsLike() {
-            final Identifier wildflowersMeadow = UtilSD.identifier("wildflowers_meadow");
+            final Identifier wildflowersMeadow = IdentifierSD.identifier("wildflowers_meadow");
 
             BiomeModifications.addSpawn(BiomeSelectors.includeByKey(Biomes.PLAINS), MobCategory.CREATURE, EntityTypes.RABBIT, 10, 4, 6);
             BiomeModifications.create(wildflowersMeadow).add(ModificationPhase.REPLACEMENTS, BiomeSelectors.includeByKey(Biomes.MEADOW),
@@ -577,7 +578,7 @@ public class WorldGeneratorSD implements DataProvider {
         }
 
         private static void modifyFog() {
-            final Identifier fogDistance = UtilSD.identifier("fog_distance");
+            final Identifier fogDistance = IdentifierSD.identifier("fog_distance");
 
             BiomeModifications.create(fogDistance)
                     .add(ModificationPhase.REPLACEMENTS, BiomeSelectors.tag(BiomeTagsSD.IS_FOGGY),

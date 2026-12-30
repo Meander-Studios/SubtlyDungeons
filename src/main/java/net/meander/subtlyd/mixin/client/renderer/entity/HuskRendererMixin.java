@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.client.renderer.entity;
 
 import net.meander.subtlyd.client.renderer.entity.state.UndeadRenderStateSD;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.renderer.entity.HuskRenderer;
 import net.minecraft.client.renderer.entity.state.ZombieRenderState;
 import net.minecraft.resources.Identifier;
@@ -12,8 +12,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(HuskRenderer.class)
 public class HuskRendererMixin {
-    private final Identifier HUSK_LEADER_LOCATION = UtilSD.identifier("textures/entity/zombie/husk_leader.png");
-    private final Identifier BABY_HUSK_LEADER_LOCATION = UtilSD.identifier("textures/entity/zombie/husk_leader_baby.png");
+    private final Identifier HUSK_LEADER_LOCATION = IdentifierSD.identifier("textures/entity/zombie/husk_leader.png");
+    private final Identifier BABY_HUSK_LEADER_LOCATION = IdentifierSD.identifier("textures/entity/zombie/husk_leader_baby.png");
 
     @Inject(
             method = "getTextureLocation(Lnet/minecraft/client/renderer/entity/state/ZombieRenderState;)Lnet/minecraft/resources/Identifier;",

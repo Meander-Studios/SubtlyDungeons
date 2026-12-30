@@ -1,5 +1,6 @@
 package net.meander.subtlyd.stats;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,7 +19,7 @@ public class StatsSD {
         UtilSD.LOGGER.debug("Registering statistics...");}
 
     private static Identifier makeCustomStat(final String id, final StatFormatter formatter) {
-        Identifier location = UtilSD.identifier(id);
+        Identifier location = IdentifierSD.identifier(id);
 
         Registry.register(BuiltInRegistries.CUSTOM_STAT, location, location);
         Stats.CUSTOM.get(location, formatter);

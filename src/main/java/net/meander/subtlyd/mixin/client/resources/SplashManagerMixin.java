@@ -1,5 +1,6 @@
 package net.meander.subtlyd.mixin.client.resources;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.SplashManager;
@@ -26,7 +27,7 @@ public class SplashManagerMixin {
     private void appendCustomSplash(ResourceManager manager, ProfilerFiller profiler, CallbackInfoReturnable<List<Component>> cir) {
         List<Component> originalSplashes = cir.getReturnValue();
         List<Component> newSplashes = new ArrayList<>(originalSplashes);
-        Identifier splashLocation = UtilSD.identifier("texts/splashes.txt");
+        Identifier splashLocation = IdentifierSD.identifier("texts/splashes.txt");
 
         try {
             Optional<Resource> resource = manager.getResource(splashLocation);

@@ -1,6 +1,6 @@
 package net.meander.subtlyd.references;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -14,6 +14,6 @@ public class EntityTypeIdsSD {
     public static final ResourceKey<EntityType<?>> SUNKEN = create("sunken");
 
     private static ResourceKey<EntityType<?>> create(final String name) {
-        return ResourceKey.create(Registries.ENTITY_TYPE, UtilSD.identifier(name));
+        return ResourceKey.create(Registries.ENTITY_TYPE, IdentifierSD.identifier(name));
     }
 }

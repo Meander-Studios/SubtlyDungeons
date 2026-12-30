@@ -2,7 +2,7 @@ package net.meander.subtlyd.mixin.client.renderer.entity.state;
 
 import net.meander.subtlyd.client.renderer.entity.state.LivingEntityRenderStateSD;
 import net.meander.subtlyd.client.renderer.state.QuiverRenderState;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ public class LivingEntityRenderStateMixin implements LivingEntityRenderStateSD, 
     private boolean hasQuiver;
     private float climbProgress;
     private float climbYaw;
-    private Identifier quiverTexture = UtilSD.identifier("textures/entity/equipment/quiver.png");
+    private Identifier quiverTexture = IdentifierSD.identifier("textures/entity/equipment/quiver.png");
 
     @Override
     public float getClimbProgress() {

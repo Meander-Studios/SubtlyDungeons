@@ -2,7 +2,7 @@ package net.meander.subtlyd.mixin.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.meander.subtlyd.client.renderer.entity.state.ChargedTridentState;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.object.projectile.TridentModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -40,7 +40,7 @@ public class ThrownTridentRendererMixin  {
         if (((ChargedTridentState.Accessor) state).isCharged() && minecraft.player != null) {
             float scrollTime = (float) minecraft.player.tickCount + minecraft.getDeltaTracker().getGameTimeDeltaTicks();
             float uVOffset = scrollTime * 0.01F;
-            RenderType auraRenderType = RenderTypes.energySwirl(UtilSD.identifier("textures/item/electric_charge.png"), uVOffset, uVOffset);
+            RenderType auraRenderType = RenderTypes.energySwirl(IdentifierSD.identifier("textures/item/electric_charge.png"), uVOffset, uVOffset);
 
             poseStack.pushPose();
             submitNodeCollector.submitCustomGeometry(poseStack, auraRenderType, (pose, vertexConsumer) -> {

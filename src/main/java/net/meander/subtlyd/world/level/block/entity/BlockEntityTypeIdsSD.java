@@ -1,6 +1,6 @@
 package net.meander.subtlyd.world.level.block.entity;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -14,6 +14,6 @@ public class BlockEntityTypeIdsSD {
     public static final ResourceKey<BlockEntityType<?>> DYE_CAULDRON = create("dye_cauldron");
 
     private static ResourceKey<BlockEntityType<?>> create(final String name) {
-        return ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, UtilSD.identifier(name));
+        return ResourceKey.create(Registries.BLOCK_ENTITY_TYPE, IdentifierSD.identifier(name));
     }
 }

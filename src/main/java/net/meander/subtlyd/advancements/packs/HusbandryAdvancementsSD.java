@@ -1,7 +1,7 @@
 package net.meander.subtlyd.advancements.packs;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.level.block.BlocksSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.Advancement;
@@ -46,9 +46,9 @@ public class HusbandryAdvancementsSD {
                 .addCriterion("try_light_campfire_with_stick", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
                         LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(registryLookup.lookupOrThrow(Registries.BLOCK), Blocks.CAMPFIRE)),
                         ItemPredicate.Builder.item().of(registryLookup.lookupOrThrow(Registries.ITEM), Items.STICK)))
-                .save(consumer, UtilSD.identifier("husbandry/light_campfire"));
+                .save(consumer, IdentifierSD.identifier("husbandry/light_campfire"));
         Advancement.Builder.advancement()
-                .parent(createPlaceholder(UtilSD.identifier("husbandry/light_campfire")))
+                .parent(createPlaceholder(IdentifierSD.identifier("husbandry/light_campfire")))
                 .display(
                         ItemsSD.LIGHT_STEW,
                         MAKE_STEW_TITLE,
@@ -61,6 +61,6 @@ public class HusbandryAdvancementsSD {
                 .addCriterion("add_stew_ingredient", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
                         LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(registryLookup.lookupOrThrow(Registries.BLOCK), Blocks.CAULDRON, BlocksSD.STEW_CAULDRON)),
                         ItemPredicate.Builder.item().of(registryLookup.lookupOrThrow(Registries.ITEM), ItemTagsSD.STEW_INGREDIENT)))
-                .save(consumer, UtilSD.identifier("husbandry/make_stew"));
+                .save(consumer, IdentifierSD.identifier("husbandry/make_stew"));
     }
 }

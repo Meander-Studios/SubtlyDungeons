@@ -1,6 +1,6 @@
 package net.meander.subtlyd.tags;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
@@ -18,6 +18,6 @@ public class BlockTagsSD {
     public static final TagKey<Block> CHILLS_SNOW_GOLEM = create("chills_snow_golem");
 
     private static TagKey<Block> create(String string) {
-        return TagKey.create(Registries.BLOCK, UtilSD.identifier(string));
+        return TagKey.create(Registries.BLOCK, IdentifierSD.identifier(string));
     }
 }

@@ -1,5 +1,6 @@
 package net.meander.subtlyd.sounds;
 
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
@@ -46,10 +47,10 @@ public class SoundEventsSD {
         UtilSD.LOGGER.debug("Registering sound events...");}
 
     private static SoundEvent register(String string) {
-        return SoundEvents.register(UtilSD.identifier(string));
+        return SoundEvents.register(IdentifierSD.identifier(string));
     }
 
     private static Holder<SoundEvent> registerForHolder(final String id) {
-        return SoundEvents.registerForHolder(UtilSD.identifier(id));
+        return SoundEvents.registerForHolder(IdentifierSD.identifier(id));
     }
 }

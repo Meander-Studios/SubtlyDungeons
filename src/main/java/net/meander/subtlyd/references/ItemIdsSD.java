@@ -1,6 +1,6 @@
 package net.meander.subtlyd.references;
 
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.references.ItemIds;
 import net.minecraft.resources.ResourceKey;
@@ -33,7 +33,7 @@ public class ItemIdsSD {
     public static final ColorCollection<ResourceKey<Item>> DYED_QUIVER = createSimpleColored("dyed_quiver");
 
     private static ResourceKey<Item> create(final String name) {
-        return ResourceKey.create(Registries.ITEM, UtilSD.identifier(name));
+        return ResourceKey.create(Registries.ITEM, IdentifierSD.identifier(name));
     }
 
     private static ColorCollection<ResourceKey<Item>> createSimpleColored(final String baseName) {

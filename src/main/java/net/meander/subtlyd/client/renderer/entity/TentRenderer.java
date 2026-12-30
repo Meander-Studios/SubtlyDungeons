@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.meander.subtlyd.client.model.object.tent.TentModel;
 import net.meander.subtlyd.client.renderer.entity.state.TentRenderState;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.world.entity.decoration.Tent;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -26,7 +26,7 @@ import java.util.List;
 public class TentRenderer extends EntityRenderer<Tent, TentRenderState> implements RenderLayerParent<TentRenderState, TentModel> {
     private static final EnumMap<DyeColor, Identifier> TEXTURES_BY_COLOR = Util.make(new EnumMap<>(DyeColor.class), textures -> {
         for (DyeColor color : DyeColor.values()) {
-            textures.put(color, UtilSD.identifier("textures/entity/tent/" + color.getName() + "_tent.png"));
+            textures.put(color, IdentifierSD.identifier("textures/entity/tent/" + color.getName() + "_tent.png"));
         }
     });
     private final TentModel model;

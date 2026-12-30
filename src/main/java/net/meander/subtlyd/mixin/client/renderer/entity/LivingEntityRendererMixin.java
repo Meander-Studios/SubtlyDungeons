@@ -8,8 +8,8 @@ import net.meander.subtlyd.client.model.object.equipment.QuiverModel;
 import net.meander.subtlyd.client.renderer.entity.state.LivingEntityRenderStateSD;
 import net.meander.subtlyd.client.renderer.layer.QuiverLayer;
 import net.meander.subtlyd.client.renderer.state.QuiverRenderState;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntitySD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.client.Minecraft;
@@ -137,11 +137,11 @@ public class LivingEntityRendererMixin<T extends LivingEntity, S extends LivingE
             quiverRenderState.setHasQuiver(true);
 
             if (legsStack.is(ItemsSD.QUIVER)) {
-                quiverRenderState.setQuiverTexture(UtilSD.identifier("textures/entity/equipment/quiver/quiver.png"));
+                quiverRenderState.setQuiverTexture(IdentifierSD.identifier("textures/entity/equipment/quiver/quiver.png"));
             } else {
                 Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
 
-                quiverRenderState.setQuiverTexture(UtilSD.identifier("textures/entity/equipment/quiver/" + itemId.getPath() + ".png"));
+                quiverRenderState.setQuiverTexture(IdentifierSD.identifier("textures/entity/equipment/quiver/" + itemId.getPath() + ".png"));
             }
         } else {
             quiverRenderState.setHasQuiver(false);

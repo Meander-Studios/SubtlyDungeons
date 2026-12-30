@@ -1,7 +1,7 @@
 package net.meander.subtlyd.client.data.models;
 
 import net.meander.subtlyd.client.renderer.special.HeavyShieldSpecialRenderer;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
@@ -24,9 +24,9 @@ public class ItemModelGeneratorsSD {
     }
 
     private void generatePotionArchetypes() {
-        Identifier conicalBottle = UtilSD.identifier("item/potion/conical_overlay");
-        Identifier sphericalBottle = UtilSD.identifier("item/potion/spherical_overlay");
-        Identifier vialBottle = UtilSD.identifier("item/potion/vial_overlay");
+        Identifier conicalBottle = IdentifierSD.identifier("item/potion/conical_overlay");
+        Identifier sphericalBottle = IdentifierSD.identifier("item/potion/spherical_overlay");
+        Identifier vialBottle = IdentifierSD.identifier("item/potion/vial_overlay");
 
         ModelTemplates.FLAT_ITEM.create(conicalBottle, TextureMapping.layer0(new Material(conicalBottle)), itemModelGenerators.modelOutput);
         ModelTemplates.FLAT_ITEM.create(sphericalBottle, TextureMapping.layer0(new Material(sphericalBottle)), itemModelGenerators.modelOutput);

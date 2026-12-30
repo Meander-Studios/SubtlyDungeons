@@ -3,8 +3,8 @@ package net.meander.subtlyd.advancements.packs;
 import net.meander.subtlyd.advancements.triggers.ConstructConduitTrigger;
 import net.meander.subtlyd.advancements.triggers.SleptInTentTrigger;
 import net.meander.subtlyd.advancements.triggers.StealthAttackTrigger;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.BlockTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
@@ -56,7 +56,7 @@ public class AdventureAdvancementsSD {
                         false
                 )
                 .addCriterion("camped_far_away", SleptInTentTrigger.TriggerInstance.campedFarAway(1000))
-                .save(consumer, UtilSD.identifier("adventure/camp_far_away"));
+                .save(consumer, IdentifierSD.identifier("adventure/camp_far_away"));
         Advancement.Builder.advancement()
                 .parent(root)
                 .display(
@@ -71,7 +71,7 @@ public class AdventureAdvancementsSD {
                 .addCriterion("created_banner_marker", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(
                         LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(registryLookup.lookupOrThrow(Registries.BLOCK), BlockTags.BANNERS)),
                         ItemPredicate.Builder.item().of(registryLookup.lookupOrThrow(Registries.ITEM), Items.FILLED_MAP)))
-                .save(consumer, UtilSD.identifier("adventure/banner_marker"));
+                .save(consumer, IdentifierSD.identifier("adventure/banner_marker"));
         Advancement.Builder.advancement()
                 .parent(createPlaceholder(Identifier.withDefaultNamespace("adventure/kill_a_mob")))
                 .display(
@@ -85,7 +85,7 @@ public class AdventureAdvancementsSD {
                 )
                 .addCriterion("do_stealth_attack", StealthAttackTrigger.TriggerInstance.stealthAttack(
                         EntityPredicate.Builder.entity().located(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(registryLookup.lookupOrThrow(Registries.BLOCK), BlockTagsSD.TALL_PLANTS)))))
-                .save(consumer, UtilSD.identifier("adventure/stealth_attack"));
+                .save(consumer, IdentifierSD.identifier("adventure/stealth_attack"));
         AdvancementHolder createConduit = Advancement.Builder.advancement()
                 .parent(root)
                 .display(
@@ -98,7 +98,7 @@ public class AdventureAdvancementsSD {
                         false
                 )
                 .addCriterion("conduit", ConstructConduitTrigger.TriggerInstance.constructedConduit())
-                .save(consumer, UtilSD.identifier("adventure/create_conduit"));
+                .save(consumer, IdentifierSD.identifier("adventure/create_conduit"));
         Advancement.Builder.advancement()
                 .parent(createConduit)
                 .display(
@@ -111,6 +111,6 @@ public class AdventureAdvancementsSD {
                         false
                 )
                 .addCriterion("conduit", ConstructConduitTrigger.TriggerInstance.constructedConduit(MinMaxBounds.Ints.exactly(6)))
-                .save(consumer, UtilSD.identifier("adventure/create_full_conduit"));
+                .save(consumer, IdentifierSD.identifier("adventure/create_full_conduit"));
     }
 }

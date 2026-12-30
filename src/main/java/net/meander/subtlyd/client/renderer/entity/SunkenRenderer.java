@@ -3,7 +3,7 @@ package net.meander.subtlyd.client.renderer.entity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.meander.subtlyd.client.model.geom.ModelLayersSD;
-import net.meander.subtlyd.util.UtilSD;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.world.entity.monster.skeleton.Sunken;
 import net.minecraft.client.renderer.entity.AbstractSkeletonRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -15,7 +15,7 @@ import net.minecraft.util.Mth;
  * @see net.minecraft.client.renderer.entity.ParchedRenderer
  */
 public class SunkenRenderer extends AbstractSkeletonRenderer<Sunken, SkeletonRenderState> {
-	private static final Identifier SUNKEN_LOCATION = UtilSD.identifier("textures/entity/skeleton/sunken.png");
+	private static final Identifier SUNKEN_LOCATION = IdentifierSD.identifier("textures/entity/skeleton/sunken.png");
 
 	public SunkenRenderer(final EntityRendererProvider.Context context) {
 		super(context, ModelLayersSD.SUNKEN, ModelLayersSD.SUNKEN_ARMOR);

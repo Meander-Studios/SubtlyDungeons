@@ -4,8 +4,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.meander.subtlyd.client.ShieldIndicatorStatus;
+import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
-import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Options;
@@ -40,11 +40,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Hud.class)
 public abstract class HudMixin {
     @Shadow @Final private Minecraft minecraft;
-    private static final Identifier CROSSHAIR_PLACE_SPRITE = UtilSD.identifier("hud/crosshair_place");
-    private static final Identifier CROSSHAIR_SHIELD_INDICATOR_FULL_SPRITE = UtilSD.identifier("hud/crosshair_shield_indicator_full");
-    private static final Identifier CROSSHAIR_SHIELD_INDICATOR_DISABLED_SPRITE = UtilSD.identifier("hud/crosshair_shield_indicator_disabled");
-    private static final Identifier HOTBAR_SHIELD_INDICATOR_FULL_SPRITE = UtilSD.identifier("hud/hotbar_shield_indicator_full");
-    private static final Identifier HOTBAR_SHIELD_INDICATOR_DISABLED_SPRITE = UtilSD.identifier("hud/hotbar_shield_indicator_disabled");
+    private static final Identifier CROSSHAIR_PLACE_SPRITE = IdentifierSD.identifier("hud/crosshair_place");
+    private static final Identifier CROSSHAIR_SHIELD_INDICATOR_FULL_SPRITE = IdentifierSD.identifier("hud/crosshair_shield_indicator_full");
+    private static final Identifier CROSSHAIR_SHIELD_INDICATOR_DISABLED_SPRITE = IdentifierSD.identifier("hud/crosshair_shield_indicator_disabled");
+    private static final Identifier HOTBAR_SHIELD_INDICATOR_FULL_SPRITE = IdentifierSD.identifier("hud/hotbar_shield_indicator_full");
+    private static final Identifier HOTBAR_SHIELD_INDICATOR_DISABLED_SPRITE = IdentifierSD.identifier("hud/hotbar_shield_indicator_disabled");
 
     @Shadow protected abstract boolean canRenderCrosshairForSpectator(HitResult hitResult);
     @Shadow @Nullable protected abstract Player getCameraPlayer();
