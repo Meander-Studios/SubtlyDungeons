@@ -2,6 +2,7 @@ package net.meander.subtlyd.mixin.common.world.entity.monster.zombie;
 
 import net.meander.subtlyd.network.syncher.EntityDataAccessors;
 import net.meander.subtlyd.world.entity.monster.MonsterSD;
+import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -18,6 +19,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Zombie.class)
 public abstract class ZombieMixin {
+    @Inject(method = "<clinit>", at = @At("TAIL"))
+    private static void defineId(CallbackInfo ci) {
+        EntityDataAccessors.DATA_ID_ZOMBIE_LEADER = SynchedEntityData.defineId(Zombie.class, EntityDataSerializers.BOOLEAN);
+    }
+
     @Inject(method = "handleAttributes", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/monster/zombie/Zombie;setCanBreakDoors(Z)V"))
     private void setLeader(CallbackInfo ci) {
         Zombie zombie = (Zombie) (Object) this;

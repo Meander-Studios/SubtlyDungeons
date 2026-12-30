@@ -9,7 +9,6 @@ import net.meander.subtlyd.core.particles.ParticleTypesSD;
 import net.meander.subtlyd.data.BlockFamiliesSD;
 import net.meander.subtlyd.data.worldgen.WorldGeneratorSD;
 import net.meander.subtlyd.network.PacketNetworking;
-import net.meander.subtlyd.network.syncher.EntityDataAccessors;
 import net.meander.subtlyd.stats.StatsSD;
 import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.effect.MobEffectsSD;
@@ -26,7 +25,6 @@ public class InitializerSD implements ModInitializer {
         PacketNetworking.registerPayloadTypes();
         PacketNetworking.registerServerPayloadHandlers();
         ParticleTypesSD.registerServer();
-        EntityDataAccessors.definitions();
     }
 
     private void gameplay() {

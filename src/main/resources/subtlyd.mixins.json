@@ -156,6 +156,7 @@
     "client.renderer.item.FirstPersonHandsAndItemsRendererMixin",
     "client.renderer.item.ItemModelResolverMixin",
     "client.renderer.item.ItemStackRenderStateMixin",
+    "client.renderer.item.ItemStackRenderStateMixin$LayerRenderStateMixin",
     "client.renderer.item.TridentSpecialRendererMixin",
     "client.renderer.special.SpecialModelRenderersMixin",
     "client.renderer.texture.atlas.SpriteSourcesMixin",

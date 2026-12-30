@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.common.world.entity.projectile;
 
-import net.meander.subtlyd.client.renderer.entity.state.ThrownTridentRenderStateSD;
 import net.meander.subtlyd.network.syncher.EntityDataAccessors;
+import net.meander.subtlyd.world.entity.projectile.arrow.ThrownTridentSD;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -9,12 +9,10 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
-import net.minecraft.world.entity.LightningBolt;
-import net.minecraft.world.entity.PositionPath;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
@@ -26,7 +24,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThrownTrident.class)
-public abstract class ThrownTridentMixin implements ThrownTridentRenderStateSD {
+public abstract class ThrownTridentMixin implements ThrownTridentSD {
     private void handleStrike(BlockPos hitPos) {
         ThrownTrident trident = (ThrownTrident) (Object) this;
 
@@ -39,6 +37,7 @@ public abstract class ThrownTridentMixin implements ThrownTridentRenderStateSD {
                 level.addFreshEntity(bolt);
                 level.playSound(null, hitPos, SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS);
             }
+
             setCharged(false);
         }
     }
@@ -51,14 +50,14 @@ public abstract class ThrownTridentMixin implements ThrownTridentRenderStateSD {
     }
 
     @Override
-    public void setCharged(boolean charged) {
+    public void setCharged(boolean isCharged) {
         ThrownTrident trident = (ThrownTrident) (Object) this;
 
-        trident.getEntityData().set(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, charged);
+        trident.getEntityData().set(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, isCharged);
     }
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void registerId(CallbackInfo ci) {
+    private static void defineId(CallbackInfo ci) {
         EntityDataAccessors.DATA_ID_CHARGED_TRIDENT = SynchedEntityData.defineId(ThrownTrident.class, EntityDataSerializers.BOOLEAN);
     }
 
@@ -67,16 +66,19 @@ public abstract class ThrownTridentMixin implements ThrownTridentRenderStateSD {
         entityData.define(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, false);
     }
 
+    @Inject(method = "<init>(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;)V", at = @At("TAIL"))
+    private void chargeOnThrow(Level level, LivingEntity owner, ItemStack tridentItem, CallbackInfo ci) {
+        setCharged(ThrownTridentSD.shouldBeCharged(level, owner, tridentItem));
+    }
+
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
-        output.putBoolean("IsCharged",  isCharged());
+        output.putBoolean("IsCharged", isCharged());
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
-        ThrownTrident trident = (ThrownTrident) (Object) this;
-
-        trident.getEntityData().set(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, input.getBooleanOr("IsCharged", false));
+        setCharged(input.getBooleanOr("IsCharged", false));
     }
 
     @Inject(method = "onHitEntity", at = @At("TAIL"))

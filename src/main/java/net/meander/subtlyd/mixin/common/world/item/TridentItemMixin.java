@@ -1,6 +1,5 @@
 package net.meander.subtlyd.mixin.common.world.item;
 
-import net.meander.subtlyd.client.renderer.entity.state.ThrownTridentRenderStateSD;
 import net.meander.subtlyd.world.item.enchantment.EnchantmentHelperSD;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,7 +29,7 @@ public class TridentItemMixin {
             int ticksUsed = trident.getWeaponItem().getUseDuration(entity) - remainingTime;
 
             if (ticksUsed >= tickBuffer) {
-                ((ThrownTridentRenderStateSD) trident).setCharged(true);
+                trident.setCharged(true);
             }
         }
 

@@ -81,7 +81,6 @@ accessible method net/minecraft/world/item/Items registerSpawnEgg (Lnet/minecraf
 ### Potions
 accessible method net/minecraft/world/item/alchemy/Potions register (Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/item/alchemy/Potion;)Lnet/minecraft/core/Holder;
 
-
 ## Data Components
 accessible method net/minecraft/world/food/Foods stew (I)Lnet/minecraft/world/food/FoodProperties$Builder;
 
@@ -99,7 +98,6 @@ accessible field net/minecraft/world/entity/LivingEntity lastDamageStamp J
 
 # References
 accessible method net/minecraft/references/ItemIds createSpawnEgg (Lnet/minecraft/resources/ResourceKey;)Lnet/minecraft/resources/ResourceKey;
-
 
 # Data
 ## World Generation
@@ -144,7 +142,9 @@ inject-interface net/minecraft/client/Options net/meander/subtlyd/client/Options
 ## Renderer
 inject-interface net/minecraft/client/renderer/entity/state/HumanoidRenderState net/meander/subtlyd/client/renderer/entity/state/HumanoidRenderStateSD
 inject-interface net/minecraft/client/renderer/entity/state/ThrownTridentRenderState net/meander/subtlyd/client/renderer/entity/state/ThrownTridentRenderStateSD
-
+inject-interface net/minecraft/client/renderer/item/ItemStackRenderState net/meander/subtlyd/client/renderer/item/ItemStackRenderStateSD
+inject-interface net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState net/meander/subtlyd/client/renderer/item/ItemStackRenderStateSD$LayerRenderStateSD
+inject-interface net/minecraft/client/renderer/special/TridentSpecialRenderer net/meander/subtlyd/client/renderer/special/TridentSpecialRendererSD
 
 ## Multiplayer
 inject-interface net/minecraft/client/multiplayer/ClientLevel net/meander/subtlyd/client/multiplayer/ClientLevelSD
@@ -163,6 +163,7 @@ inject-interface net/minecraft/world/level/block/state/properties/BlockStateProp
 inject-interface net/minecraft/world/entity/Mob net/meander/subtlyd/world/entity/MobSD
 inject-interface net/minecraft/world/entity/player/Player net/meander/subtlyd/world/entity/player/PlayerSD
 inject-interface net/minecraft/world/entity/LivingEntity net/meander/subtlyd/world/entity/LivingEntitySD
+inject-interface net/minecraft/world/entity/projectile/arrow/ThrownTrident net/meander/subtlyd/world/entity/projectile/arrow/ThrownTridentSD
 
 ## Server
 ### Level
