@@ -7,6 +7,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.CraftingRecipeBookComponent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -36,12 +37,12 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<Inve
 
     @Inject(method = "extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V", at = @At("HEAD"))
     private void createArmorToggleButton(GuiGraphicsExtractor graphics, CallbackInfo ci) {
-        if (armorButton != null && minecraft.player != null) {
-            armorButton.setVisible(minecraft.player.canHideArmor());
+        if (armorButton != null && minecraft.player instanceof LocalPlayer player) {
+            armorButton.setVisible(player.canHideArmor());
             armorButton.setPosition(getArmorButtonX(), getArmorButtonY());
 
-            if (armorButton.isArmorHidden != minecraft.player.isArmorHidden()) {
-                armorButton.setArmorHidden(minecraft.player.isArmorHidden());
+            if (armorButton.isArmorHidden != player.isArmorHidden()) {
+                armorButton.setArmorHidden(player.isArmorHidden());
             }
         }
     }
