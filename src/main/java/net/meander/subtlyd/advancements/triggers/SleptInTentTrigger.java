@@ -24,7 +24,10 @@ public class SleptInTentTrigger extends SimpleCriterionTrigger<SleptInTentTrigge
 
     public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Integer> minDistanceFromBed) implements SimpleCriterionTrigger.SimpleInstance {
         public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(
-                instance -> instance.group(LootItemCondition.CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player), Codec.INT.optionalFieldOf("min_distance").forGetter(TriggerInstance::minDistanceFromBed)).apply(instance, TriggerInstance::new)
+                instance -> instance.group(
+                        LootItemCondition.CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player),
+                        Codec.INT.optionalFieldOf("min_distance").forGetter(TriggerInstance::minDistanceFromBed)
+                ).apply(instance, TriggerInstance::new)
         );
 
         public boolean matches(ServerPlayer player) {
@@ -45,8 +48,8 @@ public class SleptInTentTrigger extends SimpleCriterionTrigger<SleptInTentTrigge
             return false;
         }
 
-        public static Criterion<TriggerInstance> campedFarAway(int minimumDistance) {
-            return CriteriaTriggersSD.SLEPT_IN_TENT.createCriterion(new TriggerInstance(Optional.empty(), Optional.of(minimumDistance)));
+        public static Criterion<TriggerInstance> campedFarAway(int minDistance) {
+            return CriteriaTriggersSD.SLEPT_IN_TENT.createCriterion(new TriggerInstance(Optional.empty(), Optional.of(minDistance)));
         }
     }
 }

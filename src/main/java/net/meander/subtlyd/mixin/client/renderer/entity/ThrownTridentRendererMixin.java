@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.meander.subtlyd.client.renderer.entity.state.ChargedTridentState;
+import net.meander.subtlyd.client.renderer.entity.state.ThrownTridentRenderStateSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.object.projectile.TridentModel;
@@ -26,18 +26,22 @@ public class ThrownTridentRendererMixin  {
 
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/projectile/arrow/ThrownTrident;Lnet/minecraft/client/renderer/entity/state/ThrownTridentRenderState;F)V", at = @At("TAIL"))
     private void extractAuraState(ThrownTrident entity, ThrownTridentRenderState state, float partialTicks, CallbackInfo ci) {
-        boolean isCharged = ((ChargedTridentState.Accessor) entity).isCharged();
-
-        ((ChargedTridentState.Accessor) state).setCharged(isCharged);
+        state.setCharged(((ThrownTridentRenderStateSD) entity).isCharged());
     }
 
-    @Inject(method = "submit(Lnet/minecraft/client/renderer/entity/state/ThrownTridentRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
-            at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;rotateDegrees(Lcom/mojang/math/Axis;F)V", ordinal = 1, shift = At.Shift.AFTER)
+    @Inject(
+            method = "submit(Lnet/minecraft/client/renderer/entity/state/ThrownTridentRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lcom/mojang/blaze3d/vertex/PoseStack;rotateDegrees(Lcom/mojang/math/Axis;F)V",
+                    ordinal = 1,
+                    shift = At.Shift.AFTER
+            )
     )
     private void renderAura(ThrownTridentRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci) {
         Minecraft minecraft = Minecraft.getInstance();
 
-        if (((ChargedTridentState.Accessor) state).isCharged() && minecraft.player != null) {
+        if (state.isCharged() && minecraft.player != null) {
             float scrollTime = (float) minecraft.player.tickCount + minecraft.getDeltaTracker().getGameTimeDeltaTicks();
             float uVOffset = scrollTime * 0.01F;
             RenderType auraRenderType = RenderTypes.energySwirl(IdentifierSD.identifier("textures/item/electric_charge.png"), uVOffset, uVOffset);

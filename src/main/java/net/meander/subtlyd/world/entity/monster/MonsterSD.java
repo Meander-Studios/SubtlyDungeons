@@ -16,6 +16,9 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.biome.Biome;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+/**
+ * @see Monster
+ */
 public class MonsterSD {
     public static void spawnTemperatureVariant(
             Monster monster,

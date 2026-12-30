@@ -1,6 +1,6 @@
 package net.meander.subtlyd.server.packs;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackResources;

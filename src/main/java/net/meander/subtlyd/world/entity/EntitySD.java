@@ -13,6 +13,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+/**
+ * @see Entity
+ */
 public class EntitySD {
     /**
      * Finds the nearest climbable wall for an entity.
@@ -63,6 +66,7 @@ public class EntitySD {
                 yaw = (float) Math.toDegrees(yaw);
             }
         }
+
         return yaw;
     }
 

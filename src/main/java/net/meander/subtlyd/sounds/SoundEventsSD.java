@@ -1,7 +1,7 @@
 package net.meander.subtlyd.sounds;
 
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -44,7 +44,7 @@ public class SoundEventsSD {
     public static final Holder<SoundEvent> LEAVES_AMBIENT = registerForHolder("block.oak_leaves.ambient");
 
     public static void registration() {
-        SharedConstantsSD.LOGGER.debug("Registering sound events...");}
+        UtilSD.LOGGER.debug("Registering sound events...");}
 
     private static SoundEvent register(String string) {
         return SoundEvents.register(IdentifierSD.identifier(string));

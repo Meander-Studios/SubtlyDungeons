@@ -21,16 +21,15 @@ public class ConstructConduitTrigger extends SimpleCriterionTrigger<ConstructCon
 	}
 
 	public void trigger(final ServerPlayer player, final int levels) {
-		this.trigger(player, t -> t.matches(levels));
+		trigger(player, instance -> instance.matches(levels));
 	}
 
 	public record TriggerInstance(Optional<Holder<LootItemCondition>> player, MinMaxBounds.Ints level) implements SimpleCriterionTrigger.SimpleInstance {
 		public static final Codec<ConstructConduitTrigger.TriggerInstance> CODEC = RecordCodecBuilder.create(
-				i -> i.group(
-								LootItemCondition.CODEC.optionalFieldOf("player").forGetter(ConstructConduitTrigger.TriggerInstance::player),
-								MinMaxBounds.Ints.CODEC.optionalFieldOf("level", MinMaxBounds.Ints.ANY).forGetter(ConstructConduitTrigger.TriggerInstance::level)
-						)
-						.apply(i, ConstructConduitTrigger.TriggerInstance::new)
+				instance -> instance.group(
+						LootItemCondition.CODEC.optionalFieldOf("player").forGetter(ConstructConduitTrigger.TriggerInstance::player),
+						MinMaxBounds.Ints.CODEC.optionalFieldOf("level", MinMaxBounds.Ints.ANY).forGetter(ConstructConduitTrigger.TriggerInstance::level)
+				).apply(instance, ConstructConduitTrigger.TriggerInstance::new)
 		);
 
 		public static Criterion<ConstructConduitTrigger.TriggerInstance> constructedConduit() {

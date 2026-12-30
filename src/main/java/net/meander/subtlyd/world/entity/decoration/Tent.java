@@ -123,6 +123,7 @@ public class Tent extends Entity {
             } else {
                 igniteForSeconds(5.0F);
             }
+
             return false;
         } else {
             boolean sourceCanBreakTent = damageSource.is(DamageTypeTags.IS_PLAYER_ATTACK) || damageSource.is(DamageTypeTags.IS_EXPLOSION);
@@ -332,6 +333,7 @@ public class Tent extends Entity {
 
             return livingEntity.level().getEntitiesOfClass(Tent.class, boundingBox).stream().findFirst().orElse(null);
         }
+
         return null;
     }
 

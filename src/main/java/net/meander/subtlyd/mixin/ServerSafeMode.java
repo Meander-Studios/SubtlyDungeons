@@ -1,6 +1,6 @@
 package net.meander.subtlyd.mixin;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 

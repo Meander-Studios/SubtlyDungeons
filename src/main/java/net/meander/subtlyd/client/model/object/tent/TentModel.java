@@ -25,35 +25,43 @@ public class TentModel extends EntityModel<TentRenderState> {
         Canvas.addOrReplaceChild("left_canvas_r1",
                 CubeListBuilder.create().texOffs(12, 53)
                         .addBox(-48.0F, -37.0F, -1.0F, 56.0F, 40.0F, 1.0F),
-                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7854F, 0.0F, 0.0F));
+                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, 0.7854F, 0.0F, 0.0F)
+        );
         Canvas.addOrReplaceChild("right_canvas_r1",
                 CubeListBuilder.create().texOffs(14, 10).mirror()
                         .addBox(-48.0F, -37.0F, -1.0F, 56.0F, 40.0F, 1.0F),
-                PartPose.offsetAndRotation(0.0F, 1.0F, -52.0F, -0.7854F, 0.0F, 0.0F));
+                PartPose.offsetAndRotation(0.0F, 1.0F, -52.0F, -0.7854F, 0.0F, 0.0F)
+        );
         Poles.addOrReplaceChild("back_pole_r1",
                 CubeListBuilder.create().texOffs(0, 0).mirror()
                         .addBox(-1.5F, -15.0F, -1.5F, 3.0F, 30.0F, 3.0F),
-                PartPose.offsetAndRotation(-47.5F, -14.0F, -3.25F, 0.0F, 1.5708F, 0.0F));
+                PartPose.offsetAndRotation(-47.5F, -14.0F, -3.25F, 0.0F, 1.5708F, 0.0F)
+        );
         Poles.addOrReplaceChild("front_pole_r1",
                 CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-1.0F, -31.0F, -3.0F, 3.0F, 30.0F, 3.0F),
-                PartPose.offsetAndRotation(6.0F, 2.0F, -3.75F, 0.0F, -1.5708F, 0.0F));
+                PartPose.offsetAndRotation(6.0F, 2.0F, -3.75F, 0.0F, -1.5708F, 0.0F)
+        );
         Stakes.addOrReplaceChild("stake_r1",
                 CubeListBuilder.create().texOffs(12, 0)
                         .addBox(-1.0F, -5.0F, -0.95F, 3.0F, 5.0F, 3.0F),
-                PartPose.offsetAndRotation(-49.0F, 2.0F, -56.0F, 0.0F, -1.5708F, 0.0F));
+                PartPose.offsetAndRotation(-49.0F, 2.0F, -56.0F, 0.0F, -1.5708F, 0.0F)
+        );
         Stakes.addOrReplaceChild("stake_r2",
                 CubeListBuilder.create().texOffs(12, 0)
                         .addBox(-1.0F, -5.0F, -0.95F, 3.0F, 5.0F, 3.0F),
-                PartPose.offsetAndRotation(-49.0F, 2.0F, -2.0F, 0.0F, -1.5708F, 0.0F));
+                PartPose.offsetAndRotation(-49.0F, 2.0F, -2.0F, 0.0F, -1.5708F, 0.0F)
+        );
         Stakes.addOrReplaceChild("stake_r3",
                 CubeListBuilder.create().texOffs(12, 0)
                         .addBox(-1.0F, -5.0F, -1.05F, 3.0F, 5.0F, 3.0F),
-                PartPose.offsetAndRotation(10.0F, 2.0F, -56.0F, 0.0F, -1.5708F, 0.0F));
+                PartPose.offsetAndRotation(10.0F, 2.0F, -56.0F, 0.0F, -1.5708F, 0.0F)
+        );
         Stakes.addOrReplaceChild("stake_r4",
                 CubeListBuilder.create().texOffs(12, 0)
                         .addBox(-1.0F, -5.0F, -1.05F, 3.0F, 5.0F, 3.0F),
-                PartPose.offsetAndRotation(10.0F, 2.0F, -2.0F, 0.0F, -1.5708F, 0.0F));
+                PartPose.offsetAndRotation(10.0F, 2.0F, -2.0F, 0.0F, -1.5708F, 0.0F)
+        );
 
         return LayerDefinition.create(meshdefinition, 128, 128);
     }

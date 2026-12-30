@@ -1,10 +1,10 @@
 package net.meander.subtlyd.world.item;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.core.component.DataComponentsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.ItemTagsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.ai.attributes.AttributesSD;
 import net.meander.subtlyd.world.item.component.StealthWeapon;
 import net.minecraft.core.component.DataComponentMap;
@@ -119,7 +119,7 @@ public abstract class ItemSD extends Item {
     }
 
     public static void modifyComponents() {
-        SharedConstantsSD.LOGGER.debug("Modifying item components...");
+        UtilSD.LOGGER.debug("Modifying item components...");
         modifyRarity();
         modifyConsumable();
         modifyStackSize();

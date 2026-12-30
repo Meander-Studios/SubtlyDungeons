@@ -86,6 +86,7 @@ public class AdventureAdvancementsSD {
                 .addCriterion("do_stealth_attack", StealthAttackTrigger.TriggerInstance.stealthAttack(
                         EntityPredicate.Builder.entity().located(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(registryLookup.lookupOrThrow(Registries.BLOCK), BlockTagsSD.TALL_PLANTS)))))
                 .save(consumer, IdentifierSD.identifier("adventure/stealth_attack"));
+
         AdvancementHolder createConduit = Advancement.Builder.advancement()
                 .parent(root)
                 .display(
@@ -99,6 +100,7 @@ public class AdventureAdvancementsSD {
                 )
                 .addCriterion("conduit", ConstructConduitTrigger.TriggerInstance.constructedConduit())
                 .save(consumer, IdentifierSD.identifier("adventure/create_conduit"));
+
         Advancement.Builder.advancement()
                 .parent(createConduit)
                 .display(

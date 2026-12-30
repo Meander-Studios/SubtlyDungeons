@@ -1,6 +1,6 @@
 package net.meander.subtlyd.mixin.client.gui.screens.worldselection;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;

@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.client.resources;
 
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.SplashManager;
 import net.minecraft.network.chat.Component;
@@ -46,7 +46,7 @@ public class SplashManagerMixin {
                 }
             }
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Failed to load custom splash text: {}", e.getMessage());
+            UtilSD.LOGGER.error("Failed to load custom splash text: {}", e.getMessage());
         }
         cir.setReturnValue(newSplashes);
     }

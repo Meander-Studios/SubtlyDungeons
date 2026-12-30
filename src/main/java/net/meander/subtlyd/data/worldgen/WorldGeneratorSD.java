@@ -8,7 +8,6 @@ import com.mojang.serialization.JsonOps;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.biome.v1.ModificationPhase;
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;
 import net.meander.subtlyd.data.worldgen.features.FeatureUtilsSD;
 import net.meander.subtlyd.data.worldgen.placement.AquaticPlacementsSD;
@@ -16,6 +15,7 @@ import net.meander.subtlyd.data.worldgen.placement.MiscOverworldPlacementsSD;
 import net.meander.subtlyd.data.worldgen.placement.VegetationPlacementsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.BiomeTagsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.entity.SpawnPlacementsSD;
 import net.minecraft.SharedConstants;
@@ -435,7 +435,7 @@ public class WorldGeneratorSD implements DataProvider {
             )));
             modifyTrees(provider, packRoot, ops);
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Failed to generate dynamic datapack at runtime: {}", e.getMessage());
+            UtilSD.LOGGER.error("Failed to generate dynamic datapack at runtime: {}", e.getMessage());
         }
     }
 
@@ -478,7 +478,7 @@ public class WorldGeneratorSD implements DataProvider {
             futures.add(DataProvider.saveStable(cache, offset, offsetPath));
             modifyTrees(provider, outputFolder, ops, cache, futures);
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Failed to execute datagen tasks: {}", e.getMessage());
+            UtilSD.LOGGER.error("Failed to execute datagen tasks: {}", e.getMessage());
         }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
@@ -495,12 +495,12 @@ public class WorldGeneratorSD implements DataProvider {
         private static final Vector3f FOG_COLOR_SOGGY = ARGB.vector3fFromRGB24(0xCAE8E6);
 
         public static void run() {
-            SharedConstantsSD.LOGGER.debug("Modifying world generation...");
+            UtilSD.LOGGER.debug("Modifying world generation...");
             FeatureUtilsSD.registration();
             SpawnPlacementsSD.registration();
             modifyFog();
             modifySwampLike();
-            modifyForestLike();
+            modifyWoodland();
             modifyPlainsLike();
             modifySavannaLike();
             modifyCold();
@@ -528,10 +528,11 @@ public class WorldGeneratorSD implements DataProvider {
                         biomeModificationContext.getMobSpawnSettings().addSpawn(EntityTypes.FROG, 14, new UniformInt(2, 5));
                     });
             BiomeModifications.create(mangroveSwampAtmosphere).add(ModificationPhase.REPLACEMENTS, BiomeSelectors.includeByKey(Biomes.MANGROVE_SWAMP),
-                    (_, biomeModificationContext) -> biomeModificationContext.getAttributes().set(EnvironmentAttributes.SKY_COLOR, SKY_COLOR));
+                    (_, biomeModificationContext) -> biomeModificationContext.getAttributes().set(EnvironmentAttributes.SKY_COLOR, SKY_COLOR)
+            );
         }
 
-        private static void modifyForestLike() {
+        private static void modifyWoodland() {
             final Identifier patchBirchGrass = IdentifierSD.identifier("patch_birch_grass");
             final Identifier darkForestAtmosphere = IdentifierSD.identifier("dark_forest_atmosphere");
 

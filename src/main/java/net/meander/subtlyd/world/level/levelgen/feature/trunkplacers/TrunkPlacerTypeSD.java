@@ -15,5 +15,7 @@ public class TrunkPlacerTypeSD {
         return TrunkPlacerType.register(IdentifierSD.identifier(name).toString(), codec);
     }
 
-    public static void registration() {}
+    public static void registration() {
+
+    }
 }

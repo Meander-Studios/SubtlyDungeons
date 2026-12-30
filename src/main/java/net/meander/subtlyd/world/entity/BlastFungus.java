@@ -42,6 +42,7 @@ public class BlastFungus extends ThrowableItemProjectile {
 
     private ParticleOptions getParticle() {
         ItemStack item = getItem();
+
         return item.isEmpty() ? ParticleTypes.CRIMSON_SPORE : new ItemParticleOption(ParticleTypes.ITEM, ItemStackTemplate.fromNonEmptyStack(item));
     }
 

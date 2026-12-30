@@ -40,10 +40,10 @@ public class BlockModelGeneratorsSD {
      * @param baseBlock The original block to obtain a texture from.
      * @param newBlock The custom block that the texture will be mapped to.
      */
-    private void generatePillarSlabFromVanilla(Block baseBlock, Block newBlock, boolean sideSuffix) {
+    private void generatePillarSlabFromVanilla(Block baseBlock, Block newBlock, boolean hasSideSuffix) {
         MultiVariant fullBlockModel = BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(baseBlock));
         Identifier top = TextureMapping.getBlockTexture(baseBlock, "_top").sprite();
-        Identifier side = TextureMapping.getBlockTexture(baseBlock, sideSuffix ? "_side" : "").sprite();
+        Identifier side = TextureMapping.getBlockTexture(baseBlock, hasSideSuffix ? "_side" : "").sprite();
 
         TextureMapping slabTextures = new TextureMapping().put(TextureSlot.BOTTOM, new Material(top)).put(TextureSlot.TOP, new Material(top)).put(TextureSlot.SIDE, new Material(side));
         MultiVariant blockBottom = BlockModelGenerators.plainVariant(ModelTemplates.SLAB_BOTTOM.create(newBlock, slabTextures, blockModelGenerators.modelOutput));

@@ -82,6 +82,7 @@ public class HeavyShieldSpecialRenderer implements SpecialModelRenderer<DataComp
     @Override
     public void getExtents(final Consumer<Vector3fc> output) {
         PoseStack poseStack = new PoseStack();
+
         model.root().getExtentsForGui(poseStack, output);
     }
 

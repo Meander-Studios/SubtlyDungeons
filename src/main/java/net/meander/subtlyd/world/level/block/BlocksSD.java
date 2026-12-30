@@ -1,8 +1,8 @@
 package net.meander.subtlyd.world.level.block;
 
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.core.cauldron.CauldronInteractionsSD;
 import net.meander.subtlyd.references.BlockItemIdsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -159,7 +159,7 @@ public class BlocksSD {
     public static final Block DYE_CAULDRON = Blocks.register(BlockItemIdsSD.DYE_CAULDRON, DyeCauldronBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAULDRON));
 
     public static void registration() {
-        SharedConstantsSD.LOGGER.debug("Registering blocks...");
+        UtilSD.LOGGER.debug("Registering blocks...");
         BlockSD.registerEvents();
     }
 

@@ -12,7 +12,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 public final class InvisibleArmorButton extends AbstractButton {
-    public boolean isArmorHidden;
     private static final WidgetSprites HIDDEN_SPRITES = new WidgetSprites(
             IdentifierSD.identifier("armor_hidden"),
             IdentifierSD.identifier("armor_hidden_highlighted")
@@ -22,6 +21,7 @@ public final class InvisibleArmorButton extends AbstractButton {
             IdentifierSD.identifier("armor_visible_highlighted")
     );
     private final Runnable onToggle;
+    public boolean isArmorHidden;
 
     public InvisibleArmorButton(int x, int y, int width, int height, boolean initialHidden, Runnable onToggle) {
         super(x, y, width, height, Component.empty());

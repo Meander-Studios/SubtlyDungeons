@@ -148,7 +148,6 @@
     "client.renderer.entity.state.EntityRenderStateMixin",
     "client.renderer.entity.state.HumanoidRenderStateMixin",
     "client.renderer.entity.state.LivingEntityRenderStateMixin",
-    "client.renderer.entity.state.ThrownTridentRenderStateMixin",
     "client.renderer.entity.state.UndeadRenderStateMixin",
     "client.renderer.extract.LevelExtractorMixin",
     "client.renderer.feature.FlameFeatureRendererMixin",

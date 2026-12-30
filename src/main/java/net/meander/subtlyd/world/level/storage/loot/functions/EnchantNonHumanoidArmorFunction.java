@@ -21,7 +21,10 @@ import java.util.Optional;
  * @see EnchantRandomlyFunction
  */
 public class EnchantNonHumanoidArmorFunction extends LootItemConditionalFunction {
-    public static final MapCodec<EnchantNonHumanoidArmorFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).apply(instance, EnchantNonHumanoidArmorFunction::new));
+    public static final MapCodec<EnchantNonHumanoidArmorFunction> MAP_CODEC = RecordCodecBuilder.mapCodec(
+            instance -> commonFields(instance)
+                    .apply(instance, EnchantNonHumanoidArmorFunction::new)
+    );
 
     protected EnchantNonHumanoidArmorFunction(Optional<Holder<LootItemCondition>> condition) {
         super(condition);

@@ -1,7 +1,7 @@
 package net.meander.subtlyd.world.level.biome;
 
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
@@ -14,7 +14,7 @@ public class BiomesSD {
     public static final ResourceKey<Biome> WARM_RIVER = register("warm_river");
 
     public static void registration() {
-        SharedConstantsSD.LOGGER.debug("Registering biomes...");
+        UtilSD.LOGGER.debug("Registering biomes...");
     }
 
     private static ResourceKey<Biome> register(final String name) {

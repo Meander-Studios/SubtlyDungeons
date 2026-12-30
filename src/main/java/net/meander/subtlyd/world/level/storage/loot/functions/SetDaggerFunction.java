@@ -47,6 +47,7 @@ public class SetDaggerFunction extends LootItemConditionalFunction {
                 } else if (itemStack.is(Items.NETHERITE_SWORD)) {
                     newStack = ItemsSD.NETHERITE_DAGGER.getDefaultInstance();
                 }
+
                 newStack.applyComponents(itemStack.getComponentsPatch());
             } else if (itemStack.is(ItemTags.SPEARS)) {
                 if (itemStack.is(Items.WOODEN_SPEAR)) {
@@ -64,6 +65,7 @@ public class SetDaggerFunction extends LootItemConditionalFunction {
                 } else if (itemStack.is(Items.NETHERITE_SPEAR)) {
                     newStack = ItemsSD.NETHERITE_DAGGER.getDefaultInstance();
                 }
+
                 newStack.applyComponents(itemStack.getComponentsPatch());
             }
         }

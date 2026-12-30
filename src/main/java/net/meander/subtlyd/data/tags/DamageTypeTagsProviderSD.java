@@ -22,10 +22,7 @@ public class DamageTypeTagsProviderSD extends FabricTagsProvider<DamageType> {
     @Override
     protected void addTags(HolderLookup.Provider registries) {
         tag(DamageTypeTagsSD.IS_OCCULT)
-                .add(DamageTypes.MAGIC)
-                .add(DamageTypes.INDIRECT_MAGIC)
-                .add(DamageTypes.SONIC_BOOM)
-                .add(DamageTypes.THORNS)
+                .addOptionalTag(DamageTypeTags.WITCH_RESISTANT_TO)
                 .add(DamageTypes.WITHER);
         tag(DamageTypeTagsSD.CAUSES_FLOCK_PANIC)
                 .addOptionalTag(DamageTypeTags.PANIC_CAUSES)

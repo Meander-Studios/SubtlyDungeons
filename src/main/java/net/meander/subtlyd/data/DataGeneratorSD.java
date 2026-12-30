@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.meander.subtlyd.client.camera.shake.CameraShakeEventData;
 import net.meander.subtlyd.client.data.AtlasProviderSD;
 import net.meander.subtlyd.client.data.models.ModelGeneratorSD;
-import net.meander.subtlyd.client.data.models.PotionModelGeneratorsSD;
+import net.meander.subtlyd.client.data.models.PotionModelProviderSD;
 import net.meander.subtlyd.core.registries.RegistriesSD;
 import net.meander.subtlyd.data.advancements.AdvancementProviderSD;
 import net.meander.subtlyd.data.loot.packs.BlockLootSD;
@@ -43,7 +43,7 @@ public class DataGeneratorSD implements DataGeneratorEntrypoint {
 
     private void assets(FabricDataGenerator.Pack pack) {
         pack.addProvider((DataProvider.Factory<AtlasProviderSD>) AtlasProviderSD::new);
-        pack.addProvider(PotionModelGeneratorsSD::new);
+        pack.addProvider(PotionModelProviderSD::new);
         pack.addProvider(ModelGeneratorSD::new);
         pack.addProvider(TooltipTutorialProvider::new);
         pack.addProvider(LanguageProviderSD::new);

@@ -47,6 +47,7 @@ public class AmbientAirBlockSoundsPlayer {
             }
 
             sidesChecked++;
+
             int remainingSides = HORIZONTAL_DIRECTIONS - sidesChecked;
             int potentialMatches = remainingSides + matchingBlocksFound;
             boolean canStillFindRequiredSoundTriggerBlocks = potentialMatches >= SURROUNDING_BLOCKS_PLAY_SOUND_THRESHOLD;

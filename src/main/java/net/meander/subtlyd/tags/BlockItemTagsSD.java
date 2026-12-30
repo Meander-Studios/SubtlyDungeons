@@ -5,7 +5,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockItemTagId;
 
 /**
- * @see net.minecraft.tags.BlockTags
+ * @see net.minecraft.tags.BlockItemTags
  */
 public class BlockItemTagsSD {
     public static final BlockItemTagId STONE_TILES = create("stone_tiles");

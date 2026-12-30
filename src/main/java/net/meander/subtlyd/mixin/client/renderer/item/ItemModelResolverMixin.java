@@ -1,9 +1,9 @@
 package net.meander.subtlyd.mixin.client.renderer.item;
 
-import net.meander.subtlyd.client.renderer.entity.state.ChargedTridentState;
+import net.meander.subtlyd.client.renderer.entity.state.ThrownTridentRenderStateSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.tags.PotionTagsSD;
-import net.meander.subtlyd.world.item.ItemHelperSD;
+import net.meander.subtlyd.world.item.ItemStackHelperSD;
 import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.core.Holder;
@@ -28,14 +28,16 @@ public class ItemModelResolverMixin {
     @Inject(method = "updateForTopItem", at = @At("TAIL"))
     private void updateTridentAura(ItemStackRenderState output, ItemStack item, ItemDisplayContext displayContext, Level level, ItemOwner owner, int seed, CallbackInfo ci) {
         if (item.is(Items.TRIDENT)) {
+            ThrownTridentRenderStateSD state = (ThrownTridentRenderStateSD) output;
+
             if (owner instanceof LivingEntity livingEntity) {
-                if (livingEntity.getTicksUsingItem() >= ItemHelperSD.CHANNELING_CHARGE_TIME && ItemHelperSD.canChargeChanneling(level, livingEntity, item)) {
-                    ((ChargedTridentState.Accessor) output).setCharged(true);
+                if (livingEntity.getTicksUsingItem() >= ItemStackHelperSD.CHANNELING_CHARGE_TIME && ItemStackHelperSD.canChargeChanneling(level, livingEntity, item)) {
+                    state.setCharged(true);
                     return;
                 }
             }
 
-            ((ChargedTridentState.Accessor) output).setCharged(false);
+            state.setCharged(false);
         }
     }
 
@@ -75,6 +77,7 @@ public class ItemModelResolverMixin {
                 }
             }
         }
+
         return item;
     }
 }

@@ -24,11 +24,12 @@ import java.util.Optional;
 
 public record LeavesBlockSnowTransition(Map<Identifier, Identifier> textures) implements SpriteSource {
     private static final Logger LOGGER = LogUtils.getLogger();
-    public static final MapCodec<LeavesBlockSnowTransition> MAP_CODEC = RecordCodecBuilder.mapCodec(i ->
-            i.group(Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC)
+    public static final MapCodec<LeavesBlockSnowTransition> MAP_CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(
+                    Codec.unboundedMap(Identifier.CODEC, Identifier.CODEC)
                             .fieldOf("textures")
-                            .forGetter(LeavesBlockSnowTransition::textures))
-                    .apply(i, LeavesBlockSnowTransition::new)
+                            .forGetter(LeavesBlockSnowTransition::textures)
+                    ).apply(instance, LeavesBlockSnowTransition::new)
     );
 
     public static Identifier stageId(final Identifier snowy, final int stage) {

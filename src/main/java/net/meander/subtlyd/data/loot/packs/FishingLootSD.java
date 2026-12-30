@@ -1,6 +1,6 @@
 package net.meander.subtlyd.data.loot.packs;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.predicates.LocationPredicate;
 import net.minecraft.core.HolderLookup;
@@ -29,7 +29,7 @@ public class FishingLootSD {
         try {
             modify(registry, table -> overwriteFishPool(table, lookupProvider));
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Failed registry lookup: {}", e.getMessage());
+            UtilSD.LOGGER.error("Failed registry lookup: {}", e.getMessage());
         }
     }
 
@@ -39,7 +39,7 @@ public class FishingLootSD {
 
     private static void overwriteFishPool(LootTable table, HolderLookup.Provider lookupProvider) {
         HolderLookup.RegistryLookup<Biome> biomeLookup = lookupProvider.lookupOrThrow(Registries.BIOME);
-        LootPool customPool = LootPool.lootPool()
+        LootPool biomeDependentPool = LootPool.lootPool()
                 .add(LootItem.lootTableItem(Items.COD)
                         .when(LocationCheck.checkLocation(LocationPredicate.Builder.location().setBiomes(HolderSet.direct(
                                 biomeLookup.getOrThrow(Biomes.COLD_OCEAN),
@@ -149,7 +149,7 @@ public class FishingLootSD {
                 .build();
         List<LootPool> newPools = new ArrayList<>();
 
-        newPools.add(customPool);
+        newPools.add(biomeDependentPool);
 
         table.pools = newPools;
     }

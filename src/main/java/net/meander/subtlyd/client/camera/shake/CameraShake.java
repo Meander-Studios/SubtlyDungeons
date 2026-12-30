@@ -1,8 +1,8 @@
 package net.meander.subtlyd.client.camera.shake;
 
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.core.registries.RegistriesSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Registry;
 import net.minecraft.sounds.SoundEvent;
@@ -23,6 +23,10 @@ public class CameraShake {
         }
     }
 
+    public static void stop() {
+        remainingDuration = 0;
+        intensity = 0.0F;
+    }
 
     public static float getShakeIntensity() {
         if (remainingDuration <= 0 || intensity <= 0) {
@@ -103,14 +107,9 @@ public class CameraShake {
                         }
                     }
                 } catch (Exception e) {
-                    SharedConstantsSD.LOGGER.error("Failed to load shake event: {}", e.getMessage());
+                    UtilSD.LOGGER.error("Failed to load shake event: {}", e.getMessage());
                 }
             }
         }
-    }
-
-    public static void stop() {
-        remainingDuration = 0;
-        intensity = 0.0F;
     }
 }

@@ -1,6 +1,6 @@
 package net.meander.subtlyd.resources;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.minecraft.resources.Identifier;
 
 import java.util.function.Predicate;

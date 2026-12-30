@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.client.renderer.item;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.meander.subtlyd.client.renderer.entity.state.ChargedTridentState;
+import net.meander.subtlyd.client.renderer.entity.state.ThrownTridentRenderStateSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.object.projectile.TridentModel;
@@ -24,7 +24,7 @@ public class TridentSpecialRendererMixin {
     private void renderElectricity(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor, CallbackInfo ci) {
         Minecraft minecraft = Minecraft.getInstance();
 
-        if (minecraft.player != null && ChargedTridentState.CHANNELING_CHARGE.get()) {
+        if (minecraft.player != null && ThrownTridentRenderStateSD.CHANNELING_CHARGE.get()) {
             float scrollTime = (float) minecraft.player.tickCount + minecraft.getDeltaTracker().getGameTimeDeltaTicks();
             float uVOffset = scrollTime * 0.01F;
             RenderType auraRenderType = RenderTypes.energySwirl(IdentifierSD.identifier("textures/item/electric_charge.png"), uVOffset, uVOffset);

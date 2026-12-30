@@ -77,11 +77,14 @@ public class EntityTypeSD {
             case Chicken chicken -> temperatureVariant = chicken.getVariant();
             case Frog frog -> temperatureVariant = frog.getVariant();
             case Rabbit rabbit -> temperatureVariant = rabbit.getVariant();
+
             case Wolf wolf -> {
                 Holder<WolfVariant> holder = wolf.get(DataComponents.WOLF_VARIANT);
                 temperatureVariant = holder != null ? holder.unwrapKey().orElse(null) : null;
             }
+
             case Fox fox -> temperatureVariant = fox.getVariant();
+
             case null, default -> {
                 return null;
             }

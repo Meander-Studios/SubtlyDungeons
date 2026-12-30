@@ -1,6 +1,6 @@
 package net.meander.subtlyd.client.camera;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.meander.subtlyd.network.protocol.CameraPacketPayload;
 import net.meander.subtlyd.network.protocol.CameraPacketPayload.*;
 import net.minecraft.client.CameraType;
@@ -29,10 +29,6 @@ public class CameraDirector {
     private static Pose last = new Pose(Vec3.ZERO, 0.0F, 0.0F);
     private static Pose from = last;
     private static Pose goal = last;
-
-    public record Pose(Vec3 position, float yRot, float xRot) {
-
-    }
 
     public static void handle(CameraPacketPayload payload) {
         update();
@@ -109,16 +105,16 @@ public class CameraDirector {
         }
     }
 
-    public static Pose apply(Pose vanilla, Vec3 eyePosition, float partialTicks) {
+    public static Pose apply(Pose originalPose, Vec3 eyePosition, float partialTicks) {
         update();
-        Pose pose = vanilla;
+        Pose pose = originalPose;
 
         if (level != null) {
             Entity attached = level.getEntity(attachedId);
 
             if (attached != null) {
-                Vec3 offset = vanilla.position().subtract(eyePosition);
-                pose = new Pose(attached.getEyePosition(partialTicks).add(offset), vanilla.yRot(), vanilla.xRot());
+                Vec3 offset = originalPose.position().subtract(eyePosition);
+                pose = new Pose(attached.getEyePosition(partialTicks).add(offset), originalPose.yRot(), originalPose.xRot());
             }
 
             if (free != null) {
@@ -169,12 +165,12 @@ public class CameraDirector {
         return progress;
     }
 
-    public static float modifyFov(float vanillaFov) {
-        float result = vanillaFov;
+    public static float modifyFov(float originalFov) {
+        float result = originalFov;
 
         if (fov != null) {
-            float start = fovFrom != null ? fovFrom : vanillaFov;
-            result = Mth.lerp(progress(fovStart, fov.ease()), start, fov.value().orElse(vanillaFov));
+            float start = fovFrom != null ? fovFrom : originalFov;
+            result = Mth.lerp(progress(fovStart, fov.ease()), start, fov.value().orElse(originalFov));
         }
 
         lastFov = result;
@@ -205,5 +201,9 @@ public class CameraDirector {
         }
 
         return color;
+    }
+
+    public record Pose(Vec3 position, float yRot, float xRot) {
+
     }
 }

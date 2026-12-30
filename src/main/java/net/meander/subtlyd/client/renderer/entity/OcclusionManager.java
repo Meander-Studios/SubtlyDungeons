@@ -17,8 +17,8 @@ import java.util.Map;
 import java.util.function.Predicate;
 
 public class OcclusionManager {
-    public static final double STEP_SIZE = 0.75;
     public static final int MAX_CHECKS_PER_FRAME = 24;
+    public static final double STEP_SIZE = 0.75;
     private static final double MOVEMENT_THRESHOLD_SQR = 0.01;
     private static final double VOXEL_STEP_SIZE = 0.5;
     private static final OcclusionManager INSTANCE = new OcclusionManager();
@@ -27,6 +27,7 @@ public class OcclusionManager {
     private int currentFrameChecks = 0;
 
     private OcclusionManager() {
+
     }
 
     public static OcclusionManager getInstance() {
@@ -202,5 +203,6 @@ public class OcclusionManager {
     }
 
     private record OcclusionState(boolean isOccluded, Vec3 prevCameraPos, Vec3 prevEntityPos, boolean isDirty) {
+
     }
 }

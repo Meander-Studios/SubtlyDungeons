@@ -7,8 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 
-
-public class ItemHelperSD {
+public class ItemStackHelperSD {
     public static final int CHANNELING_CHARGE_TIME = 80;
 
     public static boolean canChargeChanneling(Level level, LivingEntity livingEntity, ItemStack itemStack) {

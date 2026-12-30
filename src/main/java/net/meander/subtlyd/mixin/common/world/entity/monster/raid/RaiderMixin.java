@@ -1,6 +1,6 @@
 package net.meander.subtlyd.mixin.common.world.entity.monster.raid;
 
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.DifficultyInstance;
@@ -95,7 +95,7 @@ public class RaiderMixin {
                         mainHandItem.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).wrapAsHolder(flameEnchantment.get()), 1);
                     }
                 } catch (Exception e) {
-                    SharedConstantsSD.LOGGER.error("Failed to set enchantment: {}", e.getMessage());
+                    UtilSD.LOGGER.error("Failed to set enchantment: {}", e.getMessage());
                 }
             }
 

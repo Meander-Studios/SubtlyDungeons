@@ -1,9 +1,9 @@
 package net.meander.subtlyd.client.gui.screens;
 
 import com.mojang.datafixers.util.Pair;
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.gui.components.RatioSliderButton;
 import net.meander.subtlyd.data.worldgen.WorldGeneratorSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -36,10 +36,10 @@ public class CustomTerrainSettingsScreen extends Screen {
     private final Minecraft minecraft = Minecraft.getInstance();
     private final HeaderAndFooterLayout layout = new HeaderAndFooterLayout(this, 33, 33);
     public final double currentMaster;
-    public final double currentContinent;
-    public final double currentBiome;
-    public final double currentErosion;
-    public final double currentOceanDepth;
+    private final double currentContinent;
+    private final double currentBiome;
+    private final double currentErosion;
+    private final double currentOceanDepth;
     private SliderList list;
     private AbstractSliderButton continentSlider;
     private AbstractSliderButton biomeSlider;
@@ -49,11 +49,11 @@ public class CustomTerrainSettingsScreen extends Screen {
     public CustomTerrainSettingsScreen(Screen lastScreen) {
         super(Component.translatable("createWorld.custom.title"));
         this.lastScreen = lastScreen;
-        this.currentMaster = CustomTerrainSettings.masterScale;
-        this.currentContinent = CustomTerrainSettings.continentScale;
-        this.currentBiome = CustomTerrainSettings.biomeScale;
-        this.currentErosion = CustomTerrainSettings.erosionScale;
-        this.currentOceanDepth = CustomTerrainSettings.oceanDepthScale;
+        currentMaster = CustomTerrainSettings.masterScale;
+        currentContinent = CustomTerrainSettings.continentScale;
+        currentBiome = CustomTerrainSettings.biomeScale;
+        currentErosion = CustomTerrainSettings.erosionScale;
+        currentOceanDepth = CustomTerrainSettings.oceanDepthScale;
     }
 
     @Override
@@ -162,7 +162,7 @@ public class CustomTerrainSettingsScreen extends Screen {
                 createScreen.applyNewPackConfig(
                         tempRepo,
                         getWorldDataConfiguration(config),
-                        (_) -> SharedConstantsSD.LOGGER.error("Minecraft aborted datapack reload! Malformed JSON syntax.")
+                        (_) -> UtilSD.LOGGER.error("Minecraft aborted datapack reload! Malformed JSON syntax.")
                 );
             }
         } else {

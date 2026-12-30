@@ -22,14 +22,16 @@ public class StealthAttackTrigger extends SimpleCriterionTrigger<StealthAttackTr
     public void trigger(final ServerPlayer player, final Entity victim) {
         LootContext victimContext = EntityPredicate.createContext(player, victim);
 
-        trigger(player, t -> t.matches(victimContext));
+        trigger(player, instance -> instance.matches(victimContext));
     }
 
     public record TriggerInstance(Optional<Holder<LootItemCondition>> player, Optional<Holder<LootItemCondition>> victim) implements SimpleCriterionTrigger.SimpleInstance {
-        public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                LootItemCondition.CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player),
-                LootItemCondition.CODEC.optionalFieldOf("victim").forGetter(TriggerInstance::victim)
-        ).apply(instance, TriggerInstance::new));
+        public static final Codec<TriggerInstance> CODEC = RecordCodecBuilder.create(
+                instance -> instance.group(
+                        LootItemCondition.CODEC.optionalFieldOf("player").forGetter(TriggerInstance::player),
+                        LootItemCondition.CODEC.optionalFieldOf("victim").forGetter(TriggerInstance::victim)
+                ).apply(instance, TriggerInstance::new)
+        );
 
         public static Criterion<TriggerInstance> stealthAttack(final EntityPredicate.Builder playerPredicate) {
             return CriteriaTriggersSD.STEALTH_ATTACK.createCriterion(

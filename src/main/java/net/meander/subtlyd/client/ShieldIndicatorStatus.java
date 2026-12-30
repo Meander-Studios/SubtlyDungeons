@@ -6,6 +6,9 @@ import net.minecraft.util.ByIdMap;
 
 import java.util.function.IntFunction;
 
+/**
+ * @see net.minecraft.client.AttackIndicatorStatus
+ */
 public enum ShieldIndicatorStatus {
 	OFF(0, "options.off"),
 	CROSSHAIR(1, "options.block.crosshair"),

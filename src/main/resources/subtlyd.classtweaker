@@ -33,6 +33,9 @@ accessible method net/minecraft/client/Options operateOnLevelExtractor (Ljava/ut
 accessible field net/minecraft/client/model/geom/LayerDefinitions INNER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
 accessible field net/minecraft/client/model/geom/LayerDefinitions OUTER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
 
+# Advancements
+accessible method net/minecraft/advancements/triggers/CriteriaTriggers register (Ljava/lang/String;Lnet/minecraft/advancements/triggers/CriterionTrigger;)Lnet/minecraft/advancements/triggers/CriterionTrigger;
+
 # World
 ## Level
 ### Blocks
@@ -140,6 +143,8 @@ inject-interface net/minecraft/client/Options net/meander/subtlyd/client/Options
 
 ## Renderer
 inject-interface net/minecraft/client/renderer/entity/state/HumanoidRenderState net/meander/subtlyd/client/renderer/entity/state/HumanoidRenderStateSD
+inject-interface net/minecraft/client/renderer/entity/state/ThrownTridentRenderState net/meander/subtlyd/client/renderer/entity/state/ThrownTridentRenderStateSD
+
 
 ## Multiplayer
 inject-interface net/minecraft/client/multiplayer/ClientLevel net/meander/subtlyd/client/multiplayer/ClientLevelSD

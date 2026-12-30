@@ -4,7 +4,7 @@ import com.mojang.datafixers.DataFix;
 import com.mojang.datafixers.TypeRewriteRule;
 import com.mojang.datafixers.schemas.Schema;
 import com.mojang.datafixers.types.Type;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.minecraft.util.datafix.fixes.References;
 
 import java.util.Optional;
@@ -34,6 +34,7 @@ public class TentEntityColorComponentFix extends DataFix {
                     return dynamic.set("id", dynamic.createString(newId)).set("color", dynamic.createString(color));
                 }
             }
+
             return dynamic;
         });
     }

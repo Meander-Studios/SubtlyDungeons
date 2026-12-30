@@ -12,6 +12,9 @@ import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.timeline.Timeline;
 
+/**
+ * @see net.minecraft.world.timeline.Timelines
+ */
 public interface TimelinesSD {
     ResourceKey<Timeline> TIME_MARKERS = ResourceKey.create(Registries.TIMELINE, IdentifierSD.identifier("time_markers"));
 

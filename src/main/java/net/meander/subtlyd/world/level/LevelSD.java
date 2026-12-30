@@ -3,8 +3,8 @@ package net.meander.subtlyd.world.level;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents;
 import net.fabricmc.fabric.api.util.EventResult;
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.client.camera.shake.CameraShake;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.decoration.Tent;
 import net.minecraft.world.entity.LivingEntity;
 
@@ -23,6 +23,7 @@ public interface LevelSD {
             if (Tent.getTent(livingEntity, false) != null) {
                 return EventResult.ALLOW;
             }
+
             return EventResult.PASS;
         });
 
@@ -30,12 +31,12 @@ public interface LevelSD {
     }
 
     static void registerEvents() {
-        SharedConstantsSD.LOGGER.debug("Registering level events...");
+        UtilSD.LOGGER.debug("Registering level events...");
         registerSleepEvents();
     }
 
     static void registerClientEvents() {
-        SharedConstantsSD.LOGGER.debug("Registering client events...");
+        UtilSD.LOGGER.debug("Registering client events...");
         registerClientTickEvents();
     }
 }

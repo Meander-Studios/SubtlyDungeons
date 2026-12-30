@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.meander.subtlyd.resources.IdentifierSD;
+import net.meander.subtlyd.util.CommonColorsSD;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -27,15 +28,15 @@ import java.util.concurrent.CompletableFuture;
 /**
  * @see net.minecraft.client.data.models.ModelProvider
  */
-public class PotionModelGeneratorsSD implements DataProvider {
+public class PotionModelProviderSD implements DataProvider {
+    private static final String ARCHETYPE_CONICAL = "conical_bottle";
+    private static final String ARCHETYPE_SPHERICAL = "spherical_bottle";
+    private static final String ARCHETYPE_VIAL = "vial_bottle";
     private final PackOutput.PathProvider itemsPath;
     private final PackOutput.PathProvider modelsPath;
     private final CompletableFuture<HolderLookup.Provider> completableFuture;
-    public static final String ARCHETYPE_CONICAL = "conical_bottle";
-    public static final String ARCHETYPE_SPHERICAL = "spherical_bottle";
-    public static final String ARCHETYPE_VIAL = "vial_bottle";
 
-    public PotionModelGeneratorsSD(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+    public PotionModelProviderSD(PackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         itemsPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "items");
         modelsPath = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/item/potion");
         completableFuture = registriesFuture;
@@ -55,9 +56,6 @@ public class PotionModelGeneratorsSD implements DataProvider {
     }
 
     private void modifyUncraftablePotion(CachedOutput writer, List<CompletableFuture<?>> futures, List<Item> potionTypes) {
-        final int magenta = 0xF800F8;
-        final int blue = 0x385DC6;
-
         List<Potion> blankPotions = List.of(Potions.WATER.value(), Potions.MUNDANE.value(), Potions.AWKWARD.value(), Potions.THICK.value());
         Identifier selectType = Identifier.withDefaultNamespace("select");
         Identifier component = Identifier.withDefaultNamespace("component");
@@ -74,11 +72,11 @@ public class PotionModelGeneratorsSD implements DataProvider {
                 Identifier blankPotionId = BuiltInRegistries.POTION.getKey(blankPotion);
 
                 if (blankPotionId != null) {
-                    cases.add(new PotionCase(Map.of("potion", blankPotionId), new SimpleModel(modelType, baseModelId, List.of(new Tint(potionTint, blue)))));
+                    cases.add(new PotionCase(Map.of("potion", blankPotionId), new SimpleModel(modelType, baseModelId, List.of(new Tint(potionTint, CommonColorsSD.LIQUID_COLORS.blue())))));
                 }
             }
 
-            SelectModel selectModel = new SelectModel(selectType, component, potionContents, cases, new SimpleModel(modelType, baseModelId, List.of(new Tint(potionTint, magenta))));
+            SelectModel selectModel = new SelectModel(selectType, component, potionContents, cases, new SimpleModel(modelType, baseModelId, List.of(new Tint(potionTint, CommonColorsSD.LIQUID_COLORS.magenta()))));
             ItemDef<SelectModel> itemDef = new ItemDef<>(selectModel);
             Path vanillaPath = itemsPath.json(potionId);
             JsonElement encodedJson = ItemDef.codec(SelectModel.CODEC).encodeStart(JsonOps.INSTANCE, itemDef).getOrThrow(IllegalStateException::new);
@@ -108,7 +106,7 @@ public class PotionModelGeneratorsSD implements DataProvider {
                         )
                 );
 
-                ItemDef<SimpleModel> itemDef = new ItemDef<>(new SimpleModel(modelType, IdentifierSD.identifier("item/potion/" + fileName), List.of(new Tint(potionTint, 16253176))));
+                ItemDef<SimpleModel> itemDef = new ItemDef<>(new SimpleModel(modelType, IdentifierSD.identifier("item/potion/" + fileName), List.of(new Tint(potionTint, CommonColorsSD.LIQUID_COLORS.magenta()))));
 
                 Path modelFilePath = modelsPath.json(IdentifierSD.identifier(fileName));
                 futures.add(DataProvider.saveStable(writer, TextureModel.CODEC.encodeStart(JsonOps.INSTANCE, model).getOrThrow(IllegalStateException::new), modelFilePath));

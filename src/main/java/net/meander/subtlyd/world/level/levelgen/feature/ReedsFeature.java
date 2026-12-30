@@ -15,8 +15,13 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 
-public record ReedsFeature(float probability) implements Feature{
-    public static final MapCodec<ReedsFeature> CODEC = RecordCodecBuilder.mapCodec((i) -> i.group(Codec.floatRange(0.0F, 1.0F).fieldOf("probability").forGetter(ReedsFeature::probability)).apply(i, ReedsFeature::new));
+public record ReedsFeature(float probability) implements Feature {
+    public static final MapCodec<ReedsFeature> CODEC = RecordCodecBuilder.mapCodec(
+            instance -> instance.group(
+                    Codec.floatRange(0.0F, 1.0F).
+                            fieldOf("probability").forGetter(ReedsFeature::probability)
+                    ).apply(instance, ReedsFeature::new)
+    );
 
     public MapCodec<ReedsFeature> codec() {
         return CODEC;
@@ -44,6 +49,7 @@ public record ReedsFeature(float probability) implements Feature{
                 placedAny = true;
             }
         }
+
         return placedAny;
     }
 }

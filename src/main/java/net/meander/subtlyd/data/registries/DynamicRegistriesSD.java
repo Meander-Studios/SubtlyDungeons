@@ -2,8 +2,8 @@ package net.meander.subtlyd.data.registries;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricDynamicRegistryProvider;
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.core.registries.RegistriesSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 
@@ -24,7 +24,7 @@ public class DynamicRegistriesSD extends FabricDynamicRegistryProvider {
             entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
             entries.addAll(registries.lookupOrThrow(Registries.TIMELINE));
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Failed to configure dynamic registries: {}", e.getMessage());
+            UtilSD.LOGGER.error("Failed to configure dynamic registries: {}", e.getMessage());
         }
     }
 

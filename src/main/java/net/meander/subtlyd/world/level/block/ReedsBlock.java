@@ -20,7 +20,10 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.jspecify.annotations.Nullable;
 
-public class ReedsBlock extends DoublePlantBlock implements BonemealableBlock, BonemealableAquaticPlant, LiquidBlockContainer {
+/**
+ * @see SeagrassBlock
+ */
+public class ReedsBlock extends DoublePlantBlock implements BonemealableBlock, BonemealableSemiAquaticBlock, LiquidBlockContainer {
     public static final EnumProperty<DoubleBlockHalf> HALF = DoublePlantBlock.HALF;
 
     protected ReedsBlock(Properties properties) {
@@ -87,7 +90,7 @@ public class ReedsBlock extends DoublePlantBlock implements BonemealableBlock, B
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
-        return BonemealableAquaticPlant.hasSpreadableNeighbourPos(level, pos, state);
+        return BonemealableSemiAquaticBlock.hasSpreadableNeighbourPos(level, pos, state);
 
     }
 
@@ -98,10 +101,9 @@ public class ReedsBlock extends DoublePlantBlock implements BonemealableBlock, B
 
     @Override
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
-        BonemealableAquaticPlant.findSpreadableNeighbourPos(level, pos, state)
-                .ifPresent(blockPosX -> {
-                    level.setBlockAndUpdate(blockPosX, defaultBlockState());
-                    level.setBlockAndUpdate(blockPosX.above(), level.getBlockState(pos.above()));
-                });
+        BonemealableSemiAquaticBlock.findSpreadableNeighbourPos(level, pos, state).ifPresent(blockPosX -> {
+            level.setBlockAndUpdate(blockPosX, defaultBlockState());
+            level.setBlockAndUpdate(blockPosX.above(), level.getBlockState(pos.above()));
+        });
     }
 }

@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.server.packs.resources;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.server.packs.SafeModePackResources;
 import net.meander.subtlyd.server.packs.VirtualResourceRegistry;

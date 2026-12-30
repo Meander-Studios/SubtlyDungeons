@@ -2,6 +2,7 @@ package net.meander.subtlyd.client.color.block;
 
 import net.fabricmc.fabric.api.client.rendering.v1.BlockTintsFactory;
 import net.meander.subtlyd.client.renderer.block.SnowyLeavesBlockRenderer;
+import net.meander.subtlyd.util.CommonColorsSD;
 import net.meander.subtlyd.world.level.block.entity.DyeCauldronBlockEntity;
 import net.meander.subtlyd.world.level.block.entity.PotionCauldronBlockEntity;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -18,11 +19,9 @@ import java.util.Set;
  * @see net.minecraft.client.color.block.BlockTintSources
  */
 public class BlockTintSourcesSD {
-    private static final int WATER_COLOR = 0x385DC6;
-
     public static BlockTintsFactory potionCauldron() {
         return (_, view, pos, tintValues) -> {
-            int cauldronColor = WATER_COLOR;
+            int cauldronColor = CommonColorsSD.LIQUID_COLORS.blue();
 
             if (view.getBlockEntity(pos) instanceof PotionCauldronBlockEntity cauldronBlock) {
                 if (cauldronBlock.getPotion() != null) {
@@ -36,7 +35,7 @@ public class BlockTintSourcesSD {
 
     public static BlockTintsFactory dyeCauldron() {
         return (_, view, pos, tintValues) -> {
-            int cauldronColor = WATER_COLOR;
+            int cauldronColor = CommonColorsSD.LIQUID_COLORS.blue();
 
             if (view.getBlockEntity(pos) instanceof DyeCauldronBlockEntity cauldronBlock) {
                 int storedColor = cauldronBlock.getColor();

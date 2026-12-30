@@ -81,21 +81,15 @@ public record CameraPacketPayload(boolean clear,
 
     public record Timing(float seconds, Easing type) {
         public static final Timing INSTANT = new Timing(0.0F, Easing.LINEAR);
-        public static final StreamCodec<ByteBuf, Timing> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.FLOAT, Timing::seconds, enumCodec(Easing.values()), Timing::type, Timing::new
-        );
+        public static final StreamCodec<ByteBuf, Timing> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Timing::seconds, enumCodec(Easing.values()), Timing::type, Timing::new);
     }
 
     public record Rotation(float yRot, float xRot) {
-        public static final StreamCodec<ByteBuf, Rotation> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.FLOAT, Rotation::yRot, ByteBufCodecs.FLOAT, Rotation::xRot, Rotation::new
-        );
+        public static final StreamCodec<ByteBuf, Rotation> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT, Rotation::yRot, ByteBufCodecs.FLOAT, Rotation::xRot, Rotation::new);
     }
 
     public record LookAt(int entityId, Vec3 offset) {
-        public static final StreamCodec<ByteBuf, LookAt> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.VAR_INT, LookAt::entityId, Vec3.STREAM_CODEC, LookAt::offset, LookAt::new
-        );
+        public static final StreamCodec<ByteBuf, LookAt> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, LookAt::entityId, Vec3.STREAM_CODEC, LookAt::offset, LookAt::new);
     }
 
     public record Set(Preset preset, Timing ease, Optional<Vec3> position, Optional<Rotation> rotation, Optional<LookAt> facing, boolean useDefault) {
@@ -118,8 +112,6 @@ public record CameraPacketPayload(boolean clear,
     }
 
     public record Fov(Optional<Float> value, Timing ease) {
-        public static final StreamCodec<ByteBuf, Fov> STREAM_CODEC = StreamCodec.composite(
-                ByteBufCodecs.FLOAT.apply(ByteBufCodecs::optional), Fov::value, Timing.STREAM_CODEC, Fov::ease, Fov::new
-        );
+        public static final StreamCodec<ByteBuf, Fov> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.FLOAT.apply(ByteBufCodecs::optional), Fov::value, Timing.STREAM_CODEC, Fov::ease, Fov::new);
     }
 }

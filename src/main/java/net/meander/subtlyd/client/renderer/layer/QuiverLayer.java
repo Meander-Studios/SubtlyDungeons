@@ -78,5 +78,6 @@ public class QuiverLayer<S extends LivingEntityRenderState, M extends EntityMode
     }
 
     private record QuiverPlacement(ModelPart attachedLeg, float xOffset) {
+
     }
 }

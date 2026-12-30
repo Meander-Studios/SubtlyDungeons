@@ -288,9 +288,9 @@ public class Sunken extends AbstractSkeleton {
                 return false;
             }
 
-            wantedX = pos.x;
-            wantedY = pos.y;
-            wantedZ = pos.z;
+            wantedX = pos.x();
+            wantedY = pos.y();
+            wantedZ = pos.z();
 
             return true;
         }

@@ -1,7 +1,7 @@
 package net.meander.subtlyd.mixin.client.gui.screens.worldselection;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.meander.subtlyd.client.EarlyReader;
 import net.meander.subtlyd.client.gui.components.ThumbnailButton;
 import net.meander.subtlyd.client.gui.screens.CustomTerrainSettings;

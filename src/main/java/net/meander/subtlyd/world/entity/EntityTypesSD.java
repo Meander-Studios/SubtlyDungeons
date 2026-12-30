@@ -39,7 +39,6 @@ public class EntityTypesSD {
                     .notInPeaceful()
     );
 
-
     static {
         DefaultAttributesSD.registration();
     }

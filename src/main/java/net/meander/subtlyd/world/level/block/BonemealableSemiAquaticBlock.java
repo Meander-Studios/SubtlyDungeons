@@ -9,7 +9,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 import java.util.Optional;
 
-public interface BonemealableAquaticPlant {
+/**
+ * @see net.minecraft.world.level.block.BonemealableBlock
+ * 
+ */
+public interface BonemealableSemiAquaticBlock {
     static boolean hasSpreadableNeighbourPos(final LevelReader level, final BlockPos pos, final BlockState state) {
         return getSpreadableNeighbourPos(Direction.Plane.HORIZONTAL.stream().toList(), level, pos, state).isPresent();
     }

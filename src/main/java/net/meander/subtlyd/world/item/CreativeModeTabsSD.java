@@ -1,7 +1,7 @@
 package net.meander.subtlyd.world.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.item.alchemy.PotionsSD;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.CreativeModeTab;
@@ -39,7 +39,7 @@ public class CreativeModeTabsSD {
     ).reversed();
 
     public static void registration() {
-        SharedConstantsSD.LOGGER.debug("Setting creative mode tab entries...");
+        UtilSD.LOGGER.debug("Setting creative mode tab entries...");
         buildingBlocks();
         naturalBlocks();
         coloredBlocks();

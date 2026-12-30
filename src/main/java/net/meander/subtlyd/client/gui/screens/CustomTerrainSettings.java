@@ -7,8 +7,8 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.meander.subtlyd.SharedConstantsSD;
 import net.meander.subtlyd.util.MthSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -39,13 +39,15 @@ public class CustomTerrainSettings {
     private static Path sourceWorldRoot = null;
 
     public record TerrainData(double masterScale, double continentScale, double biomeScale, double erosionScale, double oceanDepthScale) {
-        public static final Codec<TerrainData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.DOUBLE.optionalFieldOf("master_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::masterScale),
-                Codec.DOUBLE.optionalFieldOf("continent_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::continentScale),
-                Codec.DOUBLE.optionalFieldOf("biome_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::biomeScale),
-                Codec.DOUBLE.optionalFieldOf("erosion_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::erosionScale),
-                Codec.DOUBLE.optionalFieldOf("ocean_depth_scale", DEFAULT_OCEAN_DEPTH).forGetter(TerrainData::oceanDepthScale)
-        ).apply(instance, TerrainData::new));
+        public static final Codec<TerrainData> CODEC = RecordCodecBuilder.create(
+                instance -> instance.group(
+                        Codec.DOUBLE.optionalFieldOf("master_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::masterScale),
+                        Codec.DOUBLE.optionalFieldOf("continent_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::continentScale),
+                        Codec.DOUBLE.optionalFieldOf("biome_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::biomeScale),
+                        Codec.DOUBLE.optionalFieldOf("erosion_scale", DEFAULT_BIOME_SCALE).forGetter(TerrainData::erosionScale),
+                        Codec.DOUBLE.optionalFieldOf("ocean_depth_scale", DEFAULT_OCEAN_DEPTH).forGetter(TerrainData::oceanDepthScale)
+                ).apply(instance, TerrainData::new)
+        );
     }
 
     private static double snapAndClampLoadedBiomeScale(double scale) {
@@ -124,7 +126,7 @@ public class CustomTerrainSettings {
 
             Files.writeString(worldRoot.resolve(DATA_FILE), PRETTY_GSON.toJson(encodedData));
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Error saving custom terrain settings to file: {}", e.getMessage());
+            UtilSD.LOGGER.error("Error saving custom terrain settings to file: {}", e.getMessage());
         }
     }
 
@@ -141,7 +143,7 @@ public class CustomTerrainSettings {
                 applyTerrainData(data);
             }
         } catch (Exception e) {
-            SharedConstantsSD.LOGGER.error("Error loading custom terrain settings from file: {}", e.getMessage());
+            UtilSD.LOGGER.error("Error loading custom terrain settings from file: {}", e.getMessage());
         }
     }
 }

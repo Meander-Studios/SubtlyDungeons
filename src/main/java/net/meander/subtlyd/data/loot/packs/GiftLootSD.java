@@ -36,7 +36,8 @@ public class GiftLootSD {
         newPools.add(LootPool.lootPool()
                 .setRolls(ContextIntProviders.exactly(1))
                 .add(LootItem.lootTableItem(ItemsSD.APPLE_PIE))
-                .build());
+                .build()
+        );
 
         table.pools = newPools;
     }
@@ -46,7 +47,8 @@ public class GiftLootSD {
 
         newPools.add(LootPool.lootPool()
                 .add(LootItem.lootTableItem(ItemsSD.CALAMARI))
-                .build());
+                .build()
+        );
 
         table.pools = newPools;
     }

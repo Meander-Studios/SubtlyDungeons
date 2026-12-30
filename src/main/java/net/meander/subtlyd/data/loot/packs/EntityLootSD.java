@@ -2,7 +2,7 @@ package net.meander.subtlyd.data.loot.packs;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.meander.subtlyd.world.entity.EntityTypesSD;
 import net.meander.subtlyd.world.item.ItemsSD;
 import net.minecraft.advancements.predicates.LocationPredicate;
@@ -117,7 +117,7 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                 modify(registry, getLootTable(EntityTypes.TRADER_LLAMA), EntityLootSD.Modified::bonusLeather);
                 modify(registry, getLootTable(EntityTypes.STRAY), table -> freezingArrow(table, provider));
             } catch (Exception e) {
-                SharedConstantsSD.LOGGER.error("Failed to register entity loot table {}", e.getMessage());
+                UtilSD.LOGGER.error("Failed to register entity loot table {}", e.getMessage());
             }
         }
 
@@ -143,7 +143,7 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                     }
                 }
             } catch (Exception e) {
-                SharedConstantsSD.LOGGER.error("Failed to inspect loot pool entries: {}", e.getMessage());
+                UtilSD.LOGGER.error("Failed to inspect loot pool entries: {}", e.getMessage());
             }
 
             return false;
@@ -161,7 +161,8 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                             .apply(SmeltItemFunction.smelted()
                                     .when(LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, onFirePredicate))))
                     .setRolls(ContextIntProviders.exactly(1))
-                    .build());
+                    .build()
+            );
 
             table.pools = newPools;
         }
@@ -172,7 +173,8 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
             newPools.add(LootPool.lootPool()
                     .add(LootItem.lootTableItem(Items.LEATHER)
                             .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
-                    .build());
+                    .build()
+            );
 
             table.pools = newPools;
         }
@@ -194,7 +196,8 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                     .add(EmptyLootItem.emptyItem()
                             .setWeight(19))
                     .setRolls(ContextIntProviders.exactly(1))
-                    .build());
+                    .build()
+            );
 
             table.pools = newPools;
         }
@@ -204,7 +207,6 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
             List<LootPool> newPools = new ArrayList<>(table.pools);
 
             newPools.removeIf(pool -> isItemPresent(pool, Items.TIPPED_ARROW));
-
             newPools.add(LootPool.lootPool()
                     .setRolls(ContextIntProviders.exactly(1))
                     .add(LootItem.lootTableItem(Items.TIPPED_ARROW)
@@ -213,7 +215,8 @@ public class EntityLootSD extends SimpleFabricLootTableSubProvider {
                     )
                     .apply(SetPotionFunction.setPotion(Potions.FREEZING))
                     .when(LootItemKilledByPlayerCondition.killedByPlayer())
-                    .build());
+                    .build()
+            );
 
             table.pools = newPools;
         }

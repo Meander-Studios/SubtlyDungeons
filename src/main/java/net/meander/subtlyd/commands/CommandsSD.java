@@ -1,7 +1,7 @@
 package net.meander.subtlyd.commands;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.UtilSD;
 import net.minecraft.commands.Commands;
 
 /**
@@ -9,7 +9,7 @@ import net.minecraft.commands.Commands;
  */
 public class CommandsSD {
     public static void registration() {
-        SharedConstantsSD.LOGGER.debug("Registering commands...");
+        UtilSD.LOGGER.debug("Registering commands...");
         CommandRegistrationCallback.EVENT.register(((dispatcher, _, _) -> {
             CameraShakeCommand.register(dispatcher);
             CameraCommand.register(dispatcher);
@@ -17,7 +17,7 @@ public class CommandsSD {
     }
 
     public static void load() {
-        SharedConstantsSD.LOGGER.debug("Loading client command data...");
+        UtilSD.LOGGER.debug("Loading client command data...");
         CommandMacroManager.load();
     }
 }

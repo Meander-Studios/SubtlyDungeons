@@ -1,8 +1,8 @@
 package net.meander.subtlyd.mixin.common.world.entity.projectile;
 
-import net.meander.subtlyd.client.renderer.entity.state.ChargedTridentState;
+import net.meander.subtlyd.client.renderer.entity.state.ThrownTridentRenderStateSD;
+import net.meander.subtlyd.network.syncher.EntityDataAccessors;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
@@ -26,55 +26,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThrownTrident.class)
-public abstract class ThrownTridentMixin implements ChargedTridentState.Accessor {
-    private static EntityDataAccessor<Boolean> DATA_ID_CHARGED_TRIDENT;
-    
-    @Override
-    public boolean isCharged() {
-        ThrownTrident trident = (ThrownTrident) (Object) this;
-
-        return trident.getEntityData().get(DATA_ID_CHARGED_TRIDENT);
-    }
-
-    @Override
-    public void setCharged(boolean charged) {
-        ThrownTrident trident = (ThrownTrident) (Object) this;
-
-        trident.getEntityData().set(DATA_ID_CHARGED_TRIDENT, charged);
-    }
-
-    @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void registerId(CallbackInfo ci) {
-        DATA_ID_CHARGED_TRIDENT = SynchedEntityData.defineId(ThrownTrident.class, EntityDataSerializers.BOOLEAN);
-    }
-
-    @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void defineSynchedData(SynchedEntityData.Builder entityData, CallbackInfo ci) {
-        entityData.define(DATA_ID_CHARGED_TRIDENT, false);
-    }
-
-    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
-        output.putBoolean("IsCharged",  isCharged());
-    }
-
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
-        ThrownTrident trident = (ThrownTrident) (Object) this;
-
-        trident.getEntityData().set(DATA_ID_CHARGED_TRIDENT, input.getBooleanOr("IsCharged", false));
-    }
-
-    @Inject(method = "onHitEntity", at = @At("TAIL"))
-    private void chargedStrikeOnEntity(EntityHitResult hitResult, CallbackInfo ci) {
-        handleStrike(hitResult.getEntity().blockPosition());
-    }
-
-    @Inject(method = "hitBlockEnchantmentEffects", at = @At("TAIL"))
-    private void chargedStrike(ServerLevel level, BlockHitResult hitResult, ItemStack weapon, CallbackInfo ci) {
-        handleStrike(hitResult.getBlockPos());
-    }
-
+public abstract class ThrownTridentMixin implements ThrownTridentRenderStateSD {
     private void handleStrike(BlockPos hitPos) {
         ThrownTrident trident = (ThrownTrident) (Object) this;
 
@@ -89,5 +41,51 @@ public abstract class ThrownTridentMixin implements ChargedTridentState.Accessor
             }
             setCharged(false);
         }
+    }
+
+    @Override
+    public boolean isCharged() {
+        ThrownTrident trident = (ThrownTrident) (Object) this;
+
+        return trident.getEntityData().get(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT);
+    }
+
+    @Override
+    public void setCharged(boolean charged) {
+        ThrownTrident trident = (ThrownTrident) (Object) this;
+
+        trident.getEntityData().set(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, charged);
+    }
+
+    @Inject(method = "<clinit>", at = @At("TAIL"))
+    private static void registerId(CallbackInfo ci) {
+        EntityDataAccessors.DATA_ID_CHARGED_TRIDENT = SynchedEntityData.defineId(ThrownTrident.class, EntityDataSerializers.BOOLEAN);
+    }
+
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    private void defineSynchedData(SynchedEntityData.Builder entityData, CallbackInfo ci) {
+        entityData.define(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, false);
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void addAdditionalSaveData(ValueOutput output, CallbackInfo ci) {
+        output.putBoolean("IsCharged",  isCharged());
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void readAdditionalSaveData(ValueInput input, CallbackInfo ci) {
+        ThrownTrident trident = (ThrownTrident) (Object) this;
+
+        trident.getEntityData().set(EntityDataAccessors.DATA_ID_CHARGED_TRIDENT, input.getBooleanOr("IsCharged", false));
+    }
+
+    @Inject(method = "onHitEntity", at = @At("TAIL"))
+    private void chargedStrikeOnEntity(EntityHitResult hitResult, CallbackInfo ci) {
+        handleStrike(hitResult.getEntity().blockPosition());
+    }
+
+    @Inject(method = "hitBlockEnchantmentEffects", at = @At("TAIL"))
+    private void chargedStrike(ServerLevel level, BlockHitResult hitResult, ItemStack weapon, CallbackInfo ci) {
+        handleStrike(hitResult.getBlockPos());
     }
 }

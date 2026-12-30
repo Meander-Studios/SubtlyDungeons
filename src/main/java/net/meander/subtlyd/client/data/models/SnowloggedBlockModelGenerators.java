@@ -3,7 +3,7 @@ package net.meander.subtlyd.client.data.models;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import net.meander.subtlyd.SharedConstantsSD;
+import net.meander.subtlyd.util.SharedConstantsSD;
 import net.meander.subtlyd.resources.IdentifierSD;
 import net.meander.subtlyd.server.packs.VirtualResourceRegistry;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
@@ -182,6 +182,7 @@ public class SnowloggedBlockModelGenerators {
                 modelAge = 0;
             }
         }
+
         return modelAge;
     }
 
@@ -208,9 +209,9 @@ public class SnowloggedBlockModelGenerators {
             int maxAmount = Integer.MIN_VALUE;
 
             for (Comparable<?> value : amountProperty.getPossibleValues()) {
-                int val = (Integer) value;
-                minAmount = Math.min(minAmount, val);
-                maxAmount = Math.max(maxAmount, val);
+                int amount = (Integer) value;
+                minAmount = Math.min(minAmount, amount);
+                maxAmount = Math.max(maxAmount, amount);
             }
 
             for (Comparable<?> value : amountProperty.getPossibleValues()) {
@@ -226,14 +227,16 @@ public class SnowloggedBlockModelGenerators {
                 }
 
                 StringBuilder additiveConditionBuilder = new StringBuilder();
+
                 for (int i = amount; i <= maxAmount; i++) {
                     if (!additiveConditionBuilder.isEmpty()) {
                         additiveConditionBuilder.append("|");
                     }
+
                     additiveConditionBuilder.append(i);
                 }
 
-                boolean isTautology = (amount == minAmount); // Console likes to yell if you don't ommit the values in a tautological case
+                boolean hasMinSegments = (amount == minAmount);
                 String additiveCondition = additiveConditionBuilder.toString();
 
                 if (isHorizontal) {
@@ -243,17 +246,20 @@ public class SnowloggedBlockModelGenerators {
                         JsonObject defaultCondition = new JsonObject();
                         JsonObject snowloggedCondition = visibleLayers.deepCopy();
 
-                        if (!isTautology) {
+                        if (!hasMinSegments) {
                             addProperty(defaultCondition, amountProperty.getName(), additiveCondition);
                         }
+
                         addProperty(defaultCondition, "facing", direction.getSerializedName());
                         addProperty(defaultCondition, BlockStateProperties.SNOWLOGGED_LAYERS.getName(), "0");
                         multipart.add(createPart(defaultCondition, createApply(amountModel, yRot, false)));
 
                         snowloggedCondition.getAsJsonArray("OR").remove(0);
-                        if (!isTautology) {
+
+                        if (!hasMinSegments) {
                             addProperty(snowloggedCondition, amountProperty.getName(), additiveCondition);
                         }
+
                         addProperty(snowloggedCondition, "facing", direction.getSerializedName());
                         multipart.add(createPart(snowloggedCondition, createApply(snowloggedModel, yRot, false)));
                     }
@@ -261,7 +267,7 @@ public class SnowloggedBlockModelGenerators {
                     JsonObject amountCondition = visibleLayers.deepCopy();
                     JsonObject defaultCondition = new JsonObject();
 
-                    if (!isTautology) {
+                    if (!hasMinSegments) {
                         addProperty(defaultCondition, amountProperty.getName(), additiveCondition);
                     }
 
@@ -270,15 +276,16 @@ public class SnowloggedBlockModelGenerators {
 
                     amountCondition.getAsJsonArray("OR").remove(0);
 
-                    if (!isTautology) {
+                    if (!hasMinSegments) {
                         addProperty(amountCondition, amountProperty.getName(), additiveCondition);
                     }
+
                     multipart.add(createPart(amountCondition, createApply(snowloggedModel, 0, false)));
                 }
             }
         }
-        addSnowLayers(multipart);
 
+        addSnowLayers(multipart);
         root.add("multipart", multipart);
         VirtualResourceRegistry.registerResource(stateId, root.toString());
     }
@@ -296,8 +303,7 @@ public class SnowloggedBlockModelGenerators {
         multipart.add(createPart(visibleLayers.deepCopy(), createApply(postModel, 0, false)));
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int yRot = (int) Mth.wrapDegrees(direction.toYRot() + 180);
-
+            int yRot = (int) Mth.wrapDegrees(direction.toYRot() + 180.0F);
             JsonObject directionCondition = visibleLayers.deepCopy();
 
             addProperty(directionCondition, direction.getSerializedName(), "true");
@@ -349,7 +355,7 @@ public class SnowloggedBlockModelGenerators {
         JsonArray multipart = new JsonArray();
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int yRot = (int) Mth.wrapDegrees(direction.toYRot() + 180);
+            int yRot = (int) Mth.wrapDegrees(direction.toYRot() + 180.0F);
 
             for (boolean isOpen : new boolean[]{true, false}) {
                 for (boolean inWall : new boolean[]{true, false}) {
@@ -395,7 +401,7 @@ public class SnowloggedBlockModelGenerators {
         multipart.add(createPart(postCondition, createApply(postModel, 0, false)));
 
         for (Direction direction : Direction.Plane.HORIZONTAL) {
-            int yRot = (int) Mth.wrapDegrees(direction.toYRot() + 180);
+            int yRot = (int) Mth.wrapDegrees(direction.toYRot() + 180.0F);
 
             JsonObject lowCondition = visibleLayers.deepCopy();
             JsonObject tallCondition = visibleLayers.deepCopy();
@@ -406,8 +412,8 @@ public class SnowloggedBlockModelGenerators {
             addProperty(tallCondition, direction.getSerializedName(), "tall");
             multipart.add(createPart(tallCondition, createApply(sideTallModel, yRot, true)));
         }
-        addSnowLayers(multipart);
 
+        addSnowLayers(multipart);
         root.add("multipart", multipart);
         VirtualResourceRegistry.registerResource(stateId, root.toString());
     }
@@ -459,10 +465,12 @@ public class SnowloggedBlockModelGenerators {
                                 selectedModel = usesCap ? postModel : postAltModel;
                                 selectedRotation = 90;
                             }
+
                             case WEST -> {
                                 selectedModel = usesCap ? postAltModel : postModel;
                                 selectedRotation = usesCap ? 90 : 270;
                             }
+
                             default -> selectedModel = postModel;
                         }
                     }
@@ -471,8 +479,8 @@ public class SnowloggedBlockModelGenerators {
                     multipart.add(createPart(directionCondition, createApply(selectedModel, selectedRotation, true)));
                 }
             }
-            addUnculledSnowLayers(multipart);
 
+            addUnculledSnowLayers(multipart);
             root.add("multipart", multipart);
             VirtualResourceRegistry.registerResource(stateId, root.toString());
         }
@@ -671,6 +679,7 @@ public class SnowloggedBlockModelGenerators {
         if (condition != null && !condition.isEmpty()) {
             part.add("when", condition);
         }
+
         part.add("apply", apply);
 
         return part;
@@ -680,6 +689,7 @@ public class SnowloggedBlockModelGenerators {
         JsonObject apply = new JsonObject();
 
         apply.addProperty("model", model);
+
         if (yRot != 0) {
             apply.addProperty("y", yRot);
         }
@@ -687,6 +697,7 @@ public class SnowloggedBlockModelGenerators {
         if (uvlock) {
             apply.addProperty("uvlock", true);
         }
+
         return apply;
     }
 

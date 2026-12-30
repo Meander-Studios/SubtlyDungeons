@@ -1,5 +1,8 @@
 package net.meander.subtlyd.client.renderer.entity.state;
 
+/**
+ * @see net.minecraft.client.renderer.entity.state.LivingEntityRenderState
+ */
 public interface LivingEntityRenderStateSD {
     float getClimbProgress();
 
