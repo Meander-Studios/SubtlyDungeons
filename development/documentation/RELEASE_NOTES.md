@@ -1,4 +1,7 @@
 # [Hotfix 6.3] - UNRELEASED
+### Commands
+- Added Sunrise Time Marker
+- Added Sunset Time Marker
 
 ## Changes
 - Changed sleep overlay to be darker

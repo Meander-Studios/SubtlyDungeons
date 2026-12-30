@@ -182,7 +182,9 @@ public abstract class PlayerMixin extends LivingEntity implements PlayerSD {
     }
 
     @Redirect(method = "tick", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;resetAttackStrengthTicker()V"))
-    private void disableItemCooldown(Player instance) {}
+    private void disableItemCooldown(Player instance) {
+
+    }
 
     @Redirect(method = "canCriticalAttack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;isSprinting()Z"))
     private boolean modifyCrits(Player player) {

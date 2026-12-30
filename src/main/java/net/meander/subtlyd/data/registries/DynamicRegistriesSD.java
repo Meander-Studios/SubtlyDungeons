@@ -22,6 +22,7 @@ public class DynamicRegistriesSD extends FabricDynamicRegistryProvider {
         try {
             entries.addAll(registries.lookupOrThrow(RegistriesSD.CAMERA_SHAKE_EVENT));
             entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
+            entries.addAll(registries.lookupOrThrow(Registries.TIMELINE));
         } catch (Exception e) {
             UtilSD.LOGGER.error("Failed to configure dynamic registries: {}", e.getMessage());
         }
