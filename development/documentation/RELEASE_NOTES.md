@@ -5,6 +5,7 @@
 
 ## Changes
 - Changed sleep overlay to be darker
+- Changed commands to no longer require the `subtlyd:` namespace ID
 
 ## Bug Fixes & Optimizations
 - Fixed snowy Leaves Sodium incompatibility
