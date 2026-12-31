@@ -40,10 +40,12 @@ public class HeavyShieldModel extends Model<Unit> {
 		return LayerDefinition.create(mesh, 64, 64);
 	}
 
+	@SuppressWarnings("unused")
 	public ModelPart plate() {
 		return plate;
 	}
 
+	@SuppressWarnings("unused")
 	public ModelPart handle() {
 		return handle;
 	}
