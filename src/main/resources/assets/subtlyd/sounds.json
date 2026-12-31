@@ -41,11 +41,11 @@
     "sounds": [
       {
         "name": "subtlyd:entity/skeleton/convert1",
-        "volume": 0.6
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/skeleton/convert2",
-        "volume": 0.6
+        "volume": 0.2
       }
     ]
   },
@@ -54,15 +54,15 @@
     "sounds": [
       {
         "name": "subtlyd:entity/sunken/sunken_ambient1",
-        "volume": 0.3
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_ambient2",
-        "volume": 0.3
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_ambient3",
-        "volume": 0.3
+        "volume": 0.2
       }
     ]
   },
@@ -71,7 +71,7 @@
     "sounds": [
       {
         "name": "subtlyd:entity/sunken/sunken_death",
-        "volume": 0.5
+        "volume": 0.2
       }
     ]
   },
@@ -80,19 +80,19 @@
     "sounds": [
       {
         "name": "subtlyd:entity/sunken/sunken_hurt1",
-        "volume": 0.5
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_hurt2",
-        "volume": 0.5
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_hurt3",
-        "volume": 0.5
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_hurt4",
-        "volume": 0.5
+        "volume": 0.2
       }
     ]
   },
@@ -101,19 +101,19 @@
     "sounds": [
       {
         "name": "subtlyd:entity/sunken/sunken_step1",
-        "volume": 0.4
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_step2",
-        "volume": 0.4
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_step3",
-        "volume": 0.4
+        "volume": 0.2
       },
       {
         "name": "subtlyd:entity/sunken/sunken_step4",
-        "volume": 0.4
+        "volume": 0.2
       }
     ]
   },

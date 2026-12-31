@@ -13,3 +13,4 @@
 - Fixed snowy Leaves Sodium incompatibility
 - Improved snowy Leaves performance
 - Fixed mod incompatibility bug relating to snowlogging
+- Fixed Sunken sounds being too loud
